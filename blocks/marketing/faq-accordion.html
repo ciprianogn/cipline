@@ -1,0 +1,96 @@
+<!-- FAQ section with accordion component -->
+<!-- Use cp-accordion for expandable Q&A items -->
+<!-- 6 accordion items with question triggers and answer panels -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="color: var(--cp-label-primary); font-size: 32px; font-weight: 700; margin-bottom: 8px;">Frequently Asked Questions</h2>
+    <p style="color: var(--cp-label-secondary); font-size: 16px; margin-bottom: 48px;">Find answers to common questions about Cipline and how it can help your team.</p>
+
+    <div class="cp-accordion">
+      <div class="cp-accordion__item">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          What is Cipline?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Cipline is a comprehensive UI design system built for modern product teams. It provides a consistent, scalable foundation for building beautiful and functional user interfaces across web and mobile platforms.
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-accordion__item" style="margin-top: 12px;">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          How do I get started?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Getting started is simple. Install the Cipline package via npm, import the CSS variables and components, and start building. Our documentation provides step-by-step guides and component examples to help you integrate quickly.
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-accordion__item" style="margin-top: 12px;">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          Is Cipline accessible?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Absolutely. All Cipline components are built with accessibility in mind. We follow WCAG 2.1 AA standards, include proper ARIA labels, semantic HTML, and keyboard navigation support across all interactive elements.
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-accordion__item" style="margin-top: 12px;">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          Can I customize the theme?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Yes, Cipline is built on CSS custom properties, making it highly customizable. Override the tokens to match your brand, adjust spacing, colors, typography, and more. Create light and dark themes easily.
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-accordion__item" style="margin-top: 12px;">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          What browsers are supported?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Cipline supports all modern browsers including Chrome, Firefox, Safari, and Edge. We ensure compatibility with the latest two versions of each major browser.
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-accordion__item" style="margin-top: 12px;">
+        <button class="cp-accordion__trigger" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 16px; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 44px; color: var(--cp-label-primary); font-size: 16px; font-weight: 500; transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);">
+          Is there professional support available?
+          <svg class="cp-accordion__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" style="transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+            <path d="M6 8l4 4 4-4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cp-accordion__panel" style="display: none;">
+          <div class="cp-accordion__content" style="background-color: var(--cp-bg-surface-secondary); border: 1px solid var(--cp-separator-default); border-top: none; border-radius: 0 0 var(--cp-radius-md) var(--cp-radius-md); padding: 16px; color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">
+            Yes, we offer professional support plans for teams. Contact our sales team to discuss dedicated support, consulting services, and custom component development for your organization.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

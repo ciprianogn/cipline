@@ -1,0 +1,28 @@
+/* Page header component */
+
+@layer components {
+  .cp-page-header {
+    padding: 24px 24px 16px;
+    background-color: var(--cp-bg-canvas);
+  }
+
+  .cp-page-header__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cp-label-primary);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    transition: font-size var(--cp-motion-normal) var(--cp-ease-spring), font-weight var(--cp-motion-normal) var(--cp-ease-spring);
+  }
+
+  .cp-page-header__subtitle {
+    font-size: 1rem;
+    color: var(--cp-label-secondary);
+    margin-top: 4px;
+  }
+
+  .cp-page-header--collapsed .cp-page-header__title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+}

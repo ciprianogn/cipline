@@ -1,0 +1,51 @@
+/* Button Group */
+
+@layer components {
+  .cp-btn-group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cp-btn-group > .cp-btn {
+    border-radius: 0;
+    border-right: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-btn-group > .cp-btn:first-child {
+    border-radius: var(--cp-radius-btn) 0 0 var(--cp-radius-btn);
+  }
+
+  .cp-btn-group > .cp-btn:last-child {
+    border-radius: 0 var(--cp-radius-btn) var(--cp-radius-btn) 0;
+    border-right: none;
+  }
+
+  .cp-btn-group > .cp-btn:only-child {
+    border-radius: var(--cp-radius-btn);
+    border-right: none;
+  }
+
+  /* Vertical */
+  .cp-btn-group--vertical {
+    flex-direction: column;
+  }
+
+  .cp-btn-group--vertical > .cp-btn {
+    border-right: none;
+    border-bottom: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-btn-group--vertical > .cp-btn:first-child {
+    border-radius: var(--cp-radius-btn) var(--cp-radius-btn) 0 0;
+  }
+
+  .cp-btn-group--vertical > .cp-btn:last-child {
+    border-radius: 0 0 var(--cp-radius-btn) var(--cp-radius-btn);
+    border-bottom: none;
+  }
+
+  .cp-btn-group--vertical > .cp-btn:only-child {
+    border-radius: var(--cp-radius-btn);
+    border-bottom: none;
+  }
+}

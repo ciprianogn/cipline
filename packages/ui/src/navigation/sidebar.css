@@ -1,0 +1,86 @@
+/* Sidebar component */
+
+@layer components {
+  .cp-sidebar {
+    width: 260px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cp-bg-surface);
+    border-right: 1px solid var(--cp-separator-default);
+    padding: 16px 12px;
+    gap: 4px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .cp-sidebar--collapsed {
+    width: 68px;
+  }
+
+  .cp-sidebar--collapsed .cp-sidebar__item-label,
+  .cp-sidebar--collapsed .cp-sidebar__group-title {
+    display: none;
+  }
+
+  .cp-sidebar__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cp-sidebar__group-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cp-label-tertiary);
+    padding: 12px 12px 4px;
+  }
+
+  .cp-sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--cp-radius-sm);
+    color: var(--cp-label-secondary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-sidebar__item:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-label-primary);
+  }
+
+  .cp-sidebar__item[aria-current="page"],
+  .cp-sidebar__item--active {
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-text);
+  }
+
+  .cp-sidebar__item-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .cp-sidebar__item-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .cp-sidebar__item-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .cp-sidebar__divider {
+    height: 1px;
+    background-color: var(--cp-separator-default);
+    margin: 8px 0;
+  }
+}

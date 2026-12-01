@@ -1,0 +1,104 @@
+<!--
+  Features 3 Columns Block
+  Six feature cards in 3-column grid with icons, titles, and descriptions
+  Uses elevated cards with inline SVG icons and semantic layout
+-->
+
+<section style="padding: 80px 48px; background-color: var(--cp-bg-canvas);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2 style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 12px 0;">
+        Everything You Need
+      </h2>
+      <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0;">
+        A complete design system built for speed and collaboration
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <!-- Feature 1 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <circle cx="10" cy="10" r="8" stroke="var(--cp-tint-primary)" stroke-width="2"/>
+          <path d="M10 6V10L13 12" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Lightning Fast
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Optimized components that load instantly and perform flawlessly across all devices.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <path d="M2 10C2 5.58 5.58 2 10 2C14.42 2 18 5.58 18 10C18 14.42 14.42 18 10 18C5.58 18 2 14.42 2 10Z" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+          <path d="M10 6V10L13 12" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Accessible
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Built with accessibility standards from the ground up. WCAG 2.1 AA compliant.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <rect x="2" y="2" width="16" height="16" rx="2" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+          <path d="M6 10L9 13L14 7" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Flexible
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Fully customizable with CSS variables. Match your brand in minutes, not days.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <path d="M2 6C2 4.9 2.9 4 4 4H16C17.1 4 18 4.9 18 6V14C18 15.1 17.1 16 16 16H4C2.9 16 2 15.1 2 14V6Z" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+          <path d="M2 6L10 11L18 6" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Well Documented
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Comprehensive docs with examples and best practices for every component.
+        </p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <circle cx="10" cy="10" r="8" stroke="var(--cp-tint-primary)" stroke-width="2"/>
+          <path d="M10 6L12.5 11.5H18L13.75 15.25L15.25 20.75L10 17L4.75 20.75L6.25 15.25L2 11.5H7.5L10 6Z" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Community Driven
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Built with feedback from thousands of designers and developers worldwide.
+        </p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="cp-card cp-card--elevated" style="padding: 32px 24px; border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+          <path d="M10 2L14 8H10V14H6V8L2 8L10 2Z" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+          <path d="M10 18V15" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--cp-label-primary); margin: 0 0 8px 0;">
+          Always Updated
+        </h3>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0; line-height: 1.5;">
+          Regular updates with new components and improvements based on user feedback.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

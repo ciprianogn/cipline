@@ -1,0 +1,80 @@
+<!-- Row of 5 stat cards with icons, values, change percentages, and sparkline trends -->
+<!-- Uses cp-card--elevated, cp-stat classes, and CSS custom properties for colors -->
+<!-- Each card displays label, value, percentage change, and embedded sparkline chart -->
+
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 24px; background-color: var(--cp-bg-canvas);">
+  <!-- Card 1: Revenue -->
+  <div class="cp-card cp-card--elevated" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 20px; flex-shrink: 0;">💰</div>
+    </div>
+    <p class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Revenue</p>
+    <p class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 28px; font-weight: 600; margin: 0;">$12.5K</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+      <div class="cp-stat__change cp-stat__change--up" style="color: var(--cp-status-success); font-size: 13px; font-weight: 500;">↑ 15.3%</div>
+      <svg viewBox="0 0 60 20" style="width: 60px; height: 20px; display: block;">
+        <polyline points="5,15 15,8 25,12 35,6 45,10 55,4" fill="none" stroke="var(--cp-status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Card 2: Users -->
+  <div class="cp-card cp-card--elevated" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 20px; flex-shrink: 0;">👥</div>
+    </div>
+    <p class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Active Users</p>
+    <p class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 28px; font-weight: 600; margin: 0;">8,234</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+      <div class="cp-stat__change cp-stat__change--up" style="color: var(--cp-status-success); font-size: 13px; font-weight: 500;">↑ 8.2%</div>
+      <svg viewBox="0 0 60 20" style="width: 60px; height: 20px; display: block;">
+        <polyline points="5,16 15,10 25,13 35,8 45,11 55,5" fill="none" stroke="var(--cp-status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Card 3: Conversion Rate -->
+  <div class="cp-card cp-card--elevated" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 20px; flex-shrink: 0;">📈</div>
+    </div>
+    <p class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Conversion</p>
+    <p class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 28px; font-weight: 600; margin: 0;">3.42%</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+      <div class="cp-stat__change cp-stat__change--up" style="color: var(--cp-status-success); font-size: 13px; font-weight: 500;">↑ 2.1%</div>
+      <svg viewBox="0 0 60 20" style="width: 60px; height: 20px; display: block;">
+        <polyline points="5,14 15,9 25,11 35,6 45,8 55,3" fill="none" stroke="var(--cp-status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Card 4: Orders -->
+  <div class="cp-card cp-card--elevated" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 20px; flex-shrink: 0;">📦</div>
+    </div>
+    <p class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Orders</p>
+    <p class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 28px; font-weight: 600; margin: 0;">592</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+      <div class="cp-stat__change" style="color: var(--cp-status-warning); font-size: 13px; font-weight: 500;">↓ 1.3%</div>
+      <svg viewBox="0 0 60 20" style="width: 60px; height: 20px; display: block;">
+        <polyline points="5,5 15,10 25,8 35,13 45,11 55,16" fill="none" stroke="var(--cp-status-warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Card 5: Avg Order Value -->
+  <div class="cp-card cp-card--elevated" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 20px; flex-shrink: 0;">💎</div>
+    </div>
+    <p class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Avg Order</p>
+    <p class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 28px; font-weight: 600; margin: 0;">$156</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+      <div class="cp-stat__change cp-stat__change--up" style="color: var(--cp-status-success); font-size: 13px; font-weight: 500;">↑ 5.8%</div>
+      <svg viewBox="0 0 60 20" style="width: 60px; height: 20px; display: block;">
+        <polyline points="5,15 15,10 25,12 35,7 45,9 55,4" fill="none" stroke="var(--cp-status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

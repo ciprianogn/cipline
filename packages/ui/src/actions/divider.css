@@ -1,0 +1,49 @@
+/* Divider */
+
+@layer components {
+  .cp-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    color: var(--cp-label-tertiary);
+    font-size: 0.75rem;
+  }
+
+  .cp-divider::before,
+  .cp-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--cp-separator-default);
+  }
+
+  /* Vertical */
+  .cp-divider--vertical {
+    flex-direction: column;
+    height: 100%;
+    width: auto;
+    align-items: center;
+  }
+
+  .cp-divider--vertical::before,
+  .cp-divider--vertical::after {
+    width: 1px;
+    height: auto;
+    flex: 1;
+  }
+
+  /* No label variant */
+  .cp-divider--no-label {
+    gap: 0;
+  }
+
+  .cp-divider--no-label::after {
+    display: none;
+  }
+
+  .cp-divider--no-label::before {
+    flex: 1;
+  }
+}

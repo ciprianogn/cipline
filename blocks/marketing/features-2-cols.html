@@ -1,0 +1,78 @@
+<!--
+  Features 2 Columns Block
+  Alternating layout with image placeholder and text, full section with heading
+  Two rows of alternating left/right image and text positioning
+-->
+
+<section style="padding: 80px 48px; background-color: var(--cp-bg-canvas);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 80px;">
+      <h2 style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 12px 0;">
+        Feature-Rich Components
+      </h2>
+      <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0;">
+        Discover the power of our comprehensive component library
+      </p>
+    </div>
+
+    <!-- Feature Row 1: Image Left, Text Right -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 80px;">
+      <div style="aspect-ratio: 4 / 3; background-color: var(--cp-bg-surface-secondary); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-md);">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="60" height="60" rx="8" stroke="var(--cp-label-tertiary)" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="30" r="6" fill="var(--cp-label-tertiary)"/>
+          <path d="M10 50L30 30L50 45L70 25" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <h3 style="font-size: 28px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 12px 0;">
+          Responsive Design
+        </h3>
+        <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 20px 0; line-height: 1.6;">
+          All components are built mobile-first and fully responsive. Your UI will look perfect on any screen size, from mobile phones to large desktop displays.
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span style="width: 4px; height: 4px; background-color: var(--cp-tint-primary); border-radius: 50%; flex-shrink: 0;"></span>
+            Mobile, tablet, and desktop optimized
+          </li>
+          <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span style="width: 4px; height: 4px; background-color: var(--cp-tint-primary); border-radius: 50%; flex-shrink: 0;"></span>
+            Flexible grid and layout systems
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature Row 2: Text Left, Image Right -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+      <div>
+        <h3 style="font-size: 28px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 12px 0;">
+          Dark Mode Ready
+        </h3>
+        <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 20px 0; line-height: 1.6;">
+          Every component ships with built-in dark mode support. Provide your users with a beautiful viewing experience regardless of their preference, automatically.
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span style="width: 4px; height: 4px; background-color: var(--cp-tint-primary); border-radius: 50%; flex-shrink: 0;"></span>
+            Automatic color switching
+          </li>
+          <li style="font-size: 14px; color: var(--cp-label-secondary); display: flex; align-items: center; gap: 8px;">
+            <span style="width: 4px; height: 4px; background-color: var(--cp-tint-primary); border-radius: 50%; flex-shrink: 0;"></span>
+            System preference detection
+          </li>
+        </ul>
+      </div>
+
+      <div style="aspect-ratio: 4 / 3; background-color: var(--cp-bg-surface-secondary); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-md);">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="30" stroke="var(--cp-label-tertiary)" stroke-width="2" fill="none"/>
+          <path d="M40 15V40" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="6" fill="var(--cp-label-tertiary)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

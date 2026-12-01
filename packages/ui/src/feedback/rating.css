@@ -1,0 +1,58 @@
+/* Rating */
+
+@layer components {
+  .cp-rating {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .cp-rating__star {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: var(--cp-bg-surface-secondary);
+    transition: color var(--cp-motion-fast) var(--cp-ease-spring),
+                transform var(--cp-motion-fast) var(--cp-ease-spring);
+    padding: 0;
+  }
+
+  .cp-rating__star svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cp-rating__star:hover,
+  .cp-rating__star--active {
+    color: #FFD700;
+  }
+
+  .cp-rating__star:hover {
+    transform: scale(1.1);
+  }
+
+  .cp-rating__star:active {
+    transform: scale(0.95);
+  }
+
+  .cp-rating__star:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+
+  .cp-rating--readonly .cp-rating__star {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .cp-rating__value {
+    font-size: 0.875rem;
+    color: var(--cp-label-secondary);
+    margin-left: 8px;
+  }
+}

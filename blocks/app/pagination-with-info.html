@@ -1,0 +1,43 @@
+<!-- Pagination footer with results info, page controls, and items per page selector -->
+<!-- Uses cp-pagination classes with prev/next buttons and numbered page buttons -->
+<!-- Displays results count and allows changing page size -->
+
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background-color: var(--cp-bg-surface); border-top: 1px solid var(--cp-separator-default); border-radius: 0 0 var(--cp-radius-lg) var(--cp-radius-lg);">
+  <!-- Left: Results Info -->
+  <p style="color: var(--cp-label-secondary); font-size: 13px; margin: 0;">Showing 1-10 of 243 results</p>
+
+  <!-- Center: Pagination Controls -->
+  <nav class="cp-pagination" style="display: flex; gap: 4px; align-items: center;">
+    <!-- Previous Button -->
+    <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+
+    <!-- Page Numbers -->
+    <button class="cp-pagination__item cp-pagination__item--active" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-tint-primary); border-radius: var(--cp-radius-sm); background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">1</button>
+    <button class="cp-pagination__item" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">2</button>
+    <button class="cp-pagination__item" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">3</button>
+    <span style="color: var(--cp-label-tertiary); padding: 0 4px;">...</span>
+    <button class="cp-pagination__item" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">24</button>
+    <button class="cp-pagination__item" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">25</button>
+
+    <!-- Next Button -->
+    <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px; font-weight: 600; padding: 0;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Right: Items Per Page -->
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <label style="color: var(--cp-label-secondary); font-size: 13px; margin: 0;">Items per page:</label>
+    <select style="padding: 8px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-canvas); color: var(--cp-label-secondary); font-size: 13px; cursor: pointer; min-height: 36px;">
+      <option>10</option>
+      <option>25</option>
+      <option selected>50</option>
+    </select>
+  </div>
+</div>

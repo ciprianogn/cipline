@@ -1,0 +1,85 @@
+/* Carousel */
+
+@layer components {
+  .cp-carousel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cp-carousel__track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cp-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cp-carousel__item {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  .cp-carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .cp-carousel__btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cp-bg-surface);
+    box-shadow: var(--cp-shadow-sm);
+    border: 1px solid var(--cp-separator-default);
+    border-radius: var(--cp-radius-xs);
+    cursor: pointer;
+    color: var(--cp-label-primary);
+    transition: background-color var(--cp-motion-fast) var(--cp-ease-spring),
+                box-shadow var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-carousel__btn:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    box-shadow: var(--cp-shadow-md);
+  }
+
+  .cp-carousel__btn:active {
+    transform: scale(0.95);
+  }
+
+  .cp-carousel__btn:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+
+  .cp-carousel__dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .cp-carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-separator-default);
+    cursor: pointer;
+    transition: width var(--cp-motion-normal) var(--cp-ease-spring),
+                background-color var(--cp-motion-normal) var(--cp-ease-spring);
+  }
+
+  .cp-carousel__dot--active {
+    width: 20px;
+    background-color: var(--cp-tint-primary);
+  }
+}

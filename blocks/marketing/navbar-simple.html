@@ -1,0 +1,44 @@
+<!-- Clean navbar with cp-navbar classes -->
+<!-- Brand + name on left, 4 nav links centered, login + signup buttons on right -->
+<!-- Mobile hamburger button hidden on desktop -->
+
+<nav class="cp-navbar" style="background-color: var(--cp-bg-surface); border-bottom: 1px solid var(--cp-separator-default); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; min-height: 64px;">
+  <!-- Brand -->
+  <div class="cp-navbar__brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cp-label-primary); font-size: 18px; font-weight: 700;">
+    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft)); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 16px;">C</div>
+    <span>Cipline</span>
+  </div>
+
+  <!-- Center Navigation -->
+  <div class="cp-navbar__nav" style="display: flex; align-items: center; gap: 32px; margin: 0 auto;">
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Components
+    </a>
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Documentation
+    </a>
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Blog
+    </a>
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Community
+    </a>
+  </div>
+
+  <!-- Right Actions -->
+  <div class="cp-navbar__actions" style="display: flex; align-items: center; gap: 12px;">
+    <button class="cp-btn cp-btn--ghost" style="background-color: transparent; border: 1px solid var(--cp-separator-default); color: var(--cp-label-primary); border-radius: var(--cp-radius-md); padding: 8px 20px; font-size: 14px; font-weight: 500; cursor: pointer; min-height: 44px; transition: all var(--cp-motion-fast) var(--cp-ease-spring);">
+      Sign In
+    </button>
+    <button class="cp-btn cp-btn--primary" style="background-color: var(--cp-tint-primary); color: white; border: none; border-radius: var(--cp-radius-md); padding: 8px 20px; font-size: 14px; font-weight: 500; cursor: pointer; min-height: 44px; transition: all var(--cp-motion-fast) var(--cp-ease-spring);">
+      Get Started
+    </button>
+  </div>
+
+  <!-- Mobile Menu Button (Hidden on Desktop) -->
+  <button style="display: none; @media (max-width: 768px) { display: block; } background-color: transparent; border: none; cursor: pointer; color: var(--cp-label-primary); min-height: 44px; min-width: 44px; padding: 8px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</nav>

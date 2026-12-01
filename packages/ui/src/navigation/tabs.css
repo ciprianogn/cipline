@@ -1,0 +1,140 @@
+/* Tabs — Pestañas con indicador animado (underline, pill, vertical) */
+@layer components {
+  .cp-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Tablist */
+  .cp-tablist {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--cp-separator-default);
+    position: relative;
+  }
+
+  .cp-tablist--pill {
+    border-bottom: none;
+    background-color: var(--cp-bg-surface-secondary);
+    border-radius: var(--cp-radius-btn);
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .cp-tablist--vertical {
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid var(--cp-separator-default);
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  /* Tab button */
+  .cp-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: var(--cp-label-secondary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: color var(--cp-motion-fast) var(--cp-ease-spring);
+    border-radius: var(--cp-radius-xs);
+  }
+
+  .cp-tab:hover {
+    color: var(--cp-label-primary);
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-tab:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-tab[aria-selected="true"] {
+    color: var(--cp-tint-primary);
+  }
+
+  /* Underline variant — indicador inferior */
+  .cp-tablist:not(.cp-tablist--pill):not(.cp-tablist--vertical) .cp-tab[aria-selected="true"]::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-tint-primary);
+    transition: left var(--cp-motion-normal) var(--cp-ease-spring),
+                right var(--cp-motion-normal) var(--cp-ease-spring);
+  }
+
+  /* Pill variant */
+  .cp-tablist--pill .cp-tab[aria-selected="true"] {
+    background-color: var(--cp-bg-surface-elevated);
+    color: var(--cp-label-primary);
+    box-shadow: var(--cp-shadow-sm);
+    border-radius: var(--cp-radius-xs);
+  }
+
+  .cp-tablist--pill .cp-tab:hover {
+    background-color: transparent;
+  }
+
+  /* Vertical variant */
+  .cp-tablist--vertical .cp-tab {
+    justify-content: flex-start;
+    padding: 0 12px;
+    border-radius: var(--cp-radius-sm);
+    gap: 10px;
+  }
+
+  .cp-tablist--vertical .cp-tab[aria-selected="true"] {
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-tablist--vertical .cp-tab:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  /* Tab panel */
+  .cp-tabpanel {
+    padding: 20px 0;
+    outline: none;
+  }
+
+  .cp-tabpanel[hidden] {
+    display: none;
+  }
+
+  /* Tab badge/icon */
+  .cp-tab__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-label-secondary);
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .cp-tab[aria-selected="true"] .cp-tab__badge {
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-primary);
+  }
+}

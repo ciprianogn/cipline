@@ -1,0 +1,46 @@
+/* Breadcrumbs component */
+
+@layer components {
+  .cp-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .cp-breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cp-breadcrumbs__link {
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: var(--cp-radius-xs);
+    color: var(--cp-label-secondary);
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-breadcrumbs__link:hover {
+    color: var(--cp-label-primary);
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-breadcrumbs__separator {
+    color: var(--cp-label-tertiary);
+    font-size: 0.75rem;
+    user-select: none;
+  }
+
+  .cp-breadcrumbs__current {
+    color: var(--cp-label-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0 8px;
+  }
+}

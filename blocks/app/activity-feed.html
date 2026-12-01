@@ -1,0 +1,104 @@
+<!-- Activity/audit log feed with timeline dots, descriptions, timestamps, and optional badges -->
+<!-- Uses vertical timeline connector with colored status indicators -->
+<!-- Includes 7 activity items grouped chronologically -->
+
+<div style="background-color: var(--cp-bg-canvas); padding: 24px;">
+  <h2 style="color: var(--cp-label-primary); font-size: 20px; font-weight: 600; margin: 0 0 24px 0;">Activity Log</h2>
+
+  <!-- Timeline -->
+  <div style="position: relative; padding-left: 32px;">
+    <!-- Timeline Line -->
+    <div style="position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background-color: var(--cp-separator-default);"></div>
+
+    <!-- Activity Item 1 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-status-success); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Account created</span> successfully</p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 28, 2024 at 10:30 AM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 2 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Profile updated</span> with avatar</p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 28, 2024 at 11:15 AM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 3 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-status-warning); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Two-factor authentication</span> enabled</p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 27, 2024 at 2:45 PM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 4 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-status-success); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">First project created</span></p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 26, 2024 at 9:20 AM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 5 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Team member invited</span> (john.smith@company.com)</p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 25, 2024 at 3:10 PM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 6 -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-status-success); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Password changed</span></p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 24, 2024 at 11:00 AM</p>
+      </div>
+    </div>
+
+    <!-- Activity Item 7 -->
+    <div style="display: flex; gap: 16px; position: relative;">
+      <div style="position: absolute; left: -27px; top: 2px; width: 24px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); border: 3px solid var(--cp-bg-canvas); display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+        </svg>
+      </div>
+      <div style="flex: 1;">
+        <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0 0 4px 0;"><span style="font-weight: 600;">Email verified</span></p>
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Nov 23, 2024 at 8:30 AM</p>
+      </div>
+    </div>
+  </div>
+</div>

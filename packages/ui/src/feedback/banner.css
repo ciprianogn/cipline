@@ -1,0 +1,66 @@
+/* Banner */
+
+@layer components {
+  .cp-banner {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    min-height: 44px;
+    background-color: var(--cp-tint-primary);
+    color: var(--cp-label-inverse);
+    font-size: 0.9375rem;
+  }
+
+  .cp-banner--bottom {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    border-radius: var(--cp-radius-xl) var(--cp-radius-xl) 0 0;
+  }
+
+  .cp-banner--success {
+    background-color: var(--cp-status-success);
+  }
+
+  .cp-banner--warning {
+    background-color: var(--cp-status-warning);
+    color: var(--cp-label-primary);
+  }
+
+  .cp-banner--danger {
+    background-color: var(--cp-status-danger);
+  }
+
+  .cp-banner__message {
+    flex: 1;
+    text-align: center;
+  }
+
+  .cp-banner__close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: currentColor;
+    opacity: 0.7;
+    transition: opacity var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-banner__close:hover {
+    opacity: 1;
+  }
+
+  .cp-banner__close:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+}

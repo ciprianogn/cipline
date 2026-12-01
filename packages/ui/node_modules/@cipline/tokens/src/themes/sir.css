@@ -1,0 +1,10 @@
+/* Theme: sir — Indigo */
+:root[data-theme="sir"] {
+  --cp-tint-primary:        #5856D6;
+  --cp-tint-primary-hover:  #4745C0;
+  --cp-tint-primary-active: #3634AA;
+  --cp-tint-soft:           rgba(88, 86, 214, 0.12);
+  --cp-ring-focus:          #5856D6;
+  --cp-radius-btn:          0.5rem;
+  --cp-radius-card:         1rem;
+}

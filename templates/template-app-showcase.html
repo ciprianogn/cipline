@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyApp - Showcase your mobile app with Cipline</title>
+    <link rel="stylesheet" href="../../packages/tokens/src/index.css" />
+    <link rel="stylesheet" href="../../packages/ui/src/index.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--cp-bg-canvas);
+            color: var(--cp-label-primary);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--cp-bg-canvas);
+            border-bottom: 1px solid var(--cp-separator-default);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cp-tint-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--cp-label-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cp-tint-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--cp-label-primary);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--cp-label-secondary);
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .phone-mockup {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-label-primary));
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: var(--cp-shadow-lg);
+            margin: 0 auto;
+        }
+
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: var(--cp-bg-canvas);
+            border-radius: 0 0 25px 25px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--cp-bg-surface);
+            border-radius: 35px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--cp-label-tertiary);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 12px;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: background 0.3s;
+            z-index: 5;
+        }
+
+        .video-overlay:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .play-button {
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--cp-shadow-lg);
+            transition: transform 0.2s;
+        }
+
+        .video-overlay:hover .play-button {
+            transform: scale(1.1);
+        }
+
+        .play-icon {
+            width: 24px;
+            height: 24px;
+            margin-left: 4px;
+            fill: var(--cp-tint-primary);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 40px;
+            background: var(--cp-bg-surface);
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--cp-label-primary);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--cp-label-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .feature-row:nth-child(even) {
+            direction: rtl;
+        }
+
+        .feature-row:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--cp-tint-soft), var(--cp-bg-surface-secondary));
+            border-radius: var(--cp-radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .feature-content h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--cp-label-primary);
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            color: var(--cp-label-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            font-size: 15px;
+            color: var(--cp-label-primary);
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            color: var(--cp-tint-primary);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Screenshots Section */
+        .screenshots-section {
+            padding: 100px 40px;
+        }
+
+        .screenshots-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .screenshot-card {
+            background: var(--cp-bg-surface);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            overflow: hidden;
+            aspect-ratio: 2 / 3;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--cp-shadow-lg);
+            border-color: var(--cp-tint-primary);
+        }
+
+        .screenshot-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 100px 40px;
+            background: var(--cp-bg-surface);
+        }
+
+        .pricing-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--cp-bg-canvas);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            padding: 48px 32px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--cp-tint-primary);
+            box-shadow: var(--cp-shadow-md);
+        }
+
+        .pricing-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--cp-label-primary);
+        }
+
+        .pricing-desc {
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            margin-bottom: 24px;
+        }
+
+        .pricing-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--cp-tint-primary);
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            border-bottom: 1px solid var(--cp-separator-default);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 100px 40px;
+        }
+
+        .download-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .download-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--cp-label-primary);
+        }
+
+        .download-subtitle {
+            font-size: 16px;
+            color: var(--cp-label-secondary);
+            margin-bottom: 48px;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .store-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: var(--cp-bg-surface);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cp-label-primary);
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .store-button:hover {
+            background: var(--cp-bg-surface-secondary);
+            border-color: var(--cp-tint-primary);
+        }
+
+        .store-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .stat-block {
+            padding: 24px;
+            background: var(--cp-bg-surface);
+            border-radius: var(--cp-radius-lg);
+            border: 1px solid var(--cp-separator-default);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--cp-tint-primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cp-bg-surface);
+            border-top: 1px solid var(--cp-separator-default);
+            padding: 48px 40px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cp-label-primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--cp-label-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--cp-tint-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--cp-separator-default);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--cp-label-tertiary);
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 60px 24px;
+                gap: 40px;
+            }
+
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .carousel {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 16px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .features-section,
+            .screenshots-section,
+            .pricing-section,
+            .download-section {
+                padding: 60px 20px;
+            }
+
+            .store-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .store-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .phone-mockup {
+                width: 240px;
+                height: 480px;
+            }
+
+            .phone-mockup::before {
+                width: 120px;
+                height: 20px;
+            }
+
+            .carousel {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">MyApp</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#download">Download</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Your productivity companion</h1>
+                <p class="hero-subtitle">MyApp helps you stay focused, organized, and productive. With powerful features and a beautiful design, it's the perfect tool for professionals.</p>
+                <div class="hero-cta">
+                    <button class="cp-btn cp-btn--primary cp-btn--lg">Download Now</button>
+                    <button class="cp-btn cp-btn--secondary cp-btn--lg">Learn More</button>
+                </div>
+            </div>
+
+            <div style="position: relative; height: 600px;">
+                <div class="phone-mockup">
+                    <div class="phone-screen">App Interface</div>
+                    <div class="video-overlay" onclick="alert('Video would play here')">
+                        <div class="play-button">
+                            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="features-container">
+                <div class="section-header">
+                    <h2 class="section-title">Powerful Features</h2>
+                    <p class="section-subtitle">Everything you need to maximize productivity and stay on top of your tasks.</p>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-image">📋</div>
+                    <div class="feature-content">
+                        <h3>Smart Task Management</h3>
+                        <p>Organize your tasks with intelligent categorization, priority levels, and deadlines. Get real-time notifications so you never miss a deadline.</p>
+                        <ul class="feature-list">
+                            <li>Automatic priority suggestions</li>
+                            <li>Smart categorization AI</li>
+                            <li>Recurring task support</li>
+                            <li>Collaboration features</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--secondary">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-image">📊</div>
+                    <div class="feature-content">
+                        <h3>Advanced Analytics</h3>
+                        <p>Track your productivity with comprehensive analytics. Understand your patterns, identify bottlenecks, and optimize your workflow.</p>
+                        <ul class="feature-list">
+                            <li>Daily productivity metrics</li>
+                            <li>Time tracking insights</li>
+                            <li>Performance trends</li>
+                            <li>Custom reports</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--secondary">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-image">🤝</div>
+                    <div class="feature-content">
+                        <h3>Team Collaboration</h3>
+                        <p>Work seamlessly with your team. Share tasks, assign responsibilities, and communicate directly within the app.</p>
+                        <ul class="feature-list">
+                            <li>Real-time collaboration</li>
+                            <li>Team workspaces</li>
+                            <li>Permission controls</li>
+                            <li>Activity feeds</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--secondary">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots Section -->
+        <section class="screenshots-section" id="screenshots">
+            <div class="screenshots-container">
+                <div class="section-header">
+                    <h2 class="section-title">Beautiful Interface</h2>
+                    <p class="section-subtitle">Explore the intuitive design that makes MyApp a joy to use.</p>
+                </div>
+                <div class="carousel">
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">1️⃣</div>
+                    </div>
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">2️⃣</div>
+                    </div>
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">3️⃣</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section" id="pricing">
+            <div class="pricing-container">
+                <div class="section-header">
+                    <h2 class="section-title">Flexible Pricing</h2>
+                    <p class="section-subtitle">Choose the plan that fits your needs. All plans include a 30-day free trial.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 class="pricing-name">Personal</h3>
+                        <p class="pricing-desc">For individuals</p>
+                        <div class="pricing-price">Free</div>
+                        <ul class="pricing-features">
+                            <li>Unlimited tasks</li>
+                            <li>Basic analytics</li>
+                            <li>Mobile app access</li>
+                            <li>Community support</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--ghost" style="width: 100%;">Get Started</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h3 class="pricing-name">Professional</h3>
+                        <p class="pricing-desc">For teams</p>
+                        <div class="pricing-price">$9.99<span style="font-size: 16px; color: var(--cp-label-secondary);">/month</span></div>
+                        <ul class="pricing-features">
+                            <li>All Personal features</li>
+                            <li>Advanced analytics</li>
+                            <li>Team collaboration</li>
+                            <li>Priority support</li>
+                            <li>Custom integrations</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--primary" style="width: 100%;">Start Free Trial</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section class="download-section" id="download">
+            <div class="download-container">
+                <h2 class="download-title">Ready to get started?</h2>
+                <p class="download-subtitle">Download MyApp today and transform how you work. Available on iOS and Android.</p>
+
+                <div class="store-buttons">
+                    <a href="#" class="store-button">
+                        <div class="store-icon">🍎</div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--cp-label-tertiary);">Download on</div>
+                            <div style="font-weight: 700;">App Store</div>
+                        </div>
+                    </a>
+                    <a href="#" class="store-button">
+                        <div class="store-icon">🤖</div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--cp-label-tertiary);">Get it on</div>
+                            <div style="font-weight: 700;">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-block">
+                        <div class="stat-number">500K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">4.8★</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">50M+</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Updates</a></li>
+                    <li><a href="#">Roadmap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Docs</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">License</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MyApp. All rights reserved.</p>
+            <div style="display: flex; gap: 24px;">
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

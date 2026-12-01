@@ -1,0 +1,12 @@
+{
+  "name": "@cipline/cli",
+  "version": "0.1.0",
+  "description": "CLI para inicializar y agregar componentes de Cipline",
+  "type": "module",
+  "bin": {
+    "cipline": "./src/index.js"
+  },
+  "files": ["src"],
+  "keywords": ["cipline", "cli"],
+  "license": "MIT"
+}

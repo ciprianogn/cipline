@@ -1,0 +1,124 @@
+/* Input text field component */
+
+@layer components {
+  .cp-input-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cp-input-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cp-label-primary);
+  }
+
+  .cp-input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--cp-radius-sm);
+    background-color: var(--cp-bg-surface);
+    border: 1px solid var(--cp-separator-default);
+    font-size: max(1rem, 16px);
+    color: var(--cp-label-primary);
+    width: 100%;
+    appearance: none;
+    outline: none;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-input:hover:not(:disabled) {
+    border-color: var(--cp-label-secondary);
+  }
+
+  .cp-input:focus-visible {
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cp-input--error {
+    border-color: var(--cp-status-danger);
+  }
+
+  .cp-input--error:focus-visible {
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-status-danger);
+  }
+
+  .cp-input--valid {
+    border-color: var(--cp-status-success);
+  }
+
+  .cp-input-wrap--icon-left .cp-input {
+    padding-left: 40px;
+  }
+
+  .cp-input-wrap--icon-right .cp-input {
+    padding-right: 40px;
+  }
+
+  .cp-input__icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cp-label-tertiary);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+
+  .cp-input-wrap--icon-right .cp-input__icon {
+    left: auto;
+    right: 12px;
+  }
+
+  .cp-input__clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--cp-label-tertiary);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-input__clear:hover {
+    color: var(--cp-label-primary);
+  }
+
+  .cp-input-wrap--has-value .cp-input__clear {
+    display: flex;
+  }
+
+  .cp-input-hint {
+    font-size: 0.75rem;
+    color: var(--cp-label-secondary);
+  }
+
+  .cp-input-hint--error {
+    color: var(--cp-status-danger-text);
+  }
+
+  .cp-input-hint--valid {
+    color: var(--cp-status-success-text);
+  }
+
+  .cp-input__counter {
+    font-size: 0.75rem;
+    color: var(--cp-label-tertiary);
+    align-self: flex-end;
+  }
+}

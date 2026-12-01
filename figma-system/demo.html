@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="default-apple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipline — Demo Hito 1: Tokens + Themes</title>
+  <style>
+    /* Inline tokens para demo standalone — en producción se usa @import '@cipline/tokens' */
+
+    /* ── PRIMITIVES ── */
+    :root {
+      --cp-radius-xs: 0.5rem; --cp-radius-sm: 0.75rem; --cp-radius-md: 1rem;
+      --cp-radius-lg: 1.5rem; --cp-radius-xl: 2rem; --cp-radius-pill: 9999px;
+      --cp-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --cp-duration-fast: 150ms; --cp-duration-normal: 250ms;
+      --cp-glass-blur: 20px; --cp-glass-saturate: 180%;
+      --cp-touch-min: 2.75rem;
+      --cp-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    }
+
+    /* ── SEMANTIC LIGHT MODE ── */
+    :root {
+      --cp-bg-canvas: #F5F5F7; --cp-bg-surface: #FFFFFF;
+      --cp-bg-surface-secondary: #F2F2F7; --cp-bg-surface-elevated: #FFFFFF;
+      --cp-glass-regular: rgba(255,255,255,0.78); --cp-glass-thin: rgba(255,255,255,0.65);
+      --cp-label-primary: #1D1D1F; --cp-label-secondary: #6E6E73; --cp-label-tertiary: #86868B;
+      --cp-separator: rgba(0,0,0,0.08); --cp-separator-strong: rgba(0,0,0,0.16);
+      --cp-tint-primary: #0071E3; --cp-tint-primary-hover: #0077ED;
+      --cp-tint-soft: rgba(0,113,227,0.12); --cp-ring-focus: #0071E3;
+      --cp-status-success: #28CD41; --cp-status-warning: #FF9500; --cp-status-danger: #FF3B30;
+      --cp-shadow-sm: 0 1px 2px rgba(0,0,0,0.04); --cp-shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --cp-shadow-lg: 0 12px 32px rgba(0,0,0,0.10);
+      --cp-radius-btn: var(--cp-radius-sm); --cp-radius-card: var(--cp-radius-lg);
+    }
+
+    /* ── DARK MODE ── */
+    .dark, [data-mode="dark"] {
+      --cp-bg-canvas: #000000; --cp-bg-surface: #1C1C1E;
+      --cp-bg-surface-secondary: #2C2C2E; --cp-bg-surface-elevated: #2C2C2E;
+      --cp-glass-regular: rgba(28,28,30,0.78); --cp-glass-thin: rgba(28,28,30,0.65);
+      --cp-label-primary: #F5F5F7; --cp-label-secondary: #98989D; --cp-label-tertiary: #636366;
+      --cp-separator: rgba(255,255,255,0.10); --cp-separator-strong: rgba(255,255,255,0.18);
+      --cp-tint-primary: #0A84FF; --cp-tint-primary-hover: #409CFF;
+      --cp-tint-soft: rgba(10,132,255,0.18); --cp-ring-focus: #0A84FF;
+      --cp-status-success: #30D158; --cp-status-warning: #FF9F0A; --cp-status-danger: #FF453A;
+      --cp-shadow-sm: 0 1px 2px rgba(0,0,0,0.30); --cp-shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+      --cp-shadow-lg: 0 12px 32px rgba(0,0,0,0.60);
+    }
+
+    /* ── TEMAS POR PROYECTO ── */
+    [data-theme="prichelco"] {
+      --cp-tint-primary: #16A34A; --cp-tint-primary-hover: #15803D;
+      --cp-tint-soft: rgba(22,163,74,0.12); --cp-ring-focus: #16A34A;
+      --cp-radius-btn: 1rem; --cp-radius-card: 1.25rem;
+    }
+    [data-theme="sir"] {
+      --cp-tint-primary: #1D4ED8; --cp-tint-primary-hover: #1E40AF;
+      --cp-tint-soft: rgba(29,78,216,0.12); --cp-ring-focus: #1D4ED8;
+      --cp-radius-btn: 0.625rem; --cp-radius-card: 1rem;
+    }
+    [data-theme="yateino"] {
+      --cp-tint-primary: #7C3AED; --cp-tint-primary-hover: #6D28D9;
+      --cp-tint-soft: rgba(124,58,237,0.12); --cp-ring-focus: #7C3AED;
+      --cp-radius-btn: 0.875rem; --cp-radius-card: 1.5rem;
+    }
+    [data-theme="rights"] {
+      --cp-tint-primary: #1E3A8A; --cp-tint-primary-hover: #172554;
+      --cp-tint-soft: rgba(30,58,138,0.10); --cp-ring-focus: #1E3A8A;
+      --cp-radius-btn: 0.5rem; --cp-radius-card: 0.75rem;
+    }
+
+    /* ── BASE LAYOUT ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--cp-font-sans); background: var(--cp-bg-canvas); color: var(--cp-label-primary); transition: background 0.25s var(--cp-ease-spring), color 0.25s var(--cp-ease-spring); }
+    body { min-height: 100dvh; padding: 2rem; }
+
+    /* ── NAVBAR GLASS ── */
+    .navbar {
+      position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 2rem); max-width: 760px; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      background: var(--cp-glass-regular);
+      backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+      -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+      border-radius: 1.5rem;
+      border: 1px solid var(--cp-separator);
+      box-shadow: var(--cp-shadow-sm);
+    }
+    .navbar-brand { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--cp-label-primary); }
+    .navbar-controls { display: flex; gap: 0.5rem; align-items: center; }
+
+    /* ── BOTONES ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.625rem 1.25rem; min-height: var(--cp-touch-min);
+      font-size: 0.9375rem; font-weight: 600; font-family: inherit;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: all var(--cp-duration-fast) var(--cp-ease-spring);
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-bg-canvas), 0 0 0 4px var(--cp-ring-focus); }
+    .btn-primary {
+      background: var(--cp-tint-primary); color: #fff;
+      border-radius: var(--cp-radius-btn);
+    }
+    .btn-primary:hover { background: var(--cp-tint-primary-hover); }
+    .btn-tinted {
+      background: var(--cp-tint-soft); color: var(--cp-tint-primary);
+      border-radius: var(--cp-radius-btn);
+    }
+    .btn-tinted:hover { background: var(--cp-tint-soft); opacity: 0.85; }
+    .btn-secondary {
+      background: var(--cp-bg-surface-secondary); color: var(--cp-label-primary);
+      border-radius: var(--cp-radius-btn); border: 1px solid var(--cp-separator);
+    }
+    .btn-secondary:hover { background: var(--cp-bg-surface-secondary); opacity: 0.8; }
+    .btn-sm { padding: 0.375rem 0.875rem; font-size: 0.875rem; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--cp-bg-surface); border-radius: var(--cp-radius-card);
+      padding: 1.5rem; border: 1px solid var(--cp-separator);
+      box-shadow: var(--cp-shadow-sm); transition: box-shadow 0.2s var(--cp-ease-spring);
+    }
+    .card:hover { box-shadow: var(--cp-shadow-md); }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.25rem 0.625rem; border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .badge-tint    { background: var(--cp-tint-soft); color: var(--cp-tint-primary); }
+    .badge-success { background: rgba(40,205,65,0.14); color: var(--cp-status-success); }
+    .badge-warning { background: rgba(255,149,0,0.14); color: var(--cp-status-warning); }
+    .badge-danger  { background: rgba(255,59,48,0.14); color: var(--cp-status-danger); }
+
+    /* ── SEPARADOR ── */
+    .sep { height: 1px; background: var(--cp-separator); margin: 1.5rem 0; }
+
+    /* ── LAYOUT ── */
+    .main { max-width: 760px; margin: 0 auto; padding-top: 7rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .stack { display: flex; flex-direction: column; gap: 0.75rem; }
+    .row   { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    h1 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 1rem; }
+    p  { color: var(--cp-label-secondary); line-height: 1.6; max-width: 55ch; }
+    .label { font-size: 0.75rem; font-weight: 600; color: var(--cp-label-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+    /* ── SELECT CONTROL ── */
+    select.theme-select {
+      appearance: none; -webkit-appearance: none;
+      background: var(--cp-bg-surface-secondary); color: var(--cp-label-primary);
+      border: 1px solid var(--cp-separator); border-radius: var(--cp-radius-sm);
+      padding: 0.5rem 2rem 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500;
+      font-family: inherit; cursor: pointer; min-height: var(--cp-touch-min);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6E73' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.75rem center;
+    }
+    select.theme-select:focus { outline: none; box-shadow: 0 0 0 2px var(--cp-ring-focus); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR GLASS -->
+  <nav class="navbar" role="navigation" aria-label="Cipline Demo">
+    <span class="navbar-brand">Cipline</span>
+    <div class="navbar-controls">
+      <select class="theme-select" id="themeSelect" aria-label="Seleccionar tema de proyecto" onchange="setTheme(this.value)">
+        <option value="default-apple">Default Apple</option>
+        <option value="prichelco">Prichelco</option>
+        <option value="sir">SIR</option>
+        <option value="yateino">Yateino</option>
+        <option value="rights">Rights</option>
+      </select>
+      <button class="btn btn-secondary btn-sm" onclick="toggleDark()" aria-label="Alternar modo oscuro" id="darkToggle">
+        🌙 Dark
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="stack" style="margin-bottom: 2.5rem;">
+      <h1>Hito 1 — Design System</h1>
+      <p>Tokens CSS semánticos, preset Tailwind, soporte Light/Dark y temas por proyecto. Verificación de criterio de aceptación del Hito 1.</p>
+      <div class="row">
+        <span class="badge badge-tint">@cipline/tokens v0.1.0</span>
+        <span class="badge badge-tint">@cipline/tailwind-preset v0.1.0</span>
+        <span class="badge badge-success">Hito 1 ✓</span>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- BOTONES -->
+    <div style="margin-bottom: 2rem;">
+      <div class="label">Botones — Los 5 Estados</div>
+      <div class="row">
+        <button class="btn btn-primary">Acción Principal</button>
+        <button class="btn btn-tinted">Acción Tinted</button>
+        <button class="btn btn-secondary">Secundario</button>
+        <button class="btn btn-primary" disabled>Deshabilitado</button>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- BADGES -->
+    <div style="margin-bottom: 2rem;">
+      <div class="label">Badges — Estados Semánticos</div>
+      <div class="row">
+        <span class="badge badge-tint">Acento</span>
+        <span class="badge badge-success">Activo</span>
+        <span class="badge badge-warning">Pendiente</span>
+        <span class="badge badge-danger">Error</span>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- CARDS -->
+    <div style="margin-bottom: 2rem;">
+      <div class="label">Tarjetas — Elevación y Radios Concéntricos</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="label" style="margin-bottom: 0.75rem;">Token Activo</div>
+          <div style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--cp-tint-primary); margin-bottom: 0.5rem;" id="accentDisplay">#0071E3</div>
+          <p style="font-size: 0.875rem;">Color de acento cambia instantáneamente al seleccionar otro tema de proyecto.</p>
+        </div>
+        <div class="card" style="background: var(--cp-bg-surface-secondary);">
+          <div class="label" style="margin-bottom: 0.75rem;">Superficie Secundaria</div>
+          <div style="background: var(--cp-bg-surface); border-radius: calc(var(--cp-radius-card) - 1.5rem + 1rem); padding: 1rem; border: 1px solid var(--cp-separator);">
+            <p style="font-size: 0.875rem;">Elemento anidado con radio concéntrico:<br>R_interno = R_card − P_container</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- TEMAS ACTIVOS -->
+    <div>
+      <div class="label">Verificación de Temas</div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 0.5rem;">Tema actual</h2>
+          <code id="themeDisplay" style="color: var(--cp-tint-primary); font-size: 0.875rem;">default-apple</code>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 0.5rem;">Modo actual</h2>
+          <code id="modeDisplay" style="color: var(--cp-tint-primary); font-size: 0.875rem;">Light</code>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const root = document.documentElement
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme)
+      document.getElementById('themeDisplay').textContent = theme
+      updateAccentDisplay()
+    }
+
+    function toggleDark() {
+      const isDark = root.classList.toggle('dark')
+      root.setAttribute('data-mode', isDark ? 'dark' : 'light')
+      document.getElementById('darkToggle').textContent = isDark ? '☀️ Light' : '🌙 Dark'
+      document.getElementById('modeDisplay').textContent = isDark ? 'Dark' : 'Light'
+    }
+
+    function updateAccentDisplay() {
+      const accent = getComputedStyle(root).getPropertyValue('--cp-tint-primary').trim()
+      document.getElementById('accentDisplay').textContent = accent
+    }
+
+    // Sync select with current theme on load
+    document.getElementById('themeSelect').value = root.getAttribute('data-theme') || 'default-apple'
+    updateAccentDisplay()
+  </script>
+</body>
+</html>

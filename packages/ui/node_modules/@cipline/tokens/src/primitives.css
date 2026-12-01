@@ -1,0 +1,141 @@
+/**
+ * @cipline/tokens — Primitives
+ * Escalas base inmutables: colores neutros, espaciado 8pt, radios y sombras brutas.
+ * No usar directamente en componentes; referenciar siempre tokens semánticos de semantic.css.
+ */
+
+:root {
+  /* =====================================================
+   * ESCALA NEUTRA (Apple Gray Ramp)
+   * ===================================================== */
+  --cp-neutral-0:   #FFFFFF;
+  --cp-neutral-50:  #F5F5F7;
+  --cp-neutral-100: #F2F2F7;
+  --cp-neutral-200: #E5E5EA;
+  --cp-neutral-300: #D1D1D6;
+  --cp-neutral-400: #AEAEB2;
+  --cp-neutral-500: #8E8E93;
+  --cp-neutral-600: #636366;
+  --cp-neutral-700: #48484A;
+  --cp-neutral-800: #3A3A3C;
+  --cp-neutral-850: #2C2C2E;
+  --cp-neutral-900: #1C1C1E;
+  --cp-neutral-950: #0A0A0C;
+  --cp-neutral-1000: #000000;
+
+  /* =====================================================
+   * PALETA DE ACENTO APPLE (Blue)
+   * ===================================================== */
+  --cp-blue-300: #69B2FF;
+  --cp-blue-400: #409CFF;
+  --cp-blue-500: #0A84FF;
+  --cp-blue-600: #0071E3;
+  --cp-blue-700: #0062C4;
+  --cp-blue-800: #004EA0;
+
+  /* =====================================================
+   * COLORES DE SISTEMA APPLE
+   * ===================================================== */
+  /* Rojo */
+  --cp-red-light:  #FF3B30;
+  --cp-red-dark:   #FF453A;
+  /* Naranja */
+  --cp-orange-light: #FF9500;
+  --cp-orange-dark:  #FF9F0A;
+  /* Amarillo */
+  --cp-yellow-light: #FFCC00;
+  --cp-yellow-dark:  #FFD60A;
+  /* Verde */
+  --cp-green-light: #28CD41;
+  --cp-green-dark:  #30D158;
+  /* Menta */
+  --cp-mint-light:  #00C7BE;
+  --cp-mint-dark:   #63E6E2;
+  /* Cian */
+  --cp-cyan-light:  #32ADE6;
+  --cp-cyan-dark:   #70D7FF;
+  /* Índigo */
+  --cp-indigo-light: #5856D6;
+  --cp-indigo-dark:  #7D7AFF;
+  /* Púrpura */
+  --cp-purple-light: #AF52DE;
+  --cp-purple-dark:  #BF5AF2;
+  /* Rosa */
+  --cp-pink-light:  #FF2D55;
+  --cp-pink-dark:   #FF375F;
+  /* Marrón */
+  --cp-brown-light: #A2845E;
+  --cp-brown-dark:  #AC8E68;
+
+  /* =====================================================
+   * ESCALA DE ESPACIADO (Base 4pt)
+   * Naming: --cp-space-{n} donde n × 4px = valor real
+   * ===================================================== */
+  --cp-space-1:  0.25rem;   /* 4px  */
+  --cp-space-2:  0.5rem;    /* 8px  */
+  --cp-space-3:  0.75rem;   /* 12px */
+  --cp-space-4:  1rem;      /* 16px */
+  --cp-space-5:  1.25rem;   /* 20px */
+  --cp-space-6:  1.5rem;    /* 24px */
+  --cp-space-8:  2rem;      /* 32px */
+  --cp-space-10: 2.5rem;    /* 40px */
+  --cp-space-12: 3rem;      /* 48px */
+  --cp-space-16: 4rem;      /* 64px */
+  --cp-space-20: 5rem;      /* 80px */
+  --cp-space-24: 6rem;      /* 96px */
+
+  /* =====================================================
+   * ESCALA DE RADIOS CONCÉNTRICOS
+   * Fórmula: R_interno = max(0, R_externo - P_contenedor)
+   * ===================================================== */
+  --cp-radius-xs:   0.5rem;    /* 8px   — Badges, checkboxes, chips pequeños */
+  --cp-radius-sm:   0.75rem;   /* 12px  — Inputs, botones estándar, tooltips */
+  --cp-radius-md:   1rem;      /* 16px  — Hijos directos de tarjetas (imágenes, sub-cards) */
+  --cp-radius-lg:   1.5rem;    /* 24px  — Tarjetas principales */
+  --cp-radius-xl:   2rem;      /* 32px  — Modales, Bottom Sheets, Hero containers */
+  --cp-radius-2xl:  2.5rem;    /* 40px  — Surfaces de primer nivel muy grandes */
+  --cp-radius-pill: 9999px;    /* Cápsulas, Segmented Controls, Toggle switches */
+
+  /* =====================================================
+   * SOMBRAS BRUTAS (Shadow Scale)
+   * Ajustadas en semantic.css para Light y Dark Mode
+   * ===================================================== */
+  --cp-shadow-sm-light:     0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --cp-shadow-md-light:     0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --cp-shadow-lg-light:     0 12px 32px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --cp-shadow-sheet-light:  0 24px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  --cp-shadow-sm-dark:      0 1px 2px rgba(0, 0, 0, 0.30);
+  --cp-shadow-md-dark:      0 4px 16px rgba(0, 0, 0, 0.45);
+  --cp-shadow-lg-dark:      0 12px 32px rgba(0, 0, 0, 0.60);
+  --cp-shadow-sheet-dark:   0 24px 48px rgba(0, 0, 0, 0.75);
+
+  /* =====================================================
+   * CURVAS DE MOVIMIENTO (Spring Physics)
+   * ===================================================== */
+  --cp-ease-spring:    cubic-bezier(0.22, 1, 0.36, 1);
+  --cp-ease-ios-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --cp-ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);
+  --cp-ease-out:       cubic-bezier(0, 0, 0.2, 1);
+
+  --cp-duration-instant: 100ms;
+  --cp-duration-fast:    150ms;
+  --cp-duration-normal:  250ms;
+  --cp-duration-slow:    380ms;
+  --cp-duration-sheet:   420ms;
+
+  /* =====================================================
+   * TIPOGRAFÍA
+   * ===================================================== */
+  --cp-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                  "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --cp-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+                  Consolas, "Liberation Mono", monospace;
+
+  /* =====================================================
+   * ERGONOMÍA
+   * ===================================================== */
+  --cp-touch-min: 2.75rem;    /* 44px — Área táctil mínima Apple HIG */
+  --cp-prose-measure: 65ch;   /* Longitud de línea óptima (50-75 chars) */
+  --cp-input-safe-size: max(1rem, 16px); /* Evita zoom en Safari iOS */
+}

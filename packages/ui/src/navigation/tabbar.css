@@ -1,0 +1,51 @@
+/* Tabbar component */
+
+@layer components {
+  .cp-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+    background-color: var(--cp-glass-regular);
+    border-top: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--cp-label-tertiary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    border: none;
+    background-color: transparent;
+  }
+
+  .cp-tabbar__item[aria-selected="true"] {
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-tabbar__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cp-tabbar__label {
+    font-size: 0.625rem;
+    font-weight: 500;
+  }
+}

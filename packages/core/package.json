@@ -1,0 +1,29 @@
+{
+  "name": "@cipline/core",
+  "version": "0.1.0",
+  "description": "Motor interactivo de Cipline — plugins JS/TS sin dependencias (<8KB gzipped)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --minify --target es2022 --treeshake --out-dir dist",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "size": "tsup src/index.ts --format esm --minify --metafile && node -e \"const s=require('fs');const b=s.readFileSync('dist/index.js');const {createGzip}=require('zlib');const {pipeline}=require('stream');let size=0;const gz=createGzip();gz.on('data',c=>size+=c.length);gz.on('end',()=>console.log('gzipped:',size,'bytes'));gz.write(b);gz.end();\""
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "keywords": ["cipline", "interactive", "modal", "sheet", "dropdown", "tabs", "apple-hig", "accessible"],
+  "license": "MIT",
+  "sideEffects": false
+}

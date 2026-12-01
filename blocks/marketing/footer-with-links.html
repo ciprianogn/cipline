@@ -1,0 +1,121 @@
+<!-- 4-column footer with logo, newsletter form, and 3 link columns -->
+<!-- Newsletter: email input + primary CTA button -->
+<!-- Dark background variant with divider and legal/copyright row -->
+
+<footer style="background-color: var(--cp-bg-surface); border-top: 1px solid var(--cp-separator-default); padding: 64px 24px 32px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <!-- Main Footer Content -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+      <!-- Left Column: Logo + Newsletter -->
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft)); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 16px;">C</div>
+          <span style="color: var(--cp-label-primary); font-size: 16px; font-weight: 700;">Cipline</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 24px;">Stay updated with the latest Cipline releases and design system tips.</p>
+
+        <!-- Newsletter Form -->
+        <div class="cp-form-group" style="display: flex; gap: 8px; margin-bottom: 24px;">
+          <input type="email" placeholder="Enter your email" class="cp-input" style="flex: 1; background-color: var(--cp-bg-canvas); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 10px 12px; font-size: 14px; color: var(--cp-label-primary); min-height: 40px; transition: border-color var(--cp-motion-fast) var(--cp-ease-spring);" />
+          <button class="cp-btn cp-btn--primary" style="background-color: var(--cp-tint-primary); color: white; border: none; border-radius: var(--cp-radius-md); padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; transition: all var(--cp-motion-fast) var(--cp-ease-spring); white-space: nowrap;">
+            Subscribe
+          </button>
+        </div>
+        <p style="color: var(--cp-label-tertiary); font-size: 12px; line-height: 1.5;">We respect your privacy. Unsubscribe at any time.</p>
+      </div>
+
+      <!-- Column 1: Links -->
+      <div>
+        <h4 style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Product</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Components</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Documentation</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Pricing</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Changelog</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Roadmap</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Links -->
+      <div>
+        <h4 style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Resources</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Blog</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Community</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Support</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Status</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Contact</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Links -->
+      <div>
+        <h4 style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Legal</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Privacy</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Terms</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">License</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Conduct</a>
+          </li>
+          <li style="margin-bottom: 12px;">
+            <a href="#" style="color: var(--cp-label-secondary); font-size: 14px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Security</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div style="height: 1px; background-color: var(--cp-separator-default); margin-bottom: 24px;"></div>
+
+    <!-- Bottom Row: Legal and Copyright -->
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">Copyright © 2024 Cipline Inc.</p>
+        <div style="display: flex; gap: 16px;">
+          <a href="#" style="color: var(--cp-label-tertiary); font-size: 13px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Privacy Policy</a>
+          <a href="#" style="color: var(--cp-label-tertiary); font-size: 13px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Terms of Service</a>
+          <a href="#" style="color: var(--cp-label-tertiary); font-size: 13px; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring);">Cookies</a>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background-color: var(--cp-bg-canvas); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); color: var(--cp-label-secondary); text-decoration: none; transition: all var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7a10.6 10.6 0 01-9.5 5M17 6.1A6 6 0 0012.82 7"/>
+          </svg>
+        </a>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background-color: var(--cp-bg-canvas); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); color: var(--cp-label-secondary); text-decoration: none; transition: all var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

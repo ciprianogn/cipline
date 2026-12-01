@@ -1,0 +1,58 @@
+<!-- Single large testimonial with centered layout and navigation -->
+<!-- Features large quotation mark icon, expanded quote text, and prev/next buttons -->
+<!-- Minimal but impactful design for hero sections -->
+
+<section class="cp-testimonials-single" style="padding: 64px 24px; background-color: var(--cp-bg-surface); display: flex; align-items: center; justify-content: center; min-height: 500px;">
+  <div style="max-width: 700px; text-align: center;">
+    <!-- Quotation Mark Icon -->
+    <div style="margin-bottom: 32px;">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin: 0 auto;">
+        <path d="M12 48C12 56.8366 19.1634 64 28 64C36.8366 64 44 56.8366 44 48V40C44 23.4315 33.6274 10 20 10C18.8954 10 18 10.8954 18 12V20C18 21.1046 18.8954 22 20 22C28.8366 22 36 29.1634 36 38V48C36 51.3137 33.3137 54 30 54C26.6863 54 24 51.3137 24 48V40C24 38.8954 23.1046 38 22 38H14C12.8954 38 12 38.8954 12 40V48Z" fill="var(--cp-tint-soft)" opacity="0.3"/>
+        <path d="M44 48C44 56.8366 51.1634 64 60 64C68.8366 64 76 56.8366 76 48V40C76 23.4315 65.6274 10 52 10C50.8954 10 50 10.8954 50 12V20C50 21.1046 50.8954 22 52 22C60.8366 22 68 29.1634 68 38V48C68 51.3137 65.3137 54 62 54C58.6863 54 56 51.3137 56 48V40C56 38.8954 55.1046 38 54 38H46C44.8954 38 44 38.8954 44 40V48Z" fill="var(--cp-tint-soft)" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Quote Text -->
+    <blockquote style="margin: 0 0 32px 0;">
+      <p style="font-size: 28px; font-weight: 500; line-height: 1.5; color: var(--cp-label-primary); margin: 0 0 24px 0;">
+        "Cipline has been nothing short of transformative for our entire organization. The team went from scattered communication across five different tools to having everything centralized. What impressed me most was how intuitive it was—zero training required. We're now shipping 60% faster and everyone is happier."
+      </p>
+    </blockquote>
+
+    <!-- Author Info -->
+    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 32px;">
+      <div class="cp-avatar cp-avatar--md" style="width: 56px; height: 56px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-bottom: 16px;"></div>
+
+      <div>
+        <p style="font-size: 16px; font-weight: 700; color: var(--cp-label-primary); margin: 0;">
+          Victoria Thompson
+        </p>
+        <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 4px 0 0 0;">
+          Chief Operating Officer, Momentum Labs
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div style="display: flex; justify-content: center; gap: 16px;">
+      <button style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--cp-radius-md); border: 1px solid var(--cp-separator-default); background-color: var(--cp-bg-canvas); cursor: pointer; transition: all 0.2s; color: var(--cp-label-primary);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--cp-radius-md); border: 1px solid var(--cp-separator-default); background-color: var(--cp-bg-canvas); cursor: pointer; transition: all 0.2s; color: var(--cp-label-primary);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Indicator Dots -->
+    <div style="display: flex; justify-content: center; gap: 8px; margin-top: 20px;">
+      <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--cp-tint-primary);"></div>
+      <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--cp-separator-default);"></div>
+      <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--cp-separator-default);"></div>
+    </div>
+  </div>
+</section>

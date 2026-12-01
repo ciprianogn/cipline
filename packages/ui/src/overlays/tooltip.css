@@ -1,0 +1,51 @@
+/* Tooltip — Etiqueta flotante accesible (role="tooltip") */
+@layer components {
+  .cp-tooltip {
+    position: absolute;
+    z-index: 500;
+    max-width: 240px;
+    padding: 6px 10px;
+    border-radius: var(--cp-radius-xs);
+    background-color: var(--cp-label-primary);
+    color: var(--cp-bg-surface);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    pointer-events: none;
+    box-shadow: var(--cp-shadow-md);
+    animation: cp-tooltip-in var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  @keyframes cp-tooltip-in {
+    from { opacity: 0; transform: scale(0.95) }
+    to   { opacity: 1; transform: scale(1) }
+  }
+
+  .cp-tooltip[hidden] {
+    display: none;
+  }
+
+  /* Arrow (opcional, via ::before en posición dinámica) */
+  .cp-tooltip--arrow-bottom::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--cp-label-primary);
+    border-bottom: none;
+  }
+
+  .cp-tooltip--arrow-top::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: var(--cp-label-primary);
+    border-top: none;
+  }
+}

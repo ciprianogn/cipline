@@ -1,0 +1,113 @@
+<!-- Contact form with 2-column layout: form on left, contact info on right -->
+<!-- Uses cp-input, cp-label, and includes address, phone, email with icons -->
+<!-- Includes map placeholder and form submission button -->
+
+<div style="background-color: var(--cp-bg-canvas); padding: 48px 24px;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <!-- Page Header -->
+    <div style="margin-bottom: 48px; text-align: center;">
+      <h1 style="color: var(--cp-label-primary); font-size: 36px; font-weight: 700; margin: 0 0 12px 0;">Get in Touch</h1>
+      <p style="color: var(--cp-label-secondary); font-size: 16px; margin: 0;">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
+      <!-- Left: Contact Form -->
+      <div>
+        <form style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Name Field -->
+          <div class="cp-form-group">
+            <label class="cp-label" style="display: block; color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin-bottom: 8px;">Your Name</label>
+            <input class="cp-input" type="text" placeholder="John Doe" style="width: 100%; padding: 12px 16px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-primary); font-size: 14px; box-sizing: border-box; min-height: 44px;"/>
+          </div>
+
+          <!-- Email Field -->
+          <div class="cp-form-group">
+            <label class="cp-label" style="display: block; color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin-bottom: 8px;">Email Address</label>
+            <input class="cp-input" type="email" placeholder="john@example.com" style="width: 100%; padding: 12px 16px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-primary); font-size: 14px; box-sizing: border-box; min-height: 44px;"/>
+          </div>
+
+          <!-- Subject Field -->
+          <div class="cp-form-group">
+            <label class="cp-label" style="display: block; color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin-bottom: 8px;">Subject</label>
+            <select style="width: 100%; padding: 12px 16px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-primary); font-size: 14px; cursor: pointer; min-height: 44px;">
+              <option>Select a subject</option>
+              <option>General Inquiry</option>
+              <option>Support</option>
+              <option>Sales</option>
+              <option>Partnership</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+
+          <!-- Message Field -->
+          <div class="cp-form-group">
+            <label class="cp-label" style="display: block; color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin-bottom: 8px;">Message</label>
+            <textarea placeholder="Tell us more about your inquiry..." style="width: 100%; padding: 12px 16px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-primary); font-size: 14px; box-sizing: border-box; min-height: 120px; font-family: inherit; resize: vertical;"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button class="cp-btn cp-btn--primary" style="padding: 12px 24px; min-height: 44px; border: none; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; font-size: 14px; font-weight: 600; cursor: pointer;">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: Contact Information Sidebar -->
+      <div>
+        <!-- Map Placeholder -->
+        <div style="width: 100%; height: 240px; border-radius: var(--cp-radius-lg); background: linear-gradient(135deg, var(--cp-tint-soft), var(--cp-bg-surface-secondary)); display: flex; align-items: center; justify-content: center; margin-bottom: 32px; border: 1px solid var(--cp-separator-default);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="1.5">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/>
+          </svg>
+        </div>
+
+        <!-- Contact Information Cards -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Address -->
+          <div class="cp-card cp-card--elevated" style="padding: 20px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/>
+                </svg>
+              </div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin: 0;">Address</p>
+                <p style="color: var(--cp-label-secondary); font-size: 13px; margin: 4px 0 0 0;">123 Innovation Street<br/>San Francisco, CA 94105<br/>United States</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="cp-card cp-card--elevated" style="padding: 20px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.92 7.02C17.45 6.18 16.51 5.55 15.46 5.55c-1.05 0-2 .63-2.47 1.47C12.4 5.6 11.4 5 10.16 5 8.68 5 7.47 6.01 7.02 7.3c-.45 1.29-.45 2.42 0 3.71 0 0 1.97 2.25 5.44 5.12.98-1.2 1.6-2.17 1.6-2.17.47-.84 1.42-1.47 2.47-1.47 1.05 0 1.99.63 2.46 1.47C18.37 12.73 18.37 11.6 17.92 7.02zM3 10h4v8H3z"/>
+                </svg>
+              </div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin: 0;">Phone</p>
+                <p style="color: var(--cp-label-secondary); font-size: 13px; margin: 4px 0 0 0;">+1 (555) 123-4567</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="cp-card cp-card--elevated" style="padding: 20px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 44px; height: 44px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 600; margin: 0;">Email</p>
+                <p style="color: var(--cp-label-secondary); font-size: 13px; margin: 4px 0 0 0;">hello@cipline.io</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

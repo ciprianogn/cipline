@@ -1,0 +1,44 @@
+<!-- Full-width newsletter section -->
+<!-- Centered icon (email SVG in tint-soft circle), headline, subtitle, email input + subscribe button -->
+<!-- Privacy note below in tertiary label color -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 80px 24px;">
+  <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <!-- Icon -->
+    <div style="width: 80px; height: 80px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; margin: 0 auto 32px;">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M4 6l8 6 8-6"/>
+      </svg>
+    </div>
+
+    <!-- Headline -->
+    <h2 style="color: var(--cp-label-primary); font-size: 32px; font-weight: 700; margin-bottom: 12px;">Stay in the loop</h2>
+
+    <!-- Subtitle -->
+    <p style="color: var(--cp-label-secondary); font-size: 16px; line-height: 1.6; margin-bottom: 32px;">Get the latest Cipline updates, design tips, and community highlights delivered to your inbox every two weeks.</p>
+
+    <!-- Newsletter Form -->
+    <form style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+      <div style="display: flex; gap: 8px;">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          class="cp-input"
+          required
+          style="flex: 1; background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); padding: 12px 16px; font-size: 14px; color: var(--cp-label-primary); min-height: 44px; transition: all var(--cp-motion-fast) var(--cp-ease-spring);"
+        />
+        <button
+          type="submit"
+          class="cp-btn cp-btn--primary"
+          style="background-color: var(--cp-tint-primary); color: white; border: none; border-radius: var(--cp-radius-md); padding: 12px 32px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; white-space: nowrap; transition: all var(--cp-motion-fast) var(--cp-ease-spring);"
+        >
+          Subscribe
+        </button>
+      </div>
+    </form>
+
+    <!-- Privacy Note -->
+    <p style="color: var(--cp-label-tertiary); font-size: 12px; line-height: 1.6; margin: 0;">We care about your privacy. No spam, unsubscribe anytime. Read our <a href="#" style="color: var(--cp-label-secondary); text-decoration: underline; cursor: pointer;">privacy policy</a>.</p>
+  </div>
+</section>

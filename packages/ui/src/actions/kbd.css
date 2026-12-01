@@ -1,0 +1,28 @@
+/* Keyboard Key */
+
+@layer components {
+  .cp-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: var(--cp-radius-xs);
+    background-color: var(--cp-bg-surface-secondary);
+    border: 1px solid var(--cp-separator-default);
+    box-shadow: 0 1px 0 var(--cp-separator-default);
+    font-family: var(--cp-font-mono);
+    font-size: 0.75rem;
+    color: var(--cp-label-secondary);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* Sizes */
+  .cp-kbd--sm {
+    height: 20px;
+    font-size: 0.6875rem;
+    padding: 0 4px;
+  }
+}

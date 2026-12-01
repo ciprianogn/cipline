@@ -1,0 +1,108 @@
+<!-- Blog post grid in 3 columns -->
+<!-- Each cp-card cp-card--elevated cp-card--interactive with cover image, category badge, title, excerpt, author avatar, name, and date -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="color: var(--cp-label-primary); font-size: 32px; font-weight: 700; margin-bottom: 8px;">Latest from the Blog</h2>
+    <p style="color: var(--cp-label-secondary); font-size: 16px; margin-bottom: 48px;">Insights, tips, and updates about UI design and component systems</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+      <!-- Blog Card 1 -->
+      <div class="cp-card cp-card--elevated cp-card--interactive" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); overflow: hidden; box-shadow: var(--cp-shadow-sm); transition: all var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+        <!-- Cover Image Placeholder -->
+        <div style="width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--cp-tint-soft) 0%, var(--cp-tint-primary) 100%); display: flex; align-items: center; justify-content: center;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="1" opacity="0.5">
+            <rect x="8" y="8" width="48" height="48" rx="4"/>
+            <circle cx="20" cy="20" r="3"/>
+            <path d="M8 40l16-20 16 20M40 24l8-8v24"/>
+          </svg>
+        </div>
+        <!-- Content -->
+        <div style="padding: 24px;">
+          <!-- Category Badge -->
+          <span class="cp-badge" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; display: inline-block;">Design</span>
+          <!-- Title -->
+          <h3 style="color: var(--cp-label-primary); font-size: 18px; font-weight: 700; margin: 12px 0; line-height: 1.4;">Mastering Color Palettes for Modern UIs</h3>
+          <!-- Excerpt -->
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Learn how to create harmonious color systems that work across light and dark modes while maintaining accessibility standards.</p>
+          <!-- Author and Date -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700;">SH</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 13px; font-weight: 600; margin: 0;">Sarah H.</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">8 min read</p>
+              </div>
+            </div>
+            <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">Dec 15</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 2 -->
+      <div class="cp-card cp-card--elevated cp-card--interactive" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); overflow: hidden; box-shadow: var(--cp-shadow-sm); transition: all var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+        <!-- Cover Image Placeholder -->
+        <div style="width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="1" opacity="0.5">
+            <path d="M8 24h48v28a4 4 0 01-4 4H12a4 4 0 01-4-4V24z"/>
+            <path d="M24 24V12a4 4 0 014-4h8a4 4 0 014 4v12"/>
+            <circle cx="20" cy="40" r="2"/>
+            <circle cx="32" cy="40" r="2"/>
+            <circle cx="44" cy="40" r="2"/>
+          </svg>
+        </div>
+        <!-- Content -->
+        <div style="padding: 24px;">
+          <!-- Category Badge -->
+          <span class="cp-badge" style="background-color: #667eea22; color: #667eea; border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; display: inline-block;">Development</span>
+          <!-- Title -->
+          <h3 style="color: var(--cp-label-primary); font-size: 18px; font-weight: 700; margin: 12px 0; line-height: 1.4;">Building Accessible Components: A Complete Guide</h3>
+          <!-- Excerpt -->
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Everything you need to know about WCAG compliance, keyboard navigation, and ARIA labels for inclusive design.</p>
+          <!-- Author and Date -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 32px; height: 32px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700;">JK</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 13px; font-weight: 600; margin: 0;">James K.</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">12 min read</p>
+              </div>
+            </div>
+            <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">Dec 10</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 3 -->
+      <div class="cp-card cp-card--elevated cp-card--interactive" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); overflow: hidden; box-shadow: var(--cp-shadow-sm); transition: all var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+        <!-- Cover Image Placeholder -->
+        <div style="width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="1" opacity="0.5">
+            <path d="M12 20h40a4 4 0 014 4v20a4 4 0 01-4 4H12a4 4 0 01-4-4V24a4 4 0 014-4z"/>
+            <path d="M12 24l20 12 20-12"/>
+          </svg>
+        </div>
+        <!-- Content -->
+        <div style="padding: 24px;">
+          <!-- Category Badge -->
+          <span class="cp-badge" style="background-color: #f5576c22; color: #f5576c; border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; display: inline-block;">Best Practices</span>
+          <!-- Title -->
+          <h3 style="color: var(--cp-label-primary); font-size: 18px; font-weight: 700; margin: 12px 0; line-height: 1.4;">Component Composition Patterns that Scale</h3>
+          <!-- Excerpt -->
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Discover proven patterns for composing components that remain flexible and maintainable as your design system grows.</p>
+          <!-- Author and Date -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 32px; height: 32px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700;">EM</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 13px; font-weight: 600; margin: 0;">Emma M.</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">10 min read</p>
+              </div>
+            </div>
+            <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 0;">Dec 5</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

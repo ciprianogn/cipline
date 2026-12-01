@@ -1,0 +1,124 @@
+<!-- 2x3 grid of stat cards with icons, values, and sparkline placeholders -->
+<!-- Each cp-card cp-card--elevated contains icon, label, value, percentage badge, and SVG sparkline -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="color: var(--cp-label-primary); font-size: 32px; font-weight: 700; margin-bottom: 8px;">Key Metrics</h2>
+    <p style="color: var(--cp-label-secondary); font-size: 16px; margin-bottom: 48px;">Real-time performance indicators across the platform</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <!-- Stat Card 1 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M12 2L15.09 8.26H22L17.55 12.74L19.64 19.26L12 14.98L4.36 19.26L6.45 12.74L2 8.26H8.91L12 2Z"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+12%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Customer Satisfaction</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">4.8/5.0</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 30 Q 25 20, 50 15 T 100 10 T 150 12 T 200 8" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 32 Q 25 22, 50 18 T 100 12 T 150 15 T 200 10" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stat Card 2 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+              <path d="M13 2v7h7"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+8%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Total Projects</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">2,847</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 32 Q 25 25, 50 18 T 100 8 T 150 5 T 200 2" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 34 Q 25 27, 50 20 T 100 10 T 150 7 T 200 4" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stat Card 3 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+24%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Active Users</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">18.9K</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 28 Q 25 18, 50 12 T 100 5 T 150 8 T 200 2" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 30 Q 25 20, 50 14 T 100 7 T 150 10 T 200 4" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stat Card 4 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+5%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Happiness Score</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">92%</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 15 Q 25 8, 50 5 T 100 3 T 150 2 T 200 1" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 18 Q 25 10, 50 7 T 100 5 T 150 4 T 200 3" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stat Card 5 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+18%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Revenue Growth</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">$485K</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 32 Q 25 20, 50 10 T 100 2 T 150 8 T 200 4" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 34 Q 25 22, 50 12 T 100 4 T 150 10 T 200 6" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stat Card 6 -->
+      <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; box-shadow: var(--cp-shadow-sm);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div style="width: 48px; height: 48px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+              <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+              <path d="M10 17l-3-3 1.41-1.41L10 14.17l5.59-5.59L17 10l-7 7z"/>
+            </svg>
+          </div>
+          <span class="cp-badge cp-badge--success" style="background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 4px 12px; font-size: 12px; font-weight: 600;">+3%</span>
+        </div>
+        <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Security Score</p>
+        <h3 style="color: var(--cp-label-primary); font-size: 28px; font-weight: 700; margin-bottom: 16px;">98/100</h3>
+        <svg style="width: 100%; height: 40px;" viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+          <path d="M0 18 Q 25 12, 50 8 T 100 2 T 150 6 T 200 5" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none" opacity="0.3"/>
+          <path d="M0 20 Q 25 14, 50 10 T 100 4 T 150 8 T 200 7" stroke="var(--cp-tint-primary)" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

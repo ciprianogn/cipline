@@ -1,0 +1,81 @@
+/* Stepper numeric input component */
+
+@layer components {
+  .cp-stepper {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    border-radius: var(--cp-radius-btn);
+    border: 1px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    overflow: hidden;
+  }
+
+  .cp-stepper--lg {
+    height: 52px;
+  }
+
+  .cp-stepper__btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: var(--cp-tint-primary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cp-stepper__btn:hover:not(:disabled) {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-stepper__btn:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--cp-ring-focus);
+  }
+
+  .cp-stepper__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cp-stepper--lg .cp-stepper__btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cp-stepper__input {
+    flex: 1;
+    width: 56px;
+    padding: 0 12px;
+    text-align: center;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-size: max(1rem, 16px);
+    color: var(--cp-label-primary);
+    font-family: var(--cp-font-mono);
+    font-weight: 500;
+  }
+
+  /* Hide spin buttons */
+  .cp-stepper__input::-webkit-outer-spin-button,
+  .cp-stepper__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .cp-stepper__input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  .cp-stepper__input:disabled {
+    opacity: 0.4;
+  }
+}

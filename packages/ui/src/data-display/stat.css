@@ -1,0 +1,56 @@
+/* Stat */
+
+@layer components {
+  .cp-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: var(--cp-radius-card);
+    background-color: var(--cp-bg-surface);
+    border: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-stat__label {
+    font-size: 0.8125rem;
+    color: var(--cp-label-secondary);
+    font-weight: 500;
+  }
+
+  .cp-stat__value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cp-label-primary);
+    line-height: 1;
+  }
+
+  .cp-stat__change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    width: fit-content;
+  }
+
+  .cp-stat__change--up {
+    color: var(--cp-status-success-text);
+  }
+
+  .cp-stat__change--down {
+    color: var(--cp-status-danger-text);
+  }
+
+  .cp-stat__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--cp-radius-sm);
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    flex-shrink: 0;
+  }
+}

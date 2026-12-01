@@ -1,0 +1,103 @@
+<!-- Notifications settings with categories and toggles -->
+<!-- Uses cp-switch, cp-switch__track, cp-switch__thumb classes -->
+<!-- Groups separated by visual dividers -->
+
+<div style="max-width: 600px; margin: 0 auto; background-color: var(--cp-bg-canvas); padding: 32px;">
+  <h2 style="color: var(--cp-label-primary); font-size: 24px; font-weight: 600; margin: 0 0 24px 0;">Notification Preferences</h2>
+
+  <!-- Email Notifications Group -->
+  <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--cp-separator-default);">
+    <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin: 0 0 16px 0;">Email Notifications</h3>
+    <ul style="list-style: none; padding: 0; margin: 0; gap: 12px; display: flex; flex-direction: column;">
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Marketing Emails</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Receive updates about new features and promotions</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; right: 2px; transition: right 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Account Alerts</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Important notifications about your account security</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; right: 2px; transition: right 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Weekly Digest</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Summary of your account activity</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-separator-default); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; left: 2px; transition: left 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Push Notifications Group -->
+  <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--cp-separator-default);">
+    <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin: 0 0 16px 0;">Push Notifications</h3>
+    <ul style="list-style: none; padding: 0; margin: 0; gap: 12px; display: flex; flex-direction: column;">
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Real-time Updates</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Get notified of important events instantly</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; right: 2px; transition: right 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Comments & Mentions</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Notify when someone mentions or replies to you</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-separator-default); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; left: 2px; transition: left 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SMS Notifications Group -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin: 0 0 16px 0;">SMS Notifications</h3>
+    <ul style="list-style: none; padding: 0; margin: 0; gap: 12px; display: flex; flex-direction: column;">
+      <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-md);">
+        <div>
+          <p style="color: var(--cp-label-primary); font-size: 14px; font-weight: 500; margin: 0;">Critical Alerts</p>
+          <p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 4px 0 0 0;">Only for urgent security-related incidents</p>
+        </div>
+        <label class="cp-switch" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-switch__track" style="width: 44px; height: 24px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary); position: relative; transition: background-color 0.2s;">
+            <div class="cp-switch__thumb" style="width: 20px; height: 20px; border-radius: var(--cp-radius-pill); background-color: white; position: absolute; top: 2px; right: 2px; transition: right 0.2s; box-shadow: var(--cp-shadow-sm);"></div>
+          </div>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Save Button -->
+  <button class="cp-btn cp-btn--primary" style="width: 100%; padding: 12px 24px; min-height: 44px; border: none; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; font-size: 14px; font-weight: 600; cursor: pointer;">Save Preferences</button>
+</div>

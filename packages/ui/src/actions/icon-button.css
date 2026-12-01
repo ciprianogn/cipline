@@ -1,0 +1,73 @@
+/* Icon Button */
+
+@layer components {
+  .cp-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    flex-shrink: 0;
+    border-radius: var(--cp-radius-sm);
+    background-color: transparent;
+    color: var(--cp-label-secondary);
+    border: none;
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-icon-btn:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-icon-btn:active {
+    transform: scale(0.98);
+  }
+
+  .cp-icon-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-icon-btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* Variants */
+  .cp-icon-btn--circle {
+    border-radius: 50%;
+  }
+
+  .cp-icon-btn--primary {
+    background-color: var(--cp-tint-primary);
+    color: white;
+  }
+
+  .cp-icon-btn--primary:hover {
+    filter: brightness(0.9);
+  }
+
+  .cp-icon-btn--surface {
+    background-color: var(--cp-bg-surface);
+    box-shadow: var(--cp-shadow-sm);
+    border: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-icon-btn--surface:hover {
+    background-color: var(--cp-bg-surface-elevated);
+  }
+
+  /* Sizes */
+  .cp-icon-btn--sm {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .cp-icon-btn--lg {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}

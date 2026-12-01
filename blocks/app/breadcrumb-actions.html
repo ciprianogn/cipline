@@ -1,0 +1,46 @@
+<!-- Page header with breadcrumbs on left and action buttons on right, plus quick-filter tab pills -->
+<!-- Uses cp-breadcrumbs, cp-btn--primary, and tab-style pills -->
+<!-- Includes breadcrumb navigation, export and new item buttons, and filter tabs -->
+
+<div style="background-color: var(--cp-bg-canvas); padding: 24px;">
+  <!-- Header Row: Breadcrumbs and Actions -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px;">
+    <!-- Breadcrumbs -->
+    <nav class="cp-breadcrumbs" style="display: flex; align-items: center; gap: 8px;">
+      <a href="#" style="color: var(--cp-tint-primary); font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Home
+      </a>
+      <span style="color: var(--cp-label-tertiary); font-size: 14px;">/</span>
+      <a href="#" class="cp-breadcrumbs__item" style="color: var(--cp-tint-primary); font-size: 14px; text-decoration: none;">Projects</a>
+      <span style="color: var(--cp-label-tertiary); font-size: 14px;">/</span>
+      <span style="color: var(--cp-label-secondary); font-size: 14px;">Current Project</span>
+    </nav>
+
+    <!-- Action Buttons -->
+    <div style="display: flex; gap: 12px;">
+      <button class="cp-btn cp-btn--secondary" style="padding: 10px 16px; min-height: 44px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: transparent; color: var(--cp-label-primary); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export
+      </button>
+      <button class="cp-btn cp-btn--primary" style="padding: 10px 16px; min-height: 44px; border: none; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        New Item
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Filter Tabs -->
+  <div style="display: flex; gap: 8px;">
+    <button style="padding: 8px 16px; border: 2px solid var(--cp-tint-primary); border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px;">All</button>
+    <button style="padding: 8px 16px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-pill); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px;">Active</button>
+    <button style="padding: 8px 16px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-pill); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px;">Archived</button>
+    <button style="padding: 8px 16px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-pill); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px;">Recent</button>
+  </div>
+</div>

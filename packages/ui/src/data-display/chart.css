@@ -1,0 +1,55 @@
+/* Chart */
+
+@layer components {
+  .cp-chart {
+    border-radius: var(--cp-radius-card);
+    background-color: var(--cp-bg-surface);
+    padding: 20px;
+    border: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-chart__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .cp-chart__title {
+    font-weight: 600;
+    color: var(--cp-label-primary);
+  }
+
+  .cp-chart__subtitle {
+    font-size: 0.875rem;
+    color: var(--cp-label-secondary);
+    margin-top: 2px;
+  }
+
+  .cp-chart__canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .cp-chart__legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .cp-chart__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--cp-label-secondary);
+  }
+
+  .cp-chart__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--cp-radius-pill);
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,127 @@
+<!-- Transactions table with filter row, merchant icons, amounts, and totals footer -->
+<!-- Uses semantic table structure with status badges and color-coded amounts -->
+<!-- Includes filter controls: search, status dropdown, and date range -->
+
+<div style="background-color: var(--cp-bg-canvas); padding: 24px;">
+  <!-- Filter Row -->
+  <div style="display: flex; gap: 12px; margin-bottom: 24px; align-items: center;">
+    <div class="cp-search" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" placeholder="Search transactions..." style="flex: 1; border: none; background: transparent; outline: none; color: var(--cp-label-primary); font-size: 14px; padding: 0;"/>
+    </div>
+    <select style="padding: 10px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 14px; cursor: pointer;">
+      <option>All Status</option>
+      <option>Completed</option>
+      <option>Pending</option>
+      <option>Failed</option>
+    </select>
+    <input type="date" style="padding: 10px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 14px; cursor: pointer;"/>
+    <input type="date" style="padding: 10px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 14px; cursor: pointer;"/>
+  </div>
+
+  <!-- Table -->
+  <div style="border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; background-color: var(--cp-bg-surface);">
+      <!-- Table Header -->
+      <thead>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default); background-color: var(--cp-bg-surface-secondary);">
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">Transaction ID</th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">Description</th>
+          <th style="padding: 16px; text-align: right; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">Amount</th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">Status</th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Date</th>
+        </tr>
+      </thead>
+      <!-- Table Body -->
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-family: monospace;">TXN-001842</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--cp-radius-sm); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-tint-primary); font-size: 16px;">🛒</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Amazon Purchase</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 2px 0 0 0;">Online Shopping</p>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-status-danger); font-size: 14px; margin: 0; font-weight: 500;">-$89.99</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Completed</span></td>
+          <td style="padding: 16px;"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 28, 2024</p></td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-family: monospace;">TXN-001841</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--cp-radius-sm); background-color: var(--cp-status-success-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-status-success); font-size: 16px;">💰</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Client Payment</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 2px 0 0 0;">Invoice #2024-115</p>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-status-success); font-size: 14px; margin: 0; font-weight: 500;">+$2,500.00</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Completed</span></td>
+          <td style="padding: 16px;"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 27, 2024</p></td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-family: monospace;">TXN-001840</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--cp-radius-sm); background-color: var(--cp-status-warning-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-status-warning); font-size: 16px;">🕐</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Pending Transfer</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 2px 0 0 0;">Bank Account</p>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-weight: 500;">-$1,200.00</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><span class="cp-badge cp-badge--warning" style="background-color: var(--cp-status-warning-soft); color: var(--cp-status-warning); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Pending</span></td>
+          <td style="padding: 16px;"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 26, 2024</p></td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-family: monospace;">TXN-001839</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--cp-radius-sm); background-color: var(--cp-status-success-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-status-success); font-size: 16px;">🍔</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Restaurant Payment</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 2px 0 0 0;">Dinner</p>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-status-danger); font-size: 14px; margin: 0; font-weight: 500;">-$47.50</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Completed</span></td>
+          <td style="padding: 16px;"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 25, 2024</p></td>
+        </tr>
+        <tr>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0; font-family: monospace;">TXN-001838</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--cp-radius-sm); background-color: var(--cp-status-danger-soft); display: flex; align-items: center; justify-content: center; color: var(--cp-status-danger); font-size: 16px;">❌</div>
+              <div>
+                <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Failed Subscription</p>
+                <p style="color: var(--cp-label-tertiary); font-size: 12px; margin: 2px 0 0 0;">Renewal Attempt</p>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-status-danger); font-size: 14px; margin: 0; font-weight: 500;">-$29.99</p></td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span style="background-color: var(--cp-status-danger-soft); color: var(--cp-status-danger); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Failed</span>
+          </td>
+          <td style="padding: 16px;"><p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 24, 2024</p></td>
+        </tr>
+      </tbody>
+      <!-- Totals Footer -->
+      <tfoot>
+        <tr style="border-top: 2px solid var(--cp-separator-strong); background-color: var(--cp-bg-surface-secondary);">
+          <td colspan="2" style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-secondary); font-size: 13px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Total</p></td>
+          <td style="padding: 16px; text-align: right; border-right: 1px solid var(--cp-separator-default);"><p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 600;">+$1,142.52</p></td>
+          <td colspan="2" style="padding: 16px;"><p style="color: var(--cp-label-tertiary); font-size: 13px; margin: 0;">5 transactions</p></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

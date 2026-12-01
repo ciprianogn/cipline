@@ -1,0 +1,21 @@
+{
+  "name": "@cipline/tailwind-preset",
+  "version": "0.1.0",
+  "description": "Preset oficial de Tailwind CSS para Cipline: utilidades glass, radios concéntricos, spring motion y touch targets Apple HIG",
+  "main": "src/v3-preset.ts",
+  "exports": {
+    ".": "./src/v3-preset.ts",
+    "./v4": "./src/v4-theme.css"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "echo '@cipline/tailwind-preset has no build step — consumed directly by Tailwind config'"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=3.4.0"
+  },
+  "keywords": ["cipline", "tailwind", "preset", "apple-hig", "glass", "dark-mode"],
+  "license": "MIT"
+}

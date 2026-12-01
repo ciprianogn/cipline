@@ -1,0 +1,75 @@
+<!-- Single row of 4 large stats with indicators -->
+<!-- Each stat includes label, numeric value, and up/down indicator -->
+<!-- Uses cp-stat component class for styling -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <p style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; margin-bottom: 32px;">Our impact in numbers</p>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+      <!-- Stat 1 -->
+      <div class="cp-stat">
+        <div style="display: flex; flex-direction: column;">
+          <span class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Active Teams</span>
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 36px; font-weight: 700;">12.5K</span>
+            <span class="cp-stat__change cp-stat__change--up" style="color: var(--cp-tint-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 12V4M4 8l4-4 4 4"/>
+              </svg>
+              24%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="cp-stat">
+        <div style="display: flex; flex-direction: column;">
+          <span class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Components</span>
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 36px; font-weight: 700;">150+</span>
+            <span class="cp-stat__change cp-stat__change--up" style="color: var(--cp-tint-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 12V4M4 8l4-4 4 4"/>
+              </svg>
+              8 new
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="cp-stat">
+        <div style="display: flex; flex-direction: column;">
+          <span class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Download Speed</span>
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 36px; font-weight: 700;">45KB</span>
+            <span class="cp-stat__change" style="color: var(--cp-tint-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 4v8M4 8l4 4 4-4"/>
+              </svg>
+              gzipped
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="cp-stat">
+        <div style="display: flex; flex-direction: column;">
+          <span class="cp-stat__label" style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Uptime</span>
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span class="cp-stat__value" style="color: var(--cp-label-primary); font-size: 36px; font-weight: 700;">99.9%</span>
+            <span class="cp-stat__change cp-stat__change--up" style="color: var(--cp-tint-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 12V4M4 8l4-4 4 4"/>
+              </svg>
+              Stable
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

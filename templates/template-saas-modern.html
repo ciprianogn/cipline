@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipline - Modern SaaS Platform</title>
+    <link rel="stylesheet" href="../../packages/tokens/src/index.css" />
+    <link rel="stylesheet" href="../../packages/ui/src/index.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--cp-bg-canvas);
+            color: var(--cp-label-primary);
+            line-height: 1.6;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft));
+            color: white;
+            padding: 12px 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .announcement-bar a {
+            color: white;
+            text-decoration: underline;
+            margin-left: 8px;
+        }
+
+        /* Navbar */
+        .navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--cp-bg-canvas);
+            border-bottom: 1px solid var(--cp-separator-default);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container.scrolled {
+            background: rgba(var(--cp-bg-canvas-rgb), 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--cp-shadow-sm);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cp-label-primary);
+            text-decoration: none;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .navbar-nav a {
+            color: var(--cp-label-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .navbar-nav a:hover {
+            color: var(--cp-tint-primary);
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--cp-label-primary);
+            transition: transform 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 24px;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 900px;
+            background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-label-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--cp-label-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--cp-radius-lg);
+            padding: 48px 32px;
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        html.dark .glass-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Logos Section */
+        .logos-section {
+            padding: 64px 24px;
+            background: var(--cp-bg-surface);
+        }
+
+        .logos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logos-title {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--cp-label-secondary);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .logo-item {
+            height: 40px;
+            background: var(--cp-bg-surface-secondary);
+            border-radius: var(--cp-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cp-label-tertiary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--cp-label-primary);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--cp-label-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 32px;
+            background: var(--cp-bg-surface);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--cp-shadow-md);
+            border-color: var(--cp-tint-primary);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--cp-tint-soft);
+            border-radius: var(--cp-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: var(--cp-tint-primary);
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--cp-label-primary);
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 24px;
+            background: var(--cp-bg-surface);
+        }
+
+        .pricing-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .pricing-card {
+            background: var(--cp-bg-canvas);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--cp-tint-primary);
+            box-shadow: 0 0 0 1px var(--cp-tint-primary), var(--cp-shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--cp-tint-primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: var(--cp-radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pricing-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--cp-label-primary);
+        }
+
+        .pricing-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--cp-tint-primary);
+            margin-bottom: 32px;
+        }
+
+        .pricing-price span {
+            font-size: 16px;
+            color: var(--cp-label-secondary);
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            border-bottom: 1px solid var(--cp-separator-default);
+        }
+
+        .pricing-features li:before {
+            content: "✓ ";
+            color: var(--cp-tint-primary);
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .testimonial-card {
+            background: var(--cp-bg-surface);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-lg);
+            padding: 32px;
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--cp-tint-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .testimonial-info {
+            font-size: 13px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--cp-label-primary);
+        }
+
+        .testimonial-role {
+            color: var(--cp-label-tertiary);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 24px;
+            background: var(--cp-bg-surface);
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: var(--cp-bg-canvas);
+            border: 1px solid var(--cp-separator-default);
+            border-radius: var(--cp-radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 20px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--cp-label-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: var(--cp-bg-surface-secondary);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--cp-bg-surface-secondary);
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-content-inner {
+            padding: 20px;
+            font-size: 14px;
+            color: var(--cp-label-secondary);
+            line-height: 1.6;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 80px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content {
+            background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft));
+            border-radius: var(--cp-radius-xl);
+            padding: 64px 32px;
+            text-align: center;
+            color: white;
+        }
+
+        .newsletter-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter-subtitle {
+            font-size: 16px;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: var(--cp-radius-md);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--cp-label-primary);
+            font-size: 14px;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--cp-label-tertiary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cp-bg-surface);
+            border-top: 1px solid var(--cp-separator-default);
+            padding: 48px 24px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cp-label-primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--cp-label-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--cp-tint-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--cp-separator-default);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--cp-label-tertiary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .navbar-nav {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero {
+                padding: 60px 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .newsletter-content {
+                padding: 40px 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement-bar">
+        🚀 Introducing Cipline 2.0 — 50% faster, 30% smaller
+        <a href="#pricing">Learn more</a>
+    </div>
+
+    <div class="navbar-container" id="navbarContainer">
+        <nav class="navbar">
+            <a href="#" class="navbar-brand">Cipline</a>
+            <div class="navbar-nav">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="navbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button class="cp-btn cp-btn--primary cp-btn--sm">
+                    Get Started
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Ship beautiful UIs in minutes, not days</h1>
+                <p class="hero-subtitle">Cipline is a modern design system built on Apple's Human Interface Guidelines with production-ready components and tokens.</p>
+                <div class="hero-cta">
+                    <button class="cp-btn cp-btn--primary cp-btn--lg">Start Building</button>
+                    <button class="cp-btn cp-btn--secondary cp-btn--lg">View Documentation</button>
+                </div>
+                <div class="glass-card fade-in">
+                    <p style="font-size: 13px; color: var(--cp-label-secondary); margin-bottom: 16px;">Featured in</p>
+                    <p style="font-size: 20px; font-weight: 700; color: var(--cp-label-primary);">Product Hunt, Designer News & GitHub Trending</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logos Section -->
+        <section class="logos-section">
+            <div class="logos-container">
+                <p class="logos-title">Trusted by leading companies</p>
+                <div class="logos-grid">
+                    <div class="logo-item">Company A</div>
+                    <div class="logo-item">Company B</div>
+                    <div class="logo-item">Company C</div>
+                    <div class="logo-item">Company D</div>
+                    <div class="logo-item">Company E</div>
+                    <div class="logo-item">Company F</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <h2 class="section-title">Powerful features for modern teams</h2>
+                <p class="section-subtitle">Everything you need to design, build, and ship production-quality interfaces.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                            <line x1="12" y1="12" x2="20" y2="7.5"></line>
+                            <line x1="12" y1="12" x2="12" y2="21"></line>
+                            <line x1="12" y1="12" x2="4" y2="7.5"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Design System</h3>
+                    <p class="feature-desc">Complete, themeable design system with 100+ components, all production-ready and accessible.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="9" x2="15" y2="9"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Responsive Layout</h3>
+                    <p class="feature-desc">Mobile-first architecture with built-in responsive utilities. Works perfectly on all screen sizes.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="19" cy="12" r="1"></circle>
+                            <circle cx="5" cy="12" r="1"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Dark Mode</h3>
+                    <p class="feature-desc">First-class dark mode support with semantic tokens. Toggle with a single class.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M2 12h20"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Type-Safe</h3>
+                    <p class="feature-desc">Built with TypeScript. Full IDE autocompletion and type checking for components.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Accessible</h3>
+                    <p class="feature-desc">WCAG 2.2 AA compliant with full keyboard navigation and screen reader support.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Community</h3>
+                    <p class="feature-desc">Active community on Discord. Regular updates, blocks, templates, and open-source contributions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section" id="pricing">
+            <div class="pricing-container">
+                <div class="section-header">
+                    <h2 class="section-title">Simple, transparent pricing</h2>
+                    <p class="section-subtitle">Choose the perfect plan for your team. All plans include 30-day free trial.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 class="pricing-name">Starter</h3>
+                        <div class="pricing-price">Free<span>/forever</span></div>
+                        <ul class="pricing-features">
+                            <li>Up to 5 projects</li>
+                            <li>Community support</li>
+                            <li>Core components</li>
+                            <li>Light & Dark mode</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--secondary" style="width: 100%;">Get Started</button>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Most Popular</div>
+                        <h3 class="pricing-name">Professional</h3>
+                        <div class="pricing-price">$29<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li>Unlimited projects</li>
+                            <li>Priority support</li>
+                            <li>Advanced components</li>
+                            <li>Custom themes</li>
+                            <li>Export tokens</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--primary" style="width: 100%;">Start Free Trial</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h3 class="pricing-name">Enterprise</h3>
+                        <div class="pricing-price">Custom</div>
+                        <ul class="pricing-features">
+                            <li>Everything in Pro</li>
+                            <li>Dedicated support</li>
+                            <li>SSO & advanced security</li>
+                            <li>Custom integrations</li>
+                            <li>On-premise option</li>
+                        </ul>
+                        <button class="cp-btn cp-btn--ghost" style="width: 100%;">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="section-header">
+                <h2 class="section-title">Loved by designers and developers</h2>
+                <p class="section-subtitle">See what teams are building with Cipline.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Cipline cut our design-to-code time by 60%. The tokens system alone is worth it. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Sarah Chen</div>
+                            <div class="testimonial-role">Design Lead, TechCorp</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The accessibility features are top-notch. We passed WCAG 2.2 AA compliance on first audit thanks to Cipline."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Marcus Johnson</div>
+                            <div class="testimonial-role">Frontend Lead, StartupXYZ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Beautiful design system, great documentation, and an amazing team behind it. It's production-ready out of the box."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Elena Rodriguez</div>
+                            <div class="testimonial-role">Product Manager, Creative Studio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <div class="faq-container">
+                <div class="section-header">
+                    <h2 class="section-title">Frequently asked questions</h2>
+                </div>
+
+                <div class="accordion-item open">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                        What's included in the free plan?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            The free plan includes core components, all primitives, semantic tokens, light and dark mode support, and community access on Discord. Perfect for personal projects and learning.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                        Can I use Cipline in commercial projects?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            Yes! Cipline is open source and fully usable in commercial projects. Attribution appreciated but not required. Check the LICENSE file for complete details.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                        How do I customize the design system for my brand?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            Cipline is built entirely with CSS variables and semantic tokens. Create a simple CSS override file with your brand colors and radii, then import it after Cipline. All components automatically adapt.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                        Is there Figma support?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            Yes! We maintain a complete Figma library with all components, tokens, and design specs. Perfect 1:1 parity with code. Available to all Pro plan subscribers.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" id="contact">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Stay updated</h2>
+                <p class="newsletter-subtitle">Get monthly updates on new components, design patterns, and best practices delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+                    <button type="submit" class="cp-btn cp-btn--primary cp-btn--lg">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Components</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Guides</a></li>
+                        <li><a href="#">Figma Kit</a></li>
+                        <li><a href="#">Templates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Community</h3>
+                    <ul>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Discussions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cipline. All rights reserved.</p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Status Page</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Load saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+        }
+
+        // Navbar scroll effect
+        const navbarContainer = document.getElementById('navbarContainer');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbarContainer.classList.add('scrolled');
+            } else {
+                navbarContainer.classList.remove('scrolled');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

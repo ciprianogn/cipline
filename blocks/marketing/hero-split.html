@@ -1,0 +1,33 @@
+<!--
+  Hero Split Block
+  Split layout with headline and CTAs on the left, image placeholder on the right
+  Responsive two-column design optimized for desktop viewing
+-->
+
+<section style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 80px 48px; background-color: var(--cp-bg-canvas);">
+  <div>
+    <h1 style="font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--cp-label-primary); margin: 0 0 16px 0;">
+      Powerful Tools for Creative Teams
+    </h1>
+
+    <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 32px 0; line-height: 1.6;">
+      Collaborate seamlessly with your team. Share feedback, iterate faster, and ship with confidence using our intuitive design system.
+    </p>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+      <button class="cp-btn cp-btn--primary" style="padding: 12px 28px; min-height: 44px;">
+        Start Free Trial
+      </button>
+      <button class="cp-btn cp-btn--outline" style="padding: 12px 28px; min-height: 44px;">
+        View Demo
+      </button>
+    </div>
+  </div>
+
+  <div style="aspect-ratio: 4 / 3; background-color: var(--cp-bg-surface-secondary); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-lg);">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="2"/>
+      <path d="M28 36L32 32L36 36" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>

@@ -1,0 +1,160 @@
+<!--
+  Features Tabs Block
+  Tab navigation with 3 feature panels, each with image placeholder and bullet points
+  Interactive tabbed interface for feature showcase
+-->
+
+<section style="padding: 80px 48px; background-color: var(--cp-bg-canvas);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2 style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 12px 0;">
+        How It Works
+      </h2>
+      <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0;">
+        Explore the key features that make Cipline the best choice for your team
+      </p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="cp-tabs" style="margin-bottom: 48px;">
+      <div class="cp-tabs__list" style="display: flex; gap: 16px; border-bottom: 1px solid var(--cp-separator-default); padding-bottom: 16px; overflow-x: auto;">
+        <button class="cp-tabs__tab" style="padding: 12px 24px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--cp-label-secondary); background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -16px; transition: all 0.2s ease; white-space: nowrap;" data-tab="0">
+          Design System
+        </button>
+        <button class="cp-tabs__tab" style="padding: 12px 24px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--cp-label-secondary); background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -16px; transition: all 0.2s ease; white-space: nowrap;" data-tab="1">
+          Development
+        </button>
+        <button class="cp-tabs__tab" style="padding: 12px 24px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--cp-label-secondary); background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -16px; transition: all 0.2s ease; white-space: nowrap;" data-tab="2">
+          Deployment
+        </button>
+      </div>
+
+      <!-- Tab 1: Design System -->
+      <div class="cp-tabs__panel" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div style="aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--cp-bg-surface-secondary) 0%, var(--cp-bg-surface) 100%); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-md);">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="40" stroke="var(--cp-label-tertiary)" stroke-width="2" fill="none"/>
+            <circle cx="50" cy="50" r="25" stroke="var(--cp-label-tertiary)" stroke-width="2" fill="none"/>
+            <circle cx="50" cy="50" r="10" fill="var(--cp-label-tertiary)"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="font-size: 28px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 16px 0;">
+            Unified Design System
+          </h3>
+          <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 24px 0; line-height: 1.6;">
+            Create consistent, beautiful interfaces with a comprehensive set of tokens and components. Everything is documented and ready to use.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Color tokens for every state
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Typography scale and spacing
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Accessible component library
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab 2: Development -->
+      <div class="cp-tabs__panel" style="display: none; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div style="aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--cp-bg-surface-secondary) 0%, var(--cp-bg-surface) 100%); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-md);">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 30H80V80H20V30Z" stroke="var(--cp-label-tertiary)" stroke-width="2" fill="none"/>
+            <path d="M40 40V70" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M60 40V70" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M30 50H70" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="font-size: 28px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 16px 0;">
+            Developer Ready
+          </h3>
+          <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 24px 0; line-height: 1.6;">
+            Built for developers, by developers. Use as React components, Web Components, or vanilla HTML. Full TypeScript support included.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Framework agnostic
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Full API documentation
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Storybook integration ready
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab 3: Deployment -->
+      <div class="cp-tabs__panel" style="display: none; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div style="aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--cp-bg-surface-secondary) 0%, var(--cp-bg-surface) 100%); border-radius: var(--cp-radius-lg); display: flex; align-items: center; justify-content: center; box-shadow: var(--cp-shadow-md);">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 70L50 30L70 70" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="50" cy="30" r="6" fill="var(--cp-label-tertiary)"/>
+            <path d="M50 50V70" stroke="var(--cp-label-tertiary)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="font-size: 28px; font-weight: 700; color: var(--cp-label-primary); margin: 0 0 16px 0;">
+            Ship with Confidence
+          </h3>
+          <p style="font-size: 16px; color: var(--cp-label-secondary); margin: 0 0 24px 0; line-height: 1.6;">
+            From local development to production, everything is optimized for performance and scalability. Build once, deploy everywhere.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Zero runtime dependencies
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Optimized bundle sizes
+            </li>
+            <li style="font-size: 14px; color: var(--cp-label-secondary); display: flex; align-items: flex-start; gap: 12px;">
+              <span style="display: inline-block; width: 20px; height: 20px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--cp-tint-primary);">✓</span>
+              Automatic updates available
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple tab switching functionality
+  document.querySelectorAll('.cp-tabs__tab').forEach((tab, index) => {
+    tab.addEventListener('click', function() {
+      const tabIndex = this.getAttribute('data-tab');
+      document.querySelectorAll('.cp-tabs__tab').forEach(t => {
+        t.style.color = 'var(--cp-label-secondary)';
+        t.style.borderBottomColor = 'transparent';
+      });
+      this.style.color = 'var(--cp-label-primary)';
+      this.style.borderBottomColor = 'var(--cp-tint-primary)';
+
+      document.querySelectorAll('.cp-tabs__panel').forEach(panel => {
+        panel.style.display = 'none';
+      });
+      document.querySelectorAll('.cp-tabs__panel')[tabIndex].style.display = 'grid';
+    });
+  });
+
+  // Set first tab as active
+  document.querySelector('.cp-tabs__tab').style.color = 'var(--cp-label-primary)';
+  document.querySelector('.cp-tabs__tab').style.borderBottomColor = 'var(--cp-tint-primary)';
+</script>

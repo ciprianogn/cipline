@@ -1,0 +1,95 @@
+/* Dropdown component */
+
+@layer components {
+  .cp-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  @keyframes cp-dropdown-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .cp-dropdown__menu {
+    position: absolute;
+    z-index: 150;
+    min-width: 180px;
+    background-color: var(--cp-bg-surface-elevated);
+    border-radius: var(--cp-radius-md);
+    box-shadow: var(--cp-shadow-md);
+    border: 1px solid var(--cp-separator-default);
+    padding: 4px;
+    overflow: hidden;
+    animation: cp-dropdown-in var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-dropdown__menu[hidden] {
+    display: none;
+  }
+
+  .cp-dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: var(--cp-radius-xs);
+    color: var(--cp-label-primary);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    background-color: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .cp-dropdown__item:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-dropdown__item:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-dropdown__item--danger {
+    color: var(--cp-status-danger-text);
+  }
+
+  .cp-dropdown__item--danger:hover {
+    background-color: rgba(var(--cp-status-danger), 0.1);
+  }
+
+  .cp-dropdown__item-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--cp-label-secondary);
+  }
+
+  .cp-dropdown__item-kbd {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .cp-dropdown__separator {
+    height: 1px;
+    background-color: var(--cp-separator-default);
+    margin: 4px -4px;
+  }
+
+  .cp-dropdown__label {
+    font-size: 0.75rem;
+    color: var(--cp-label-tertiary);
+    padding: 6px 10px 2px;
+    font-weight: 500;
+  }
+}

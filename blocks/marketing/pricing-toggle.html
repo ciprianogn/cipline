@@ -1,0 +1,141 @@
+<!-- Pricing section with monthly/yearly toggle and savings note -->
+<!-- Uses data attributes for price switching via JavaScript -->
+<!-- 3 cards with responsive layout -->
+
+<section class="cp-pricing-toggle" style="padding: 48px 24px; background-color: var(--cp-bg-canvas);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-size: 32px; font-weight: 700; text-align: center; margin-bottom: 32px; color: var(--cp-label-primary);">
+      Flexible Pricing Plans
+    </h2>
+
+    <!-- Toggle Control -->
+    <div style="display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 48px;">
+      <span style="font-size: 16px; font-weight: 500; color: var(--cp-label-primary);">Monthly</span>
+
+      <div
+        id="pricing-toggle"
+        style="display: flex; background-color: var(--cp-bg-surface); border-radius: var(--cp-radius-pill); padding: 4px; cursor: pointer; min-height: 44px; align-items: center;"
+      >
+        <button
+          data-period="monthly"
+          style="padding: 8px 20px; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s;"
+        >
+          Monthly
+        </button>
+        <button
+          data-period="yearly"
+          style="padding: 8px 20px; border-radius: var(--cp-radius-md); background-color: transparent; color: var(--cp-label-primary); border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s;"
+        >
+          Yearly
+        </button>
+      </div>
+
+      <span style="font-size: 16px; font-weight: 500; color: var(--cp-label-primary);">Yearly</span>
+      <span class="cp-badge cp-badge--success" style="padding: 4px 10px; font-size: 12px; font-weight: 600;">
+        Save 25%
+      </span>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px;">
+      <!-- Plan 1: Starter -->
+      <div class="cp-card cp-card--elevated" style="border-radius: var(--cp-radius-lg); padding: 32px 24px; border: 1px solid var(--cp-separator-default);">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--cp-label-primary);">
+          Starter
+        </h3>
+
+        <div style="margin-bottom: 24px;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin-bottom: 4px;">
+            <span data-price-monthly="29" data-price-yearly="261" class="pricing-amount">$29</span>
+            <span style="font-size: 16px; color: var(--cp-label-secondary);">/month</span>
+          </div>
+          <p class="pricing-note" data-period-monthly="Billed monthly" data-period-yearly="Billed annually" style="font-size: 12px; color: var(--cp-label-tertiary);">
+            Billed monthly
+          </p>
+        </div>
+
+        <button class="cp-btn cp-btn--outline" style="width: 100%; min-height: 44px; padding: 12px 16px; font-weight: 600;">
+          Get Started
+        </button>
+      </div>
+
+      <!-- Plan 2: Professional -->
+      <div class="cp-card cp-card--elevated" style="border-radius: var(--cp-radius-lg); padding: 32px 24px; border: 2px solid var(--cp-tint-primary);">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--cp-label-primary);">
+          Professional
+        </h3>
+
+        <div style="margin-bottom: 24px;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin-bottom: 4px;">
+            <span data-price-monthly="79" data-price-yearly="711" class="pricing-amount">$79</span>
+            <span style="font-size: 16px; color: var(--cp-label-secondary);">/month</span>
+          </div>
+          <p class="pricing-note" data-period-monthly="Billed monthly" data-period-yearly="Billed annually" style="font-size: 12px; color: var(--cp-label-tertiary);">
+            Billed monthly
+          </p>
+        </div>
+
+        <button class="cp-btn cp-btn--primary" style="width: 100%; min-height: 44px; padding: 12px 16px; font-weight: 600;">
+          Start Free Trial
+        </button>
+      </div>
+
+      <!-- Plan 3: Enterprise -->
+      <div class="cp-card cp-card--elevated" style="border-radius: var(--cp-radius-lg); padding: 32px 24px; border: 1px solid var(--cp-separator-default);">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--cp-label-primary);">
+          Enterprise
+        </h3>
+
+        <div style="margin-bottom: 24px;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--cp-label-primary); margin-bottom: 4px;">
+            Custom
+          </div>
+          <p style="font-size: 12px; color: var(--cp-label-tertiary);">
+            Contact us for details
+          </p>
+        </div>
+
+        <button class="cp-btn cp-btn--outline" style="width: 100%; min-height: 44px; padding: 12px 16px; font-weight: 600;">
+          Contact Sales
+        </button>
+      </div>
+    </div>
+
+    <!-- Savings Note -->
+    <div style="text-align: center; padding: 16px; background-color: var(--cp-tint-soft); border-radius: var(--cp-radius-md); border: 1px solid var(--cp-separator-default);">
+      <p style="font-size: 14px; color: var(--cp-label-secondary); margin: 0;">
+        Annual plans save you up to <strong style="color: var(--cp-label-primary); font-weight: 700;">$228 per user per year</strong> compared to monthly billing.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Toggle pricing period functionality
+  const toggle = document.getElementById('pricing-toggle');
+  const monthlyBtn = toggle.querySelector('[data-period="monthly"]');
+  const yearlyBtn = toggle.querySelector('[data-period="yearly"]');
+
+  function updatePrices(period) {
+    document.querySelectorAll('.pricing-amount').forEach((el) => {
+      const monthlyPrice = el.dataset.priceMonthly;
+      const yearlyPrice = el.dataset.priceYearly;
+      el.textContent = period === 'monthly' ? '$' + monthlyPrice : '$' + yearlyPrice;
+    });
+
+    document.querySelectorAll('.pricing-note').forEach((el) => {
+      const text = period === 'monthly' ? el.dataset.periodMonthly : el.dataset.periodYearly;
+      el.textContent = text;
+    });
+
+    // Update button styles
+    monthlyBtn.style.backgroundColor = period === 'monthly' ? 'var(--cp-tint-primary)' : 'transparent';
+    monthlyBtn.style.color = period === 'monthly' ? 'white' : 'var(--cp-label-primary)';
+
+    yearlyBtn.style.backgroundColor = period === 'yearly' ? 'var(--cp-tint-primary)' : 'transparent';
+    yearlyBtn.style.color = period === 'yearly' ? 'white' : 'var(--cp-label-primary)';
+  }
+
+  monthlyBtn.addEventListener('click', () => updatePrices('monthly'));
+  yearlyBtn.addEventListener('click', () => updatePrices('yearly'));
+</script>

@@ -1,0 +1,108 @@
+/* Alert */
+
+@layer components {
+  .cp-alert {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--cp-radius-md);
+    border: 1px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+  }
+
+  .cp-alert--info {
+    border-color: rgba(var(--cp-tint-primary-rgb), 0.3);
+    background-color: var(--cp-tint-soft);
+  }
+
+  .cp-alert--info .cp-alert__message {
+    color: var(--cp-label-primary);
+  }
+
+  .cp-alert--success {
+    border-color: rgba(var(--cp-status-success-rgb), 0.3);
+    background-color: rgba(var(--cp-status-success-rgb), 0.1);
+  }
+
+  .cp-alert--warning {
+    border-color: rgba(var(--cp-status-warning-rgb), 0.3);
+    background-color: rgba(var(--cp-status-warning-rgb), 0.1);
+  }
+
+  .cp-alert--danger {
+    border-color: rgba(var(--cp-status-danger-rgb), 0.3);
+    background-color: rgba(var(--cp-status-danger-rgb), 0.1);
+  }
+
+  .cp-alert__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cp-alert--info .cp-alert__icon {
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-alert--success .cp-alert__icon {
+    color: var(--cp-status-success);
+  }
+
+  .cp-alert--warning .cp-alert__icon {
+    color: var(--cp-status-warning);
+  }
+
+  .cp-alert--danger .cp-alert__icon {
+    color: var(--cp-status-danger);
+  }
+
+  .cp-alert__content {
+    flex: 1;
+  }
+
+  .cp-alert__title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--cp-label-primary);
+  }
+
+  .cp-alert__message {
+    font-size: 0.875rem;
+    color: var(--cp-label-secondary);
+    margin-top: 4px;
+  }
+
+  .cp-alert__close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    flex-shrink: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--cp-label-secondary);
+    transition: color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-alert__close:hover {
+    color: var(--cp-label-primary);
+  }
+
+  .cp-alert__close:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+
+  .cp-alert__action {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+}

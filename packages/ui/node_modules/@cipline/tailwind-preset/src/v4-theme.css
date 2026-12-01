@@ -1,0 +1,189 @@
+/**
+ * @cipline/tailwind-preset — Tailwind v4 Theme
+ * Usar con @import 'tailwindcss' y @import '@cipline/tailwind-preset/v4'.
+ * Requiere @cipline/tokens ya importado en el CSS global.
+ */
+
+@import '@cipline/tokens';
+
+/* =====================================================
+ * THEME — Integra tokens CSS en la escala de Tailwind v4
+ * ===================================================== */
+@theme {
+  /* Colores de fondo */
+  --color-canvas:            var(--cp-bg-canvas);
+  --color-surface:           var(--cp-bg-surface);
+  --color-surface-secondary: var(--cp-bg-surface-secondary);
+  --color-surface-elevated:  var(--cp-bg-surface-elevated);
+
+  /* Colores de texto */
+  --color-label-primary:     var(--cp-label-primary);
+  --color-label-secondary:   var(--cp-label-secondary);
+  --color-label-tertiary:    var(--cp-label-tertiary);
+  --color-label-inverse:     var(--cp-label-inverse);
+
+  /* Colores de acento */
+  --color-tint:              var(--cp-tint-primary);
+  --color-tint-hover:        var(--cp-tint-primary-hover);
+  --color-tint-active:       var(--cp-tint-primary-active);
+  --color-tint-soft:         var(--cp-tint-soft);
+
+  /* Estados semánticos */
+  --color-success:           var(--cp-status-success);
+  --color-success-soft:      var(--cp-status-success-soft);
+  --color-warning:           var(--cp-status-warning);
+  --color-warning-soft:      var(--cp-status-warning-soft);
+  --color-danger:            var(--cp-status-danger);
+  --color-danger-soft:       var(--cp-status-danger-soft);
+  --color-info:              var(--cp-status-info);
+  --color-info-soft:         var(--cp-status-info-soft);
+
+  /* Separadores */
+  --color-separator:         var(--cp-separator);
+  --color-separator-strong:  var(--cp-separator-strong);
+  --color-ring-focus:        var(--cp-ring-focus);
+
+  /* Tipografía */
+  --font-sans: var(--cp-font-sans);
+  --font-mono: var(--cp-font-mono);
+
+  /* Radios */
+  --radius-xs:   var(--cp-radius-xs);
+  --radius-sm:   var(--cp-radius-sm);
+  --radius-md:   var(--cp-radius-md);
+  --radius-lg:   var(--cp-radius-lg);
+  --radius-xl:   var(--cp-radius-xl);
+  --radius-2xl:  var(--cp-radius-2xl);
+  --radius-pill: var(--cp-radius-pill);
+  --radius-btn:  var(--cp-radius-btn);
+  --radius-card: var(--cp-radius-card);
+
+  /* Sombras */
+  --shadow-sm:    var(--cp-shadow-sm);
+  --shadow-md:    var(--cp-shadow-md);
+  --shadow-lg:    var(--cp-shadow-lg);
+  --shadow-sheet: var(--cp-shadow-sheet);
+
+  /* Curvas de movimiento */
+  --ease-spring:    var(--cp-ease-spring);
+  --ease-ios-sheet: var(--cp-ease-ios-sheet);
+
+  /* Durations */
+  --duration-fast:   var(--cp-duration-fast);
+  --duration-normal: var(--cp-duration-normal);
+  --duration-slow:   var(--cp-duration-slow);
+}
+
+/* =====================================================
+ * UTILITIES — Clases utilitarias Cipline
+ * ===================================================== */
+
+/* Material translúcido estándar (navbar sticky, overlays) */
+@utility cp-glass {
+  background-color: var(--cp-glass-regular);
+  backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+}
+
+@utility cp-glass-thin {
+  background-color: var(--cp-glass-thin);
+  backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+}
+
+@utility cp-glass-ultra-thin {
+  background-color: var(--cp-glass-ultra-thin);
+  backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+}
+
+@utility cp-glass-thick {
+  background-color: var(--cp-glass-thick);
+  backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+}
+
+/* Garantiza área táctil mínima Apple HIG (44×44px) */
+@utility cp-touch {
+  min-height: var(--cp-touch-min);
+  min-width: var(--cp-touch-min);
+}
+
+/* Base interactiva: spring transition + press + focus-visible + disabled */
+@utility cp-interactive {
+  transition: all var(--cp-duration-fast) var(--cp-ease-spring);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    scale: 0.98;
+  }
+
+  &:focus-visible {
+    outline: none;
+    ring-width: 2px;
+    ring-color: var(--cp-ring-focus);
+    ring-offset-width: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+}
+
+/* Entrada de texto segura para Safari iOS (evita zoom automático) */
+@utility cp-input-safe {
+  font-size: var(--cp-input-safe-size);
+  min-height: var(--cp-touch-min);
+}
+
+/* Medida de lectura óptima (50–75 chars) */
+@utility cp-prose-measure {
+  max-width: var(--cp-prose-measure);
+}
+
+/* Large Title estilo iOS/macOS */
+@utility cp-large-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-family: var(--cp-font-sans);
+}
+
+/* Título de sección estilo iOS */
+@utility cp-title-1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+@utility cp-title-2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* Etiqueta de metadatos */
+@utility cp-caption {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--cp-label-secondary);
+}
+
+/* Squircle (super-ellipse estilo iOS para íconos de app) */
+@utility cp-squircle {
+  border-radius: 22.5%;
+}

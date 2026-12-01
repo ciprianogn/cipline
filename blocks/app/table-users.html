@@ -1,0 +1,192 @@
+<!-- Users management table with sortable headers, avatars, badges, and action buttons -->
+<!-- Uses semantic table structure with cp-avatar, cp-badge, and action buttons -->
+<!-- Includes pagination controls at the footer -->
+
+<div style="background-color: var(--cp-bg-canvas); padding: 24px; border-radius: var(--cp-radius-lg);">
+  <!-- Table Container -->
+  <div style="border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-md); overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; background-color: var(--cp-bg-surface);">
+      <!-- Table Header -->
+      <thead>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default); background-color: var(--cp-bg-surface-secondary);">
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">
+            <button style="background: none; border: none; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 0; display: flex; align-items: center; gap: 6px;">
+              Name <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">
+            <button style="background: none; border: none; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 0; display: flex; align-items: center; gap: 6px;">
+              Email <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">
+            <button style="background: none; border: none; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 0; display: flex; align-items: center; gap: 6px;">
+              Role <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">
+            <button style="background: none; border: none; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 0; display: flex; align-items: center; gap: 6px;">
+              Status <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </th>
+          <th style="padding: 16px; text-align: left; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid var(--cp-separator-default);">
+            <button style="background: none; border: none; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 0; display: flex; align-items: center; gap: 6px;">
+              Joined <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </th>
+          <th style="padding: 16px; text-align: center; color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Actions</th>
+        </tr>
+      </thead>
+      <!-- Table Body -->
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 36px; height: 36px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #667eea, #764ba2); flex-shrink: 0;"></div>
+              <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Sarah Anderson</p>
+            </div>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">sarah.anderson@example.com</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Admin</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Active</span>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Nov 15, 2024</p>
+          </td>
+          <td style="padding: 16px; text-align: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-status-danger); font-size: 13px; cursor: pointer;">Remove</button>
+            </div>
+          </td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 36px; height: 36px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #f093fb, #f5576c); flex-shrink: 0;"></div>
+              <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Michael Chen</p>
+            </div>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">michael.chen@example.com</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Manager</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Active</span>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Oct 22, 2024</p>
+          </td>
+          <td style="padding: 16px; text-align: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-status-danger); font-size: 13px; cursor: pointer;">Remove</button>
+            </div>
+          </td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 36px; height: 36px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #4facfe, #00f2fe); flex-shrink: 0;"></div>
+              <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Emma Williams</p>
+            </div>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">emma.williams@example.com</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">User</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span class="cp-badge cp-badge--warning" style="background-color: var(--cp-status-warning-soft); color: var(--cp-status-warning); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Pending</span>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Sep 10, 2024</p>
+          </td>
+          <td style="padding: 16px; text-align: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-status-danger); font-size: 13px; cursor: pointer;">Remove</button>
+            </div>
+          </td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--cp-separator-default);">
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 36px; height: 36px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #fa709a, #fee140); flex-shrink: 0;"></div>
+              <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">James Martinez</p>
+            </div>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">james.martinez@example.com</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">User</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span class="cp-badge cp-badge--success" style="background-color: var(--cp-status-success-soft); color: var(--cp-status-success); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Active</span>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Aug 05, 2024</p>
+          </td>
+          <td style="padding: 16px; text-align: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-status-danger); font-size: 13px; cursor: pointer;">Remove</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="cp-avatar cp-avatar--sm" style="width: 36px; height: 36px; border-radius: var(--cp-radius-pill); background: linear-gradient(135deg, #a8edea, #fed6e3); flex-shrink: 0;"></div>
+              <p style="color: var(--cp-label-primary); font-size: 14px; margin: 0; font-weight: 500;">Lisa Thompson</p>
+            </div>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">lisa.thompson@example.com</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Viewer</p>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <span class="cp-badge" style="background-color: var(--cp-status-danger-soft); color: var(--cp-status-danger); padding: 4px 10px; border-radius: var(--cp-radius-pill); font-size: 12px; font-weight: 500;">Inactive</span>
+          </td>
+          <td style="padding: 16px; border-right: 1px solid var(--cp-separator-default);">
+            <p style="color: var(--cp-label-secondary); font-size: 14px; margin: 0;">Jul 18, 2024</p>
+          </td>
+          <td style="padding: 16px; text-align: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm" style="padding: 6px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; color: var(--cp-status-danger); font-size: 13px; cursor: pointer;">Remove</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+    <p style="color: var(--cp-label-secondary); font-size: 13px; margin: 0;">Showing 1-5 of 42 users</p>
+    <div class="cp-pagination" style="display: flex; gap: 4px;">
+      <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px;">← Prev</button>
+      <button class="cp-pagination__item cp-pagination__item--active" style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-tint-primary); border-radius: var(--cp-radius-sm); background-color: var(--cp-tint-soft); color: var(--cp-tint-primary); cursor: pointer; font-size: 13px; font-weight: 600;">1</button>
+      <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px;">2</button>
+      <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px;">3</button>
+      <button style="width: 36px; height: 36px; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); cursor: pointer; font-size: 13px;">Next →</button>
+    </div>
+    <select style="padding: 8px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 13px; cursor: pointer;">
+      <option>10 per page</option>
+      <option>25 per page</option>
+      <option>50 per page</option>
+    </select>
+  </div>
+</div>

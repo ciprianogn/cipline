@@ -1,0 +1,62 @@
+/* Skeleton */
+
+@layer components {
+  .cp-skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--cp-bg-surface-secondary) 25%,
+      var(--cp-bg-surface-elevated) 50%,
+      var(--cp-bg-surface-secondary) 75%
+    );
+    background-size: 400% 100%;
+    animation: cp-skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: var(--cp-radius-xs);
+  }
+
+  @keyframes cp-skeleton-shimmer {
+    from {
+      background-position: 100% 50%;
+    }
+    to {
+      background-position: 0% 50%;
+    }
+  }
+
+  .cp-skeleton--text {
+    height: 1em;
+    border-radius: var(--cp-radius-pill);
+    display: block;
+  }
+
+  .cp-skeleton--text--lg {
+    height: 1.5em;
+  }
+
+  .cp-skeleton--avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .cp-skeleton--avatar--sm {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cp-skeleton--btn {
+    height: 44px;
+    width: 120px;
+    border-radius: var(--cp-radius-xs);
+  }
+
+  .cp-skeleton--card {
+    min-height: 160px;
+    border-radius: var(--cp-radius-card);
+  }
+
+  .cp-skeleton--table-row {
+    height: 44px;
+    border-radius: 0;
+  }
+}

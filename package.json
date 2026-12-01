@@ -1,0 +1,23 @@
+{
+  "name": "cipline",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Cipline — Biblioteca de componentes UI Tailwind CSS estilo Apple HIG",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test:a11y": "turbo run test:a11y",
+    "clean": "turbo run clean && rimraf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.14.0"
+}

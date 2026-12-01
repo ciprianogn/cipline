@@ -1,0 +1,113 @@
+<!-- Filters sidebar panel with checkboxes, sliders, radio groups, and date range -->
+<!-- Uses cp-card, cp-checkbox classes with organized filter sections -->
+<!-- Includes Apply Filters button and Clear all link -->
+
+<div class="cp-card" style="max-width: 280px; padding: 24px; border-radius: var(--cp-radius-lg);">
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--cp-separator-default);">
+    <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin: 0;">Filters</h3>
+    <button style="background: none; border: none; color: var(--cp-tint-primary); font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;">Clear all</button>
+  </div>
+
+  <!-- Category Checkboxes -->
+  <div style="margin-bottom: 24px;">
+    <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">Category</p>
+    <ul style="list-style: none; padding: 0; margin: 0; gap: 8px; display: flex; flex-direction: column;">
+      <li>
+        <label class="cp-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-checkbox__box" style="width: 18px; height: 18px; border: 2px solid var(--cp-tint-primary); border-radius: var(--cp-radius-sm); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <span class="cp-checkbox__label" style="color: var(--cp-label-secondary); font-size: 13px;">Electronics</span>
+        </label>
+      </li>
+      <li>
+        <label class="cp-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="display: none;"/>
+          <div class="cp-checkbox__box" style="width: 18px; height: 18px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+          <span class="cp-checkbox__label" style="color: var(--cp-label-secondary); font-size: 13px;">Clothing</span>
+        </label>
+      </li>
+      <li>
+        <label class="cp-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" checked style="display: none;"/>
+          <div class="cp-checkbox__box" style="width: 18px; height: 18px; border: 2px solid var(--cp-tint-primary); border-radius: var(--cp-radius-sm); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <span class="cp-checkbox__label" style="color: var(--cp-label-secondary); font-size: 13px;">Home & Garden</span>
+        </label>
+      </li>
+      <li>
+        <label class="cp-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="display: none;"/>
+          <div class="cp-checkbox__box" style="width: 18px; height: 18px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+          <span class="cp-checkbox__label" style="color: var(--cp-label-secondary); font-size: 13px;">Sports</span>
+        </label>
+      </li>
+      <li>
+        <label class="cp-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="display: none;"/>
+          <div class="cp-checkbox__box" style="width: 18px; height: 18px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+          <span class="cp-checkbox__label" style="color: var(--cp-label-secondary); font-size: 13px;">Books</span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Price Range Slider -->
+  <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--cp-separator-default);">
+    <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">Price Range</p>
+    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+      <input type="range" min="0" max="1000" value="250" style="flex: 1; height: 4px; border-radius: var(--cp-radius-pill); background: linear-gradient(to right, var(--cp-tint-soft), var(--cp-tint-primary)); outline: none; -webkit-appearance: slider-horizontal;" />
+    </div>
+    <div style="display: flex; justify-content: space-between;">
+      <span style="color: var(--cp-label-secondary); font-size: 13px;">$0</span>
+      <span style="color: var(--cp-label-secondary); font-size: 13px;">$250 - $1000+</span>
+    </div>
+  </div>
+
+  <!-- Status Radio Group -->
+  <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--cp-separator-default);">
+    <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">Status</p>
+    <ul style="list-style: none; padding: 0; margin: 0; gap: 8px; display: flex; flex-direction: column;">
+      <li>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="radio" name="status" checked style="display: none;"/>
+          <div style="width: 18px; height: 18px; border: 2px solid var(--cp-tint-primary); border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <div style="width: 8px; height: 8px; border-radius: var(--cp-radius-pill); background-color: var(--cp-tint-primary);"></div>
+          </div>
+          <span style="color: var(--cp-label-secondary); font-size: 13px;">In Stock</span>
+        </label>
+      </li>
+      <li>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="radio" name="status" style="display: none;"/>
+          <div style="width: 18px; height: 18px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-pill); background-color: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+          <span style="color: var(--cp-label-secondary); font-size: 13px;">Low Stock</span>
+        </label>
+      </li>
+      <li>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="radio" name="status" style="display: none;"/>
+          <div style="width: 18px; height: 18px; border: 2px solid var(--cp-separator-default); border-radius: var(--cp-radius-pill); background-color: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+          <span style="color: var(--cp-label-secondary); font-size: 13px;">Out of Stock</span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Date Range -->
+  <div style="margin-bottom: 24px;">
+    <p style="color: var(--cp-label-secondary); font-size: 12px; font-weight: 600; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">Date Range</p>
+    <input type="date" style="width: 100%; padding: 8px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 13px; margin-bottom: 8px; box-sizing: border-box;"/>
+    <input type="date" style="width: 100%; padding: 8px 12px; border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-sm); background-color: var(--cp-bg-surface); color: var(--cp-label-secondary); font-size: 13px; box-sizing: border-box;"/>
+  </div>
+
+  <!-- Apply Button -->
+  <button class="cp-btn cp-btn--primary" style="width: 100%; padding: 12px 24px; min-height: 44px; border: none; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; font-size: 14px; font-weight: 600; cursor: pointer;">Apply Filters</button>
+</div>

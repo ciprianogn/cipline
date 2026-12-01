@@ -1,0 +1,160 @@
+/**
+ * @cipline/tokens — Semantic Tokens
+ * Tokens semánticos Light Mode (default) y Dark Mode elevado (.dark / [data-mode="dark"]).
+ * ESTOS son los tokens que usan los componentes; nunca los primitivos directamente.
+ */
+
+@import './primitives.css';
+
+:root {
+  /* =====================================================
+   * 1. SUPERFICIES Y FONDOS — LIGHT MODE
+   * Jerarquía de elevación: canvas → surface → surface-secondary → surface-elevated
+   * ===================================================== */
+  --cp-bg-canvas:            #F5F5F7;    /* Fondo general de aplicación/página */
+  --cp-bg-surface:           #FFFFFF;    /* Tarjetas y contenedores Nivel 1 */
+  --cp-bg-surface-secondary: #F2F2F7;    /* Inputs, pills y superficies agrupadas */
+  --cp-bg-surface-elevated:  #FFFFFF;    /* Modales, Sheets y Popovers Nivel 2 */
+
+  /* =====================================================
+   * 2. MATERIALES TRANSLÚCIDOS (GLASSMORPHISM CALIBRADO)
+   * backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate))
+   * ===================================================== */
+  --cp-glass-ultra-thin: rgba(255, 255, 255, 0.45);
+  --cp-glass-thin:       rgba(255, 255, 255, 0.65);
+  --cp-glass-regular:    rgba(255, 255, 255, 0.78);
+  --cp-glass-thick:      rgba(255, 255, 255, 0.90);
+  --cp-glass-blur:       20px;
+  --cp-glass-saturate:   180%;
+
+  /* =====================================================
+   * 3. TIPOGRAFÍA Y ETIQUETAS (LABELS)
+   * ===================================================== */
+  --cp-label-primary:   #1D1D1F;   /* Contraste > 15:1 sobre blanco */
+  --cp-label-secondary: #6E6E73;   /* Contraste > 4.6:1 sobre blanco */
+  --cp-label-tertiary:  #696969;   /* Contraste 5.4:1 sobre blanco — placeholders y metadatos */
+  --cp-label-quaternary:#AEAEB2;   /* Texto deshabilitado / decorativo */
+  --cp-label-inverse:   #FFFFFF;   /* Texto sobre fondos de acento */
+
+  /* =====================================================
+   * 4. BORDES Y SEPARADORES
+   * ===================================================== */
+  --cp-separator:        rgba(0, 0, 0, 0.08);
+  --cp-separator-strong: rgba(0, 0, 0, 0.16);
+  --cp-separator-opaque: #E5E5EA;
+  --cp-ring-focus:       #0071E3;    /* Anillo :focus-visible */
+
+  /* =====================================================
+   * 5. COLOR DE ACENTO (TINT — OVERRIDEABLE POR PROYECTO)
+   * ===================================================== */
+  --cp-tint-primary:       #0071E3;
+  --cp-tint-primary-hover: #0077ED;
+  --cp-tint-primary-active:#0062C4;
+  --cp-tint-soft:          rgba(0, 113, 227, 0.12);
+  --cp-tint-text:          #004DAE;   /* 6.5:1 sobre tint-soft y blanco — WCAG AA */
+
+  /* =====================================================
+   * 6. ESTADOS SEMÁNTICOS (APPLE SYSTEM COLORS)
+   * ===================================================== */
+  --cp-status-success:       #28CD41;
+  --cp-status-success-soft:  rgba(40, 205, 65, 0.14);
+  --cp-status-success-text:  #166534;   /* Contraste 7.4:1 sobre fondo soft-success */
+  --cp-status-warning:       #FF9500;
+  --cp-status-warning-soft:  rgba(255, 149, 0, 0.14);
+  --cp-status-warning-text:  #92400E;   /* Contraste 5.8:1 sobre fondo soft-warning */
+  --cp-status-danger:        #FF3B30;
+  --cp-status-danger-soft:   rgba(255, 59, 48, 0.14);
+  --cp-status-danger-text:   #991B1B;   /* Contraste 6.2:1 sobre fondo soft-danger */
+  --cp-status-info:          #007AFF;
+  --cp-status-info-soft:     rgba(0, 122, 255, 0.14);
+  --cp-status-info-text:     #1D4ED8;   /* Contraste 5.1:1 sobre fondo soft-info */
+
+  /* =====================================================
+   * 7. RADIOS SEMÁNTICOS (alias sobre primitives)
+   * Usados por los componentes para mantener coherencia
+   * ===================================================== */
+  --cp-radius-btn:    var(--cp-radius-sm);  /* 12px */
+  --cp-radius-input:  var(--cp-radius-sm);  /* 12px */
+  --cp-radius-card:   var(--cp-radius-lg);  /* 24px */
+  --cp-radius-modal:  var(--cp-radius-xl);  /* 32px */
+  --cp-radius-sheet:  var(--cp-radius-xl);  /* 32px */
+  --cp-radius-badge:  var(--cp-radius-xs);  /* 8px  */
+
+  /* =====================================================
+   * 8. SOMBRAS SEMÁNTICAS (mapeadas a primitives light)
+   * ===================================================== */
+  --cp-shadow-sm:    var(--cp-shadow-sm-light);
+  --cp-shadow-md:    var(--cp-shadow-md-light);
+  --cp-shadow-lg:    var(--cp-shadow-lg-light);
+  --cp-shadow-sheet: var(--cp-shadow-sheet-light);
+
+  /* =====================================================
+   * 9. ALIASES DE COMPATIBILIDAD
+   * Mapean nombres usados por los componentes a los tokens canónicos
+   * ===================================================== */
+  --cp-separator-default: var(--cp-separator);
+  --cp-motion-instant:    var(--cp-duration-instant);
+  --cp-motion-fast:       var(--cp-duration-fast);
+  --cp-motion-normal:     var(--cp-duration-normal);
+  --cp-motion-slow:       var(--cp-duration-slow);
+  --cp-motion-sheet:      var(--cp-duration-sheet);
+}
+
+/* =====================================================
+ * DARK MODE — Elevación de Superficie
+ * Activado por .dark en <html> o data-mode="dark"
+ * ===================================================== */
+.dark,
+[data-mode="dark"] {
+  /* Fondos por elevación (negro puro OLED en base) */
+  --cp-bg-canvas:            #000000;    /* Nivel 0: Negro OLED */
+  --cp-bg-surface:           #1C1C1E;    /* Nivel 1: Tarjetas */
+  --cp-bg-surface-secondary: #2C2C2E;    /* Nivel 2: Inputs y superficies */
+  --cp-bg-surface-elevated:  #2C2C2E;    /* Nivel 2: Modales y Sheets */
+
+  /* Materiales translúcidos calibrados para fondos oscuros */
+  --cp-glass-ultra-thin: rgba(28, 28, 30, 0.45);
+  --cp-glass-thin:       rgba(28, 28, 30, 0.65);
+  --cp-glass-regular:    rgba(28, 28, 30, 0.78);
+  --cp-glass-thick:      rgba(28, 28, 30, 0.92);
+
+  /* Labels sobre fondos oscuros */
+  --cp-label-primary:    #F5F5F7;
+  --cp-label-secondary:  #98989D;
+  --cp-label-tertiary:   #9A9AA0;   /* 4.98:1 sobre #2C2C2E, 6.3:1 sobre #1C1C1E — contraste AA */
+  --cp-label-quaternary: #48484A;
+  --cp-label-inverse:    #000000;
+
+  /* Separadores sobre fondos oscuros */
+  --cp-separator:        rgba(255, 255, 255, 0.10);
+  --cp-separator-strong: rgba(255, 255, 255, 0.18);
+  --cp-separator-opaque: #3A3A3C;
+  --cp-ring-focus:       #0A84FF;
+
+  /* Acento en dark mode (más brillante para contraste) */
+  --cp-tint-primary:       #0A84FF;
+  --cp-tint-primary-hover: #409CFF;
+  --cp-tint-primary-active:#0071E3;
+  --cp-tint-soft:          rgba(10, 132, 255, 0.18);
+  --cp-tint-text:          #7BBCFC;   /* 5.4:1 sobre tint-soft dark, 8.7:1 sobre canvas — WCAG AA */
+
+  /* Estados semánticos en dark (Apple System Colors Dark) */
+  --cp-status-success:       #30D158;
+  --cp-status-success-soft:  rgba(48, 209, 88, 0.18);
+  --cp-status-success-text:  #4ADE80;   /* Contraste sobre fondo soft-success dark */
+  --cp-status-warning:       #FF9F0A;
+  --cp-status-warning-soft:  rgba(255, 159, 10, 0.18);
+  --cp-status-warning-text:  #FCD34D;   /* Contraste sobre fondo soft-warning dark */
+  --cp-status-danger:        #FF453A;
+  --cp-status-danger-soft:   rgba(255, 69, 58, 0.18);
+  --cp-status-danger-text:   #FCA5A5;   /* Contraste sobre fondo soft-danger dark */
+  --cp-status-info:          #0A84FF;
+  --cp-status-info-soft:     rgba(10, 132, 255, 0.18);
+  --cp-status-info-text:     #60A5FA;   /* Contraste sobre fondo soft-info dark */
+
+  /* Sombras más pronunciadas en dark (el contraste viene de la opacidad) */
+  --cp-shadow-sm:    var(--cp-shadow-sm-dark);
+  --cp-shadow-md:    var(--cp-shadow-md-dark);
+  --cp-shadow-lg:    var(--cp-shadow-lg-dark);
+  --cp-shadow-sheet: var(--cp-shadow-sheet-dark);
+}

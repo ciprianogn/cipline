@@ -1,0 +1,97 @@
+/* Radio button component */
+
+@layer components {
+  .cp-radio {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .cp-radio input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .cp-radio__box {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cp-radio:hover .cp-radio__box:not(:has(input:disabled)) {
+    border-color: var(--cp-tint-primary);
+  }
+
+  .cp-radio input[type="radio"]:checked ~ .cp-radio__box {
+    border-color: var(--cp-tint-primary);
+    background-color: var(--cp-bg-surface);
+  }
+
+  .cp-radio input[type="radio"]:checked ~ .cp-radio__box::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--cp-tint-primary);
+  }
+
+  .cp-radio input[type="radio"]:focus-visible ~ .cp-radio__box {
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-radio input[type="radio"]:disabled ~ .cp-radio__box,
+  .cp-radio input[type="radio"]:disabled ~ .cp-radio__label,
+  .cp-radio input[type="radio"]:disabled ~ .cp-radio__description {
+    opacity: 0.4;
+  }
+
+  .cp-radio:has(input[type="radio"]:disabled) {
+    cursor: not-allowed;
+  }
+
+  .cp-radio__label {
+    font-size: 1rem;
+    color: var(--cp-label-primary);
+    padding-top: 2px;
+  }
+
+  .cp-radio__description {
+    font-size: 0.875rem;
+    color: var(--cp-label-secondary);
+  }
+
+  .cp-radio-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--cp-radius-md);
+    border: 1.5px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-radio-card:has(input[type="radio"]:checked) {
+    border-color: var(--cp-tint-primary);
+    background-color: var(--cp-tint-soft);
+  }
+
+  .cp-radio-card:has(input[type="radio"]:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

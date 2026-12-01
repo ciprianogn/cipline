@@ -1,0 +1,44 @@
+/* Description List */
+
+@layer components {
+  .cp-dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 24px;
+  }
+
+  .cp-dl--full {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-dl__term {
+    font-weight: 500;
+    color: var(--cp-label-secondary);
+    font-size: 0.875rem;
+    min-width: 120px;
+  }
+
+  .cp-dl__desc {
+    color: var(--cp-label-primary);
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .cp-dl--card {
+    border-radius: var(--cp-radius-card);
+    background-color: var(--cp-bg-surface);
+    padding: 20px;
+    border: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-dl--striped .cp-dl__term,
+  .cp-dl--striped .cp-dl__desc {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-dl--striped .cp-dl__term:last-of-type,
+  .cp-dl--striped .cp-dl__desc:last-of-type {
+    border-bottom: none;
+  }
+}

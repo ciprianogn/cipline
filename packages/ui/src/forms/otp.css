@@ -1,0 +1,57 @@
+/* OTP PIN input component */
+
+@layer components {
+  .cp-otp {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .cp-otp__cell {
+    width: 48px;
+    height: 56px;
+    border-radius: var(--cp-radius-sm);
+    border: 2px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--cp-label-primary);
+    appearance: none;
+    outline: none;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    caret-color: var(--cp-tint-primary);
+  }
+
+  .cp-otp__cell:hover:not(:disabled) {
+    border-color: var(--cp-label-secondary);
+  }
+
+  .cp-otp__cell:focus-visible {
+    border-color: var(--cp-tint-primary);
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-otp__cell:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cp-otp__cell--filled {
+    border-color: var(--cp-tint-primary);
+  }
+
+  .cp-otp__cell--error {
+    border-color: var(--cp-status-danger);
+  }
+
+  .cp-otp__cell--error:focus-visible {
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-status-danger);
+  }
+
+  .cp-otp__separator {
+    font-size: 1.25rem;
+    color: var(--cp-label-tertiary);
+    margin: 0 4px;
+  }
+}

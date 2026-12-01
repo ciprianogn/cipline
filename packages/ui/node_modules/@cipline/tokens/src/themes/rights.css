@@ -1,0 +1,8 @@
+/* Theme: rights — Purple */
+:root[data-theme="rights"] {
+  --cp-tint-primary:        #AF52DE;
+  --cp-tint-primary-hover:  #9A45C8;
+  --cp-tint-primary-active: #8438B2;
+  --cp-tint-soft:           rgba(175, 82, 222, 0.12);
+  --cp-ring-focus:          #AF52DE;
+}

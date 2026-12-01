@@ -1,0 +1,30 @@
+<!-- Empty state for user list with centered icon, headline, description, and CTA button -->
+<!-- Uses SVG icon in a colored circle, descriptive text, and primary button -->
+<!-- Designed to encourage user action when no data is available -->
+
+<div style="display: flex; align-items: center; justify-content: center; min-height: 400px; padding: 32px; background-color: var(--cp-bg-canvas);">
+  <div style="text-align: center; max-width: 400px;">
+    <!-- Icon -->
+    <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+      <div style="width: 80px; height: 80px; border-radius: var(--cp-radius-lg); background-color: var(--cp-tint-soft); display: flex; align-items: center; justify-content: center;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <h2 style="color: var(--cp-label-primary); font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">No users yet</h2>
+
+    <!-- Description -->
+    <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6; margin: 0 0 32px 0;">Get started by inviting your first team member. Manage permissions and collaborate effectively.</p>
+
+    <!-- CTA Button -->
+    <button class="cp-btn cp-btn--primary" style="padding: 12px 32px; min-height: 44px; border: none; border-radius: var(--cp-radius-md); background-color: var(--cp-tint-primary); color: white; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      Invite Users
+    </button>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+/* Pagination component */
+
+@layer components {
+  .cp-pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cp-pagination__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--cp-radius-sm);
+    border: 1px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    color: var(--cp-label-primary);
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .cp-pagination__btn:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-pagination__btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-pagination__btn[aria-current="page"] {
+    background-color: var(--cp-tint-primary);
+    color: var(--cp-label-inverse);
+    border-color: transparent;
+  }
+
+  .cp-pagination__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cp-pagination__ellipsis {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cp-label-tertiary);
+    pointer-events: none;
+  }
+
+  .cp-pagination--compact .cp-pagination__btn:not(.cp-prev):not(.cp-next) {
+    display: none;
+  }
+}

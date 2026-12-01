@@ -1,0 +1,96 @@
+/* Navbar component */
+
+@layer components {
+  .cp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 60px;
+    padding: 0 24px;
+    backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));
+    background-color: var(--cp-glass-regular);
+    border-bottom: 1px solid var(--cp-separator-default);
+  }
+
+  .cp-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--cp-label-primary);
+    font-weight: 600;
+  }
+
+  .cp-navbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .cp-navbar__link {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--cp-radius-sm);
+    color: var(--cp-label-secondary);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-navbar__link:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-label-primary);
+  }
+
+  .cp-navbar__link[aria-current="page"] {
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .cp-navbar__toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cp-radius-sm);
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-navbar__toggle:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .cp-navbar__toggle {
+      display: none;
+    }
+  }
+
+  .cp-navbar--floating {
+    margin: 8px;
+    border-radius: var(--cp-radius-pill);
+    box-shadow: var(--cp-shadow-md);
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}

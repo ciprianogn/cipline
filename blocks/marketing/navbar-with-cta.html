@@ -1,0 +1,43 @@
+<!-- Navbar with floating style and announcement bar -->
+<!-- Announcement bar in cp-tint-soft with dismissable close button -->
+<!-- Navbar: brand, nav links, and prominent primary CTA -->
+
+<!-- Announcement Bar -->
+<div style="background-color: var(--cp-tint-soft); border-bottom: 1px solid var(--cp-tint-primary); padding: 12px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px;">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2">
+    <path d="M8 1v10M4 7l4-4 4 4"/>
+  </svg>
+  <p style="color: var(--cp-tint-primary); font-size: 13px; font-weight: 500; margin: 0;">Cipline 2.0 is live! Check out the new components and features →</p>
+  <button style="background-color: transparent; border: none; cursor: pointer; color: var(--cp-tint-primary); margin-left: auto; padding: 4px; min-height: 32px; min-width: 32px;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 4L4 12M4 4l8 8"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Floating Navbar -->
+<nav class="cp-navbar cp-navbar--floating" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); box-shadow: var(--cp-shadow-md); margin: 20px 24px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; min-height: 56px;">
+  <!-- Brand -->
+  <div class="cp-navbar__brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cp-label-primary); font-size: 16px; font-weight: 700;">
+    <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft)); border-radius: var(--cp-radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">C</div>
+    <span>Cipline</span>
+  </div>
+
+  <!-- Center Navigation -->
+  <div class="cp-navbar__nav" style="display: flex; align-items: center; gap: 32px; margin: 0 auto;">
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Features
+    </a>
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Pricing
+    </a>
+    <a class="cp-navbar__link" href="#" style="color: var(--cp-label-secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: color var(--cp-motion-fast) var(--cp-ease-spring); cursor: pointer;">
+      Docs
+    </a>
+  </div>
+
+  <!-- Right CTA -->
+  <button class="cp-btn cp-btn--primary" style="background-color: var(--cp-tint-primary); color: white; border: none; border-radius: var(--cp-radius-md); padding: 8px 24px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; transition: all var(--cp-motion-fast) var(--cp-ease-spring);">
+    Start Building
+  </button>
+</nav>

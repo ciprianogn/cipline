@@ -1,0 +1,77 @@
+/* Stepper nav component */
+
+@layer components {
+  .cp-stepper-nav {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .cp-stepper-nav--vertical {
+    flex-direction: column;
+  }
+
+  .cp-stepper-nav__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .cp-stepper-nav__step-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cp-stepper-nav__indicator {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 2px solid var(--cp-separator-default);
+    color: var(--cp-label-tertiary);
+    background-color: var(--cp-bg-surface);
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    flex-shrink: 0;
+  }
+
+  .cp-stepper-nav__step--active .cp-stepper-nav__indicator {
+    border-color: var(--cp-tint-primary);
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-stepper-nav__step--completed .cp-stepper-nav__indicator {
+    background-color: var(--cp-tint-primary);
+    border-color: transparent;
+    color: white;
+  }
+
+  .cp-stepper-nav__connector {
+    flex: 1;
+    height: 2px;
+    background-color: var(--cp-separator-default);
+    margin-top: 15px;
+    transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-stepper-nav__step--completed + .cp-stepper-nav__step .cp-stepper-nav__connector {
+    background-color: var(--cp-tint-primary);
+  }
+
+  .cp-stepper-nav__label {
+    font-size: 0.75rem;
+    color: var(--cp-label-secondary);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .cp-stepper-nav__step--active .cp-stepper-nav__label {
+    color: var(--cp-label-primary);
+    font-weight: 500;
+  }
+}

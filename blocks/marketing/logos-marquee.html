@@ -1,0 +1,91 @@
+<!-- "Trusted by" section with marquee scrolling logos -->
+<!-- Two rows of company logo placeholders, horizontal scroll animation -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h3 style="color: var(--cp-label-primary); font-size: 18px; font-weight: 700; text-align: center; margin-bottom: 48px;">Trusted by leading teams worldwide</h3>
+
+    <style>
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+      }
+      .marquee-container {
+        overflow: hidden;
+        background-color: var(--cp-bg-surface);
+        border: 1px solid var(--cp-separator-default);
+        border-radius: var(--cp-radius-lg);
+        padding: 32px 0;
+        margin-bottom: 24px;
+      }
+      .marquee-track {
+        display: flex;
+        gap: 24px;
+        animation: marquee 30s linear infinite;
+        min-width: 100%;
+      }
+      .marquee-item {
+        flex-shrink: 0;
+        height: 60px;
+        background-color: var(--cp-bg-canvas);
+        border: 1px solid var(--cp-separator-default);
+        border-radius: var(--cp-radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cp-label-tertiary);
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 140px;
+      }
+    </style>
+
+    <!-- First Row -->
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <div class="marquee-item">Company One</div>
+        <div class="marquee-item">Company Two</div>
+        <div class="marquee-item">Company Three</div>
+        <div class="marquee-item">Company Four</div>
+        <div class="marquee-item">Company Five</div>
+        <div class="marquee-item">Company Six</div>
+        <div class="marquee-item">Company Seven</div>
+        <div class="marquee-item">Company Eight</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee-item">Company One</div>
+        <div class="marquee-item">Company Two</div>
+        <div class="marquee-item">Company Three</div>
+        <div class="marquee-item">Company Four</div>
+        <div class="marquee-item">Company Five</div>
+        <div class="marquee-item">Company Six</div>
+        <div class="marquee-item">Company Seven</div>
+        <div class="marquee-item">Company Eight</div>
+      </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="marquee-container">
+      <div class="marquee-track" style="animation: marquee 30s linear infinite reverse;">
+        <div class="marquee-item" style="min-width: 160px;">Enterprise Plus</div>
+        <div class="marquee-item" style="min-width: 150px;">StartUp Hub</div>
+        <div class="marquee-item" style="min-width: 160px;">TechCorp Inc</div>
+        <div class="marquee-item" style="min-width: 170px;">Global Systems</div>
+        <div class="marquee-item" style="min-width: 150px;">Design Labs</div>
+        <div class="marquee-item" style="min-width: 160px;">Creative Force</div>
+        <div class="marquee-item" style="min-width: 170px;">Innovation Hub</div>
+        <div class="marquee-item" style="min-width: 160px;">Future Build</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee-item" style="min-width: 160px;">Enterprise Plus</div>
+        <div class="marquee-item" style="min-width: 150px;">StartUp Hub</div>
+        <div class="marquee-item" style="min-width: 160px;">TechCorp Inc</div>
+        <div class="marquee-item" style="min-width: 170px;">Global Systems</div>
+        <div class="marquee-item" style="min-width: 150px;">Design Labs</div>
+        <div class="marquee-item" style="min-width: 160px;">Creative Force</div>
+        <div class="marquee-item" style="min-width: 170px;">Innovation Hub</div>
+        <div class="marquee-item" style="min-width: 160px;">Future Build</div>
+      </div>
+    </div>
+
+    <p style="color: var(--cp-label-tertiary); font-size: 13px; text-align: center;">Join 500+ companies using Cipline to build better interfaces</p>
+  </div>
+</section>

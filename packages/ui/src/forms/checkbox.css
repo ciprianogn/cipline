@@ -1,0 +1,90 @@
+/* Checkbox input component */
+
+@layer components {
+  .cp-checkbox {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .cp-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .cp-checkbox__box {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+    margin-top: 2px;
+  }
+
+  .cp-checkbox:hover .cp-checkbox__box:not(:has(input:disabled)) {
+    border-color: var(--cp-tint-primary);
+  }
+
+  .cp-checkbox input[type="checkbox"]:checked ~ .cp-checkbox__box {
+    background-color: var(--cp-tint-primary);
+    border-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8L6 11L13 4' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+  }
+
+  .cp-checkbox input[type="checkbox"]:focus-visible ~ .cp-checkbox__box {
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-checkbox input[type="checkbox"]:disabled ~ .cp-checkbox__box,
+  .cp-checkbox input[type="checkbox"]:disabled ~ .cp-checkbox__label,
+  .cp-checkbox input[type="checkbox"]:disabled ~ .cp-checkbox__description {
+    opacity: 0.4;
+  }
+
+  .cp-checkbox:has(input[type="checkbox"]:disabled) {
+    cursor: not-allowed;
+  }
+
+  .cp-checkbox__label {
+    font-size: 1rem;
+    color: var(--cp-label-primary);
+    padding-top: 2px;
+  }
+
+  .cp-checkbox__description {
+    font-size: 0.875rem;
+    color: var(--cp-label-secondary);
+  }
+
+  .cp-checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--cp-radius-md);
+    border: 1.5px solid var(--cp-separator-default);
+    background-color: var(--cp-bg-surface);
+    cursor: pointer;
+    transition: all var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-checkbox-card:has(input[type="checkbox"]:checked) {
+    border-color: var(--cp-tint-primary);
+    background-color: var(--cp-tint-soft);
+  }
+
+  .cp-checkbox-card:has(input[type="checkbox"]:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,79 @@
+/* Popover — Panel flotante interactivo con cierre al clic exterior */
+@layer components {
+  .cp-popover {
+    position: absolute;
+    z-index: 150;
+    min-width: 240px;
+    max-width: 360px;
+    border-radius: var(--cp-radius-lg);
+    background-color: var(--cp-bg-surface-elevated);
+    box-shadow: var(--cp-shadow-lg);
+    border: 1px solid var(--cp-separator-default);
+    overflow: hidden;
+    animation: cp-popover-in var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  @keyframes cp-popover-in {
+    from { opacity: 0; transform: scale(0.97) translateY(-4px) }
+    to   { opacity: 1; transform: scale(1) translateY(0) }
+  }
+
+  .cp-popover[hidden],
+  .cp-popover[aria-hidden="true"] {
+    display: none;
+  }
+
+  .cp-popover__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 0;
+  }
+
+  .cp-popover__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cp-label-primary);
+  }
+
+  .cp-popover__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--cp-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--cp-label-secondary);
+    cursor: pointer;
+    transition: background-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-popover__close:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-label-primary);
+  }
+
+  .cp-popover__close:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-popover__body {
+    padding: 12px 16px 16px;
+    color: var(--cp-label-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .cp-popover__footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--cp-separator-default);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+}

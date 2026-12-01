@@ -1,0 +1,24 @@
+{
+  "name": "@cipline/ui",
+  "version": "0.1.0",
+  "description": "Biblioteca de componentes UI de Cipline — Apple HIG, WCAG 2.2 AA, Tailwind CSS",
+  "type": "module",
+  "main": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./actions/*": "./src/actions/*",
+    "./forms/*": "./src/forms/*",
+    "./navigation/*": "./src/navigation/*",
+    "./overlays/*": "./src/overlays/*",
+    "./data-display/*": "./src/data-display/*",
+    "./feedback/*": "./src/feedback/*"
+  },
+  "files": ["src"],
+  "peerDependencies": {
+    "@cipline/tokens": "workspace:*",
+    "@cipline/tailwind-preset": "workspace:*"
+  },
+  "keywords": ["cipline", "ui", "tailwind", "apple-hig", "components", "accessible"],
+  "license": "MIT",
+  "sideEffects": ["**/*.css"]
+}

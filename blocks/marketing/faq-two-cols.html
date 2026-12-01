@@ -1,0 +1,81 @@
+<!-- FAQ section in two-column layout -->
+<!-- Left column: 5 Q&A cards, right column: 4 Q&A cards -->
+<!-- Uses cp-card cp-card--elevated for each Q&A pair -->
+
+<section style="background-color: var(--cp-bg-canvas); padding: 64px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="color: var(--cp-label-primary); font-size: 32px; font-weight: 700; margin-bottom: 8px;">Questions Answered</h2>
+    <p style="color: var(--cp-label-secondary); font-size: 16px; margin-bottom: 48px;">Everything you need to know about Cipline</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px;">
+      <!-- Left Column -->
+      <div>
+        <!-- Card 1 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">What is a design system?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">A design system is a comprehensive collection of reusable components, patterns, and design tokens that enable teams to build consistent user interfaces efficiently.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">How is Cipline different?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Cipline combines modern design principles with developer-friendly code. Built on CSS custom properties, fully accessible, and designed for rapid iteration.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Do I need design knowledge?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">No, Cipline is designed for everyone. It includes documentation, templates, and examples that make it easy to build beautiful interfaces without design experience.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">How do I install it?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Simply run npm install cipline, import the CSS and components into your project, and start building. Full installation guide available in our docs.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Is there a free tier?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Yes, Cipline is open source and free to use. We also offer commercial plans with additional features and support.</p>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Card 6 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Does it work with frameworks?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Cipline is framework-agnostic CSS, so it works with React, Vue, Angular, Svelte, or vanilla JavaScript. Zero framework dependencies.</p>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Can I see a demo?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Yes, our interactive component library and live demos showcase all Cipline features. Visit our documentation site to explore.</p>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">How often is it updated?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">Cipline receives regular updates with new components, bug fixes, and improvements. We follow semantic versioning and maintain backward compatibility.</p>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="cp-card cp-card--elevated" style="background-color: var(--cp-bg-surface); border: 1px solid var(--cp-separator-default); border-radius: var(--cp-radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--cp-shadow-sm);">
+          <h3 style="color: var(--cp-label-primary); font-size: 16px; font-weight: 600; margin-bottom: 12px;">What about TypeScript?</h3>
+          <p style="color: var(--cp-label-secondary); font-size: 14px; line-height: 1.6;">All Cipline components include full TypeScript support with comprehensive type definitions for components and utilities.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div style="background: linear-gradient(135deg, var(--cp-tint-primary) 0%, var(--cp-tint-soft) 100%); border-radius: var(--cp-radius-lg); padding: 48px 32px; text-align: center;">
+      <h3 style="color: var(--cp-label-inverse); font-size: 24px; font-weight: 700; margin-bottom: 12px;">Still have questions?</h3>
+      <p style="color: var(--cp-label-inverse); font-size: 16px; margin-bottom: 24px; opacity: 0.9;">Get in touch with our team and we'll help you find the answers you need.</p>
+      <button class="cp-btn cp-btn--primary" style="background-color: white; color: var(--cp-tint-primary); border: none; border-radius: var(--cp-radius-pill); padding: 12px 32px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; transition: transform var(--cp-motion-fast) var(--cp-ease-spring);">
+        Contact Us
+      </button>
+    </div>
+  </div>
+</section>
