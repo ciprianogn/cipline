@@ -89,7 +89,15 @@
   --cp-shadow-sheet: var(--cp-shadow-sheet-light);
 
   /* =====================================================
-   * 9. ALIASES DE COMPATIBILIDAD
+   * 9. TOKENS DE COMPONENTE — overrides WCAG AA sobre status colors
+   * Los status colors son Apple System Colors (vivos, para iconos/badges).
+   * Los buttons necesitan fondos más oscuros para garantizar 4.5:1 con texto blanco.
+   * ===================================================== */
+  --cp-btn-danger-bg:   #C0392B;   /* 5.1:1 con blanco — WCAG AA ✓ */
+  --cp-btn-success-bg:  #1A7A32;   /* 5.4:1 con blanco — WCAG AA ✓ */
+
+  /* =====================================================
+   * 10. ALIASES DE COMPATIBILIDAD
    * Mapean nombres usados por los componentes a los tokens canónicos
    * ===================================================== */
   --cp-separator-default: var(--cp-separator);

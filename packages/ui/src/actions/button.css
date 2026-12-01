@@ -85,7 +85,7 @@
   }
 
   .cp-btn--danger {
-    background-color: var(--cp-status-danger);
+    background-color: var(--cp-btn-danger-bg, #C0392B);
     color: white;
   }
 
