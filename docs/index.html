@@ -7,10 +7,11 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
+<div class="docs-sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 <div class="docs-layout">
 
   <!-- Sidebar -->
-  <nav class="docs-sidebar" aria-label="Navegación de documentación">
+  <nav class="docs-sidebar" id="docs-sidebar" aria-label="Navegación de documentación">
     <div style="padding:0 16px 16px; border-bottom:1px solid var(--cp-separator-default); margin-bottom:12px;">
       <a href="#" style="font-size:1.125rem;font-weight:800;color:var(--cp-tint-primary);text-decoration:none;">⬡ Cipline</a>
       <div style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-top:2px;">v0.1.0 · Design System</div>
@@ -86,11 +87,16 @@
   <div class="docs-main">
     <!-- Header -->
     <header class="docs-header">
-      <button class="docs-menu-btn cp-icon-btn" aria-label="Abrir menú" onclick="document.querySelector('.docs-sidebar').classList.toggle('open')">
+      <button class="docs-menu-btn cp-icon-btn" aria-label="Abrir menú" id="sidebar-toggle">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <span class="docs-header__title">⬡ Cipline Design System</span>
       <div class="docs-controls">
+        <div class="docs-viewport-selector" role="group" aria-label="Tamaño de viewport">
+          <button data-viewport="mobile" aria-label="Vista Mobile 375px">375</button>
+          <button data-viewport="tablet" aria-label="Vista Tablet 768px">768</button>
+          <button data-viewport="desktop" data-active aria-label="Vista Desktop 1440px">1440</button>
+        </div>
         <select id="theme-select" aria-label="Seleccionar tema">
           <option value="default-apple">Apple Default</option>
           <option value="prichelco">Prichelco</option>
@@ -179,7 +185,7 @@
             <button class="cp-btn cp-btn--ghost">Ghost</button>
             <button class="cp-btn cp-btn--danger">Danger</button>
           </div>
-          <pre class="docs-code"><pre>&lt;button class="cp-btn cp-btn--primary"&gt;Primary&lt;/button&gt;
+          <div class="docs-code"><pre>&lt;button class="cp-btn cp-btn--primary"&gt;Primary&lt;/button&gt;
 &lt;button class="cp-btn cp-btn--secondary"&gt;Secondary&lt;/button&gt;
 &lt;button class="cp-btn cp-btn--tinted"&gt;Tinted&lt;/button&gt;
 &lt;button class="cp-btn cp-btn--outline"&gt;Outline&lt;/button&gt;
@@ -243,7 +249,7 @@
             <span class="cp-badge cp-badge--tint cp-badge--pill">Pill</span>
             <span class="cp-badge cp-badge--success cp-badge--lg">Large</span>
           </div>
-          <pre class="docs-code"><pre>&lt;span class="cp-badge cp-badge--success"&gt;
+          <div class="docs-code"><pre>&lt;span class="cp-badge cp-badge--success"&gt;
   &lt;span class="cp-badge__dot"&gt;&lt;/span&gt;Success
 &lt;/span&gt;</pre></div>
         </div>
@@ -309,7 +315,7 @@
               <span class="cp-input-hint cp-input-hint--error">Mínimo 8 caracteres</span>
             </div>
           </div>
-          <pre class="docs-code"><pre>&lt;div class="cp-input-wrap"&gt;
+          <div class="docs-code"><pre>&lt;div class="cp-input-wrap"&gt;
   &lt;label class="cp-input-label" for="nombre"&gt;Nombre&lt;/label&gt;
   &lt;input class="cp-input" id="nombre" type="text" /&gt;
 &lt;/div&gt;</pre></div>
@@ -383,7 +389,7 @@
               <span class="cp-switch__label">Deshabilitado</span>
             </label>
           </div>
-          <pre class="docs-code"><pre>&lt;label class="cp-switch"&gt;
+          <div class="docs-code"><pre>&lt;label class="cp-switch"&gt;
   &lt;input type="checkbox" role="switch" checked /&gt;
   &lt;div class="cp-switch__track"&gt;
     &lt;div class="cp-switch__thumb"&gt;&lt;/div&gt;

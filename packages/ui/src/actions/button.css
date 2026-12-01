@@ -117,9 +117,10 @@
     width: 20px;
     height: 20px;
     border: 2px solid currentColor;
-    border-color: currentColor transparent transparent transparent;
+    border-top-color: transparent;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
   }
 
   @keyframes spin {

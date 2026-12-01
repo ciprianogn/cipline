@@ -29,17 +29,17 @@ if (typeof window !== 'undefined') {
       });
     }
 
-    // Viewport switcher
+    // Viewport switcher — constrains docs-content to simulate screen width
+    const content = document.querySelector('.docs-content');
     document.querySelectorAll('[data-viewport]').forEach(btn => {
       btn.addEventListener('click', () => {
         const vw = btn.dataset.viewport;
-        const frame = document.querySelector('.docs-preview-frame');
-        if (!frame) return;
         document.querySelectorAll('[data-viewport]').forEach(b => b.removeAttribute('data-active'));
         btn.setAttribute('data-active', '');
-        if (vw === 'mobile') frame.style.maxWidth = '375px';
-        else if (vw === 'tablet') frame.style.maxWidth = '768px';
-        else frame.style.maxWidth = '100%';
+        if (!content) return;
+        if (vw === 'mobile') content.style.maxWidth = '375px';
+        else if (vw === 'tablet') content.style.maxWidth = '768px';
+        else content.style.maxWidth = '';
       });
     });
 
@@ -53,6 +53,32 @@ if (typeof window !== 'undefined') {
             setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
           });
         }
+      });
+    });
+
+    // Mobile sidebar drawer
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('docs-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() {
+      sidebar?.classList.add('open');
+      backdrop?.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      sidebarToggle?.setAttribute('aria-expanded', 'true');
+    }
+    function closeSidebar() {
+      sidebar?.classList.remove('open');
+      backdrop?.classList.remove('open');
+      document.body.style.overflow = '';
+      sidebarToggle?.setAttribute('aria-expanded', 'false');
+    }
+    sidebarToggle?.addEventListener('click', () => {
+      sidebar?.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+    backdrop?.addEventListener('click', closeSidebar);
+    sidebar?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeSidebar();
       });
     });
 
