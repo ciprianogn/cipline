@@ -4,5 +4,12 @@
   --cp-tint-primary-hover:  #E6880A;
   --cp-tint-primary-active: #CC7A00;
   --cp-tint-soft:           rgba(255, 149, 0, 0.12);
+  --cp-tint-text:           #92400E;   /* 5.8:1 sobre tint-soft naranja */
   --cp-ring-focus:          #FF9500;
+}
+
+:root[data-theme="yateino"].dark,
+:root[data-theme="yateino"][data-mode="dark"] {
+  --cp-tint-soft: rgba(255, 149, 0, 0.18);
+  --cp-tint-text: #FCD34D;
 }

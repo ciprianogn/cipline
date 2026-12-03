@@ -1,0 +1,50 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="PageHeader" currentPath="/components/page-header">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">PageHeader</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Encabezado de página con título jerárquico, subtítulo descriptivo y soporte para acciones. Incluye modo colapsado estilo iOS.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Grande (expanded)',
+        html: `<div class="cp-page-header" style="background:var(--cp-bg-canvas);border-radius:var(--cp-radius-card);padding:24px;">
+  <h1 class="cp-page-header__title">Panel de control</h1>
+  <p class="cp-page-header__subtitle">Resumen de actividad de los últimos 30 días</p>
+</div>`,
+      },
+      {
+        label: 'Con acciones',
+        html: `<div class="cp-page-header" style="background:var(--cp-bg-canvas);border-radius:var(--cp-radius-card);padding:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+  <div>
+    <h1 class="cp-page-header__title">Clientes</h1>
+    <p class="cp-page-header__subtitle">1,284 contactos registrados</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0;margin-top:4px;">
+    <button style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:44px;border-radius:var(--cp-radius-btn);border:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);color:var(--cp-label-primary);font-size:0.875rem;font-weight:500;cursor:pointer;transition:all 0.15s;">Exportar</button>
+    <button style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:44px;border-radius:var(--cp-radius-btn);background:var(--cp-tint-primary);color:white;font-size:0.875rem;font-weight:500;border:none;cursor:pointer;transition:all 0.15s;">+ Nuevo cliente</button>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Colapsado (iOS navigation bar style)',
+        html: `<div class="cp-page-header cp-page-header--collapsed" style="background:var(--cp-bg-canvas);border-radius:var(--cp-radius-card);padding:16px 24px;border-bottom:1px solid var(--cp-separator-default);">
+  <h1 class="cp-page-header__title">Panel de control</h1>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-page-header', type: 'class', description: 'Contenedor del encabezado. padding:24px 24px 16px, background:canvas.', values: '—' },
+      { name: 'cp-page-header--collapsed', type: 'modifier', description: 'Modo colapsado (tras scroll). El título pasa a font-size:1.0625rem, font-weight:600.', values: '—' },
+      { name: 'cp-page-header__title', type: 'class', description: 'Título principal. font-size:2rem, font-weight:700, color:primary, letter-spacing:-0.02em, line-height:1.1.', values: '—' },
+      { name: 'cp-page-header__subtitle', type: 'class', description: 'Subtítulo descriptivo. 1rem, color:secondary, margin-top:4px.', values: '—' },
+    ]}
+  />
+</DocsLayout>

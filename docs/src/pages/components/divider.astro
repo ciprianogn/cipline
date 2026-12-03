@@ -1,0 +1,41 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Divider" currentPath="/components/divider">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Divider</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Separador visual horizontal o vertical que puede incluir texto central para seccionar contenido.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Con texto',
+        html: `<div class="cp-divider">o continuar con</div>`,
+      },
+      {
+        label: 'Sin texto',
+        html: `<div class="cp-divider cp-divider--no-label"></div>`,
+      },
+      {
+        label: 'Vertical',
+        html: `<div style="display:flex;align-items:center;gap:16px;height:48px;">
+  <span style="color:var(--cp-label-secondary);font-size:0.875rem;">Inicio</span>
+  <div class="cp-divider cp-divider--vertical"></div>
+  <span style="color:var(--cp-label-secondary);font-size:0.875rem;">Perfil</span>
+  <div class="cp-divider cp-divider--vertical"></div>
+  <span style="color:var(--cp-label-secondary);font-size:0.875rem;">Ajustes</span>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-divider', type: 'class', description: 'Divisor horizontal con texto opcional centrado (flex + ::before/::after)', values: '—' },
+      { name: 'cp-divider--vertical', type: 'modifier', description: 'Divisor vertical, se usa dentro de un flex container', values: '—' },
+      { name: 'cp-divider--no-label', type: 'modifier', description: 'Oculta el texto, muestra solo la línea', values: '—' },
+    ]}
+  />
+</DocsLayout>

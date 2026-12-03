@@ -1,12 +1,12 @@
 {
   "name": "@cipline/cli",
   "version": "0.1.0",
-  "description": "CLI para inicializar y agregar componentes de Cipline",
+  "description": "CLI para inicializar y agregar bloques de Cipline — tipo Shadcn para tu design system",
   "type": "module",
   "bin": {
     "cipline": "./src/index.js"
   },
   "files": ["src"],
-  "keywords": ["cipline", "cli"],
+  "keywords": ["cipline", "cli", "design-system", "ui"],
   "license": "MIT"
 }

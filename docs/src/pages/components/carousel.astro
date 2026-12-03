@@ -1,0 +1,66 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Carousel" currentPath="/components/carousel">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Carousel</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Contenedor de desplazamiento horizontal con scroll-snap, controles de navegación y puntos de posición.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Cards carrusel',
+        html: `<div class="cp-carousel" style="width:100%;max-width:500px;">
+  <div class="cp-carousel__track">
+    <div class="cp-carousel__item" style="width:280px;">
+      <div style="border-radius:var(--cp-radius-card);background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);overflow:hidden;">
+        <div style="height:120px;background:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;color:var(--cp-tint-primary);font-weight:600;">Slide 1</div>
+        <div style="padding:16px;"><p style="margin:0;font-weight:500;color:var(--cp-label-primary);">Tarjeta uno</p><p style="margin:4px 0 0;font-size:0.875rem;color:var(--cp-label-secondary);">Descripción breve del contenido</p></div>
+      </div>
+    </div>
+    <div class="cp-carousel__item" style="width:280px;">
+      <div style="border-radius:var(--cp-radius-card);background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);overflow:hidden;">
+        <div style="height:120px;background:rgba(88,86,214,0.1);display:flex;align-items:center;justify-content:center;color:#5856D6;font-weight:600;">Slide 2</div>
+        <div style="padding:16px;"><p style="margin:0;font-weight:500;color:var(--cp-label-primary);">Tarjeta dos</p><p style="margin:4px 0 0;font-size:0.875rem;color:var(--cp-label-secondary);">Contenido adicional aquí</p></div>
+      </div>
+    </div>
+    <div class="cp-carousel__item" style="width:280px;">
+      <div style="border-radius:var(--cp-radius-card);background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);overflow:hidden;">
+        <div style="height:120px;background:rgba(255,149,0,0.1);display:flex;align-items:center;justify-content:center;color:#FF9500;font-weight:600;">Slide 3</div>
+        <div style="padding:16px;"><p style="margin:0;font-weight:500;color:var(--cp-label-primary);">Tarjeta tres</p><p style="margin:4px 0 0;font-size:0.875rem;color:var(--cp-label-secondary);">Más contenido para mostrar</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="cp-carousel__controls">
+    <button class="cp-carousel__btn" aria-label="Anterior">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="10 4 6 8 10 12"/></svg>
+    </button>
+    <div class="cp-carousel__dots">
+      <div class="cp-carousel__dot cp-carousel__dot--active"></div>
+      <div class="cp-carousel__dot"></div>
+      <div class="cp-carousel__dot"></div>
+    </div>
+    <button class="cp-carousel__btn" aria-label="Siguiente">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </button>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-carousel', type: 'class', description: 'Contenedor raíz (position:relative, overflow:hidden)', values: '—' },
+      { name: 'cp-carousel__track', type: 'class', description: 'Pista de scroll horizontal con scroll-snap mandatory', values: '—' },
+      { name: 'cp-carousel__item', type: 'class', description: 'Slide individual (scroll-snap-align:start, flex-shrink:0)', values: '—' },
+      { name: 'cp-carousel__controls', type: 'class', description: 'Contenedor de botones prev/next y dots', values: '—' },
+      { name: 'cp-carousel__btn', type: 'class', description: 'Botón de navegación (44px, borde y sombra)', values: '—' },
+      { name: 'cp-carousel__dots', type: 'class', description: 'Contenedor de indicadores de posición', values: '—' },
+      { name: 'cp-carousel__dot', type: 'class', description: 'Punto de posición (8px círculo)', values: '—' },
+      { name: 'cp-carousel__dot--active', type: 'modifier', description: 'Punto activo (20px ancho, color primary)', values: '—' },
+    ]}
+  />
+</DocsLayout>

@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Kbd" currentPath="/components/kbd">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Kbd</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Representa teclas de teclado y atajos de forma accesible con tipografía monospace y sombra inferior.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Teclas individuales',
+        html: `<div style="display:flex;gap:8px;align-items:center;">
+  <kbd class="cp-kbd">⌘</kbd>
+  <kbd class="cp-kbd">⇧</kbd>
+  <kbd class="cp-kbd">K</kbd>
+</div>`,
+      },
+      {
+        label: 'Combinación',
+        html: `<div style="display:flex;gap:4px;align-items:center;">
+  <kbd class="cp-kbd">⌘</kbd>
+  <span style="color:var(--cp-label-tertiary);font-size:0.75rem;">+</span>
+  <kbd class="cp-kbd">K</kbd>
+</div>`,
+      },
+      {
+        label: 'Compacto',
+        html: `<div style="display:flex;gap:4px;align-items:center;">
+  <kbd class="cp-kbd cp-kbd--sm">Ctrl</kbd>
+  <span style="color:var(--cp-label-tertiary);font-size:0.6875rem;">+</span>
+  <kbd class="cp-kbd cp-kbd--sm">S</kbd>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-kbd', type: 'class', description: 'Tecla estándar (24px alto, monospace, shadow bottom)', values: '—' },
+      { name: 'cp-kbd--sm', type: 'modifier', description: 'Versión pequeña (20px alto)', values: '—' },
+    ]}
+  />
+</DocsLayout>

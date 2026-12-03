@@ -21,13 +21,7 @@ import ApiTable from '../../components/ApiTable.astro';
 
   <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Uso</h2>
   <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117] mb-8">
-    <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code>// Importar el runtime
-import { CP } from '@cipline/core';
-
-// Invocar un toast
-CP.toast({ message: 'Guardado', type: 'success' });
-CP.toast({ message: 'Error crítico', type: 'danger', duration: 6000 });
-CP.toast({ message: 'Info', type: 'info', duration: 0 }); // persiste hasta cerrar</code></pre>
+    <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto" set:html={`<code>// Importar el runtime\nimport &#123; CP &#125; from '@cipline/core';\n\n// Invocar un toast\nCP.toast(&#123; message: 'Guardado', type: 'success' &#125;);\nCP.toast(&#123; message: 'Error crítico', type: 'danger', duration: 6000 &#125;);\nCP.toast(&#123; message: 'Info', type: 'info', duration: 0 &#125;); // persiste hasta cerrar</code>`} />
   </div>
 
   <ApiTable rows={[

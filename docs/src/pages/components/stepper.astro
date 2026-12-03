@@ -1,0 +1,48 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Stepper" currentPath="/components/stepper">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Stepper</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Control incremental para ajustar valores numéricos mediante botones + y −. Ideal para cantidades y contadores.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Básico',
+        html: `<div class="cp-stepper" role="group" aria-label="Cantidad">
+  <button class="cp-stepper__btn" aria-label="Disminuir">−</button>
+  <input class="cp-stepper__input" type="number" value="1" min="1" max="99" aria-label="Cantidad" readonly/>
+  <button class="cp-stepper__btn" aria-label="Aumentar">+</button>
+</div>`,
+      },
+      {
+        label: 'Grande',
+        html: `<div class="cp-stepper cp-stepper--lg" role="group" aria-label="Cantidad de items">
+  <button class="cp-stepper__btn" aria-label="Disminuir" style="width:52px;height:52px;">−</button>
+  <input class="cp-stepper__input" type="number" value="5" min="1" max="99" aria-label="Cantidad" style="font-size:1.25rem;"/>
+  <button class="cp-stepper__btn" aria-label="Aumentar" style="width:52px;height:52px;">+</button>
+</div>`,
+      },
+      {
+        label: 'Con mínimo alcanzado',
+        html: `<div class="cp-stepper" role="group" aria-label="Cantidad">
+  <button class="cp-stepper__btn" aria-label="Disminuir" disabled style="opacity:0.4;cursor:not-allowed;">−</button>
+  <input class="cp-stepper__input" type="number" value="1" min="1" max="99" aria-label="Cantidad" readonly/>
+  <button class="cp-stepper__btn" aria-label="Aumentar">+</button>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-stepper', type: 'class', description: 'Contenedor del control. inline-flex, height:44px, border-radius:btn, border:1px solid separator, background:surface, overflow:hidden.', values: '—' },
+      { name: 'cp-stepper--lg', type: 'modifier', description: 'Variante grande. height:52px.', values: '—' },
+      { name: 'cp-stepper__btn', type: 'class', description: 'Botón de incremento/decremento. 44px ancho, transparente, color:tint-primary, font-size:1.25rem. Hover: background:surface-secondary.', values: '—' },
+      { name: 'cp-stepper__input', type: 'class', description: 'Input numérico central. flex:1, text-align:center, border:none, background:transparent, font-size:max(1rem,16px), font-family:mono.', values: '—' },
+    ]}
+  />
+</DocsLayout>

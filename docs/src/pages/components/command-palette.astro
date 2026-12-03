@@ -1,0 +1,102 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="CommandPalette" currentPath="/components/command-palette">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">CommandPalette</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Paleta de comandos modal con búsqueda instantánea y resultados agrupados. Patrón composicional usando tokens de Cipline.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Command palette con resultados',
+        html: `<div style="width:100%;max-width:560px;border-radius:var(--cp-radius-card);background:var(--cp-bg-surface-elevated);border:1px solid var(--cp-separator-default);overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
+  <div style="display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--cp-separator-default);height:52px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input
+      type="text"
+      placeholder="Buscar componentes, bloques, comandos…"
+      value="Button"
+      style="flex:1;border:none;background:transparent;outline:none;font-size:max(1rem,16px);color:var(--cp-label-primary);font-family:inherit;"
+      aria-label="Buscar"
+      role="combobox"
+      aria-expanded="true"
+    />
+    <kbd style="font-size:0.75rem;color:var(--cp-label-tertiary);padding:2px 6px;background:var(--cp-bg-surface-secondary);border-radius:4px;border:1px solid var(--cp-separator-default);">Esc</kbd>
+  </div>
+  <div style="max-height:320px;overflow-y:auto;padding:4px;" role="listbox">
+    <div style="font-size:0.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:8px 12px 4px;">Componentes</div>
+    <div style="display:flex;align-items:center;gap:10px;padding:0 12px;height:40px;border-radius:var(--cp-radius-xs);background:var(--cp-tint-soft);cursor:pointer;" role="option" aria-selected="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+      <span style="font-size:0.9375rem;color:var(--cp-tint-primary);font-weight:500;">Button</span>
+      <span style="margin-left:auto;font-size:0.75rem;color:var(--cp-tint-primary);opacity:0.7;">Acción</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:0 12px;height:40px;border-radius:var(--cp-radius-xs);cursor:pointer;" role="option" aria-selected="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-secondary)" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="8" y1="6" x2="8" y2="18"/></svg>
+      <span style="font-size:0.9375rem;color:var(--cp-label-primary);">Button Group</span>
+      <span style="margin-left:auto;font-size:0.75rem;color:var(--cp-label-tertiary);">Acción</span>
+    </div>
+    <div style="font-size:0.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:12px 12px 4px;border-top:1px solid var(--cp-separator-default);margin-top:4px;">Bloques</div>
+    <div style="display:flex;align-items:center;gap:10px;padding:0 12px;height:40px;border-radius:var(--cp-radius-xs);cursor:pointer;" role="option" aria-selected="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-secondary)" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <span style="font-size:0.9375rem;color:var(--cp-label-primary);">Hero Section</span>
+      <span style="margin-left:auto;font-size:0.75rem;color:var(--cp-label-tertiary);">Marketing</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:0 12px;height:40px;border-radius:var(--cp-radius-xs);cursor:pointer;" role="option" aria-selected="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-secondary)" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span style="font-size:0.9375rem;color:var(--cp-label-primary);">Dashboard Overview</span>
+      <span style="margin-left:auto;font-size:0.75rem;color:var(--cp-label-tertiary);">App</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--cp-separator-default);background:var(--cp-bg-surface-secondary);">
+    <span style="font-size:0.6875rem;color:var(--cp-label-tertiary);display:flex;align-items:center;gap:4px;"><kbd style="font-size:0.6875rem;padding:1px 5px;background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);border-radius:4px;">↑↓</kbd>Navegar</span>
+    <span style="font-size:0.6875rem;color:var(--cp-label-tertiary);display:flex;align-items:center;gap:4px;"><kbd style="font-size:0.6875rem;padding:1px 5px;background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);border-radius:4px;">↵</kbd>Abrir</span>
+    <span style="font-size:0.6875rem;color:var(--cp-label-tertiary);display:flex;align-items:center;gap:4px;"><kbd style="font-size:0.6875rem;padding:1px 5px;background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);border-radius:4px;">Esc</kbd>Cerrar</span>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Estado vacío / sin resultados',
+        html: `<div style="width:100%;max-width:560px;border-radius:var(--cp-radius-card);background:var(--cp-bg-surface-elevated);border:1px solid var(--cp-separator-default);overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
+  <div style="display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--cp-separator-default);height:52px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input
+      type="text"
+      placeholder="Buscar componentes, bloques, comandos…"
+      value="xyzqwerty"
+      style="flex:1;border:none;background:transparent;outline:none;font-size:max(1rem,16px);color:var(--cp-label-primary);font-family:inherit;"
+      aria-label="Buscar"
+      role="combobox"
+      aria-expanded="true"
+    />
+    <kbd style="font-size:0.75rem;color:var(--cp-label-tertiary);padding:2px 6px;background:var(--cp-bg-surface-secondary);border-radius:4px;border:1px solid var(--cp-separator-default);">Esc</kbd>
+  </div>
+  <div style="padding:40px 24px;text-align:center;" role="listbox" aria-label="Sin resultados">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="1.5" style="margin:0 auto 12px;display:block;opacity:0.5;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <p style="margin:0;font-size:0.9375rem;font-weight:500;color:var(--cp-label-primary);">Sin resultados para "xyzqwerty"</p>
+    <p style="margin:4px 0 0;font-size:0.875rem;color:var(--cp-label-tertiary);">Intentá con otro término</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--cp-separator-default);background:var(--cp-bg-surface-secondary);">
+    <span style="font-size:0.6875rem;color:var(--cp-label-tertiary);display:flex;align-items:center;gap:4px;"><kbd style="font-size:0.6875rem;padding:1px 5px;background:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);border-radius:4px;">Esc</kbd>Cerrar</span>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'var(--cp-bg-surface-elevated)', type: 'class', description: 'Fondo del panel flotante. Usa el token de superficie elevada para contraste sobre el overlay.', values: '—' },
+      { name: 'var(--cp-radius-card)', type: 'class', description: 'Border-radius del contenedor principal del command palette.', values: '—' },
+      { name: 'var(--cp-tint-soft)', type: 'class', description: 'Fondo del ítem activo/seleccionado en la lista de resultados.', values: '—' },
+      { name: 'var(--cp-tint-primary)', type: 'class', description: 'Color de texto e íconos del ítem activo.', values: '—' },
+      { name: 'var(--cp-label-tertiary)', type: 'class', description: 'Color de los encabezados de grupo y hints de teclado.', values: '—' },
+      { name: 'var(--cp-bg-surface-secondary)', type: 'class', description: 'Fondo del footer de atajos de teclado.', values: '—' },
+      { name: 'role="combobox"', type: 'attribute', description: 'Rol ARIA del input de búsqueda. Combinado con aria-expanded="true" cuando el panel está abierto.', values: '"combobox"' },
+      { name: 'role="listbox"', type: 'attribute', description: 'Rol ARIA del contenedor de resultados.', values: '"listbox"' },
+      { name: 'role="option"', type: 'attribute', description: 'Rol ARIA de cada resultado. aria-selected indica el ítem activo.', values: '"option"' },
+    ]}
+  />
+</DocsLayout>

@@ -1,0 +1,72 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="ContextMenu" currentPath="/components/context-menu">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">ContextMenu</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Menú contextual flotante con soporte para íconos, separadores, grupos y acciones destructivas.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Menú de archivo',
+        html: `<div class="cp-context-menu" style="position:relative;animation:none;" role="menu">
+  <div class="cp-context-menu__label">archivo.pdf</div>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-4-4l4 4 4-4"/><rect x="2" y="12" width="12" height="2" rx="1"/></svg>
+    Descargar
+  </button>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8s3-5 6-5 6 5 6 5-3 5-6 5-6-5-6-5z"/><circle cx="8" cy="8" r="2"/></svg>
+    Vista previa
+  </button>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h10m-4-4l4 4-4 4"/></svg>
+    Compartir
+  </button>
+  <div class="cp-context-menu__separator"></div>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 2-10 10H2v-2L12 2z"/></svg>
+    Renombrar
+  </button>
+  <div class="cp-context-menu__separator"></div>
+  <button class="cp-context-menu__item cp-context-menu__item--danger" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12m-4 0V3a1 1 0 00-1-1H7a1 1 0 00-1 1v1m2 4v4m2-4v4M4 4l1 10a1 1 0 001 1h4a1 1 0 001-1L12 4"/></svg>
+    Eliminar
+  </button>
+</div>`,
+      },
+      {
+        label: 'Menú de texto seleccionado',
+        html: `<div class="cp-context-menu" style="position:relative;animation:none;" role="menu">
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="8" height="8" rx="1"/><path d="M6 2h8v8"/></svg>
+    Copiar
+  </button>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l5 5 7-7"/></svg>
+    Pegar
+  </button>
+  <div class="cp-context-menu__separator"></div>
+  <button class="cp-context-menu__item" role="menuitem">
+    <svg class="cp-context-menu__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="4"/><path d="M6.5 6.5l-4 4"/></svg>
+    Buscar selección
+  </button>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-context-menu', type: 'class', description: 'Contenedor del menú flotante. position:fixed, z-150, min-width:180px, background:elevated, border-radius:md, shadow:md, border, padding:4px.', values: '—' },
+      { name: 'cp-context-menu__item', type: 'class', description: 'Ítem de menú. flex, height:36px, padding:0 10px, border-radius:xs, color:primary, font-size:0.9375rem. Hover: background:surface-secondary.', values: '—' },
+      { name: 'cp-context-menu__item--danger', type: 'modifier', description: 'Ítem de acción destructiva. color:status-danger.', values: '—' },
+      { name: 'cp-context-menu__item-icon', type: 'class', description: 'Ícono del ítem. 16x16, color:secondary.', values: '—' },
+      { name: 'cp-context-menu__separator', type: 'class', description: 'Separador entre grupos de ítems. height:1px, background:separator, margin:4px -4px.', values: '—' },
+      { name: 'cp-context-menu__label', type: 'class', description: 'Etiqueta descriptiva (ej: nombre de archivo). 0.75rem, color:tertiary, padding:6px 10px 2px.', values: '—' },
+    ]}
+  />
+</DocsLayout>

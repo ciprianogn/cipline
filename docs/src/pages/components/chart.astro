@@ -1,0 +1,96 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Chart" currentPath="/components/chart">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Chart</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Contenedor de visualización de datos con encabezado, área de canvas SVG y leyenda.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Barras',
+        html: `<div class="cp-chart" style="width:100%;max-width:480px;">
+  <div class="cp-chart__header">
+    <div>
+      <div class="cp-chart__title">Ingresos mensuales</div>
+      <div class="cp-chart__subtitle">Últimos 6 meses</div>
+    </div>
+    <span style="font-size:1.25rem;font-weight:700;color:var(--cp-label-primary);">$48.2K</span>
+  </div>
+  <svg viewBox="0 0 400 180" class="cp-chart__canvas" aria-label="Gráfica de barras de ingresos">
+    <defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--cp-tint-primary)" stop-opacity="1"/><stop offset="100%" stop-color="var(--cp-tint-primary)" stop-opacity="0.6"/></linearGradient></defs>
+    <line x1="40" y1="20" x2="380" y2="20" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <line x1="40" y1="60" x2="380" y2="60" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <line x1="40" y1="100" x2="380" y2="100" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <line x1="40" y1="140" x2="380" y2="140" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <rect x="55" y="80" width="30" height="60" rx="4" fill="url(#barGrad)"/>
+    <rect x="110" y="50" width="30" height="90" rx="4" fill="url(#barGrad)"/>
+    <rect x="165" y="40" width="30" height="100" rx="4" fill="url(#barGrad)"/>
+    <rect x="220" y="60" width="30" height="80" rx="4" fill="url(#barGrad)"/>
+    <rect x="275" y="30" width="30" height="110" rx="4" fill="url(#barGrad)"/>
+    <rect x="330" y="20" width="30" height="120" rx="4" fill="url(#barGrad)"/>
+    <text x="70" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Ene</text>
+    <text x="125" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Feb</text>
+    <text x="180" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Mar</text>
+    <text x="235" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Abr</text>
+    <text x="290" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">May</text>
+    <text x="345" y="162" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Jun</text>
+  </svg>
+  <div class="cp-chart__legend">
+    <div class="cp-chart__legend-item"><div class="cp-chart__legend-dot" style="background:var(--cp-tint-primary);"></div><span>Ingresos</span></div>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Línea',
+        html: `<div class="cp-chart" style="width:100%;max-width:480px;">
+  <div class="cp-chart__header">
+    <div>
+      <div class="cp-chart__title">Usuarios activos</div>
+      <div class="cp-chart__subtitle">Esta semana</div>
+    </div>
+    <span style="font-size:1.25rem;font-weight:700;color:var(--cp-label-primary);">1,284</span>
+  </div>
+  <svg viewBox="0 0 400 160" class="cp-chart__canvas" aria-label="Gráfica de línea de usuarios">
+    <defs>
+      <linearGradient id="lineAreaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--cp-tint-primary)" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="var(--cp-tint-primary)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="40" y1="20" x2="380" y2="20" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <line x1="40" y1="70" x2="380" y2="70" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <line x1="40" y1="120" x2="380" y2="120" stroke="var(--cp-separator-default)" stroke-width="1"/>
+    <path d="M60,110 L115,80 L170,90 L225,50 L280,40 L335,25" fill="none" stroke="var(--cp-tint-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60,110 L115,80 L170,90 L225,50 L280,40 L335,25 L335,120 L60,120 Z" fill="url(#lineAreaGrad)"/>
+    <text x="60" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Lun</text>
+    <text x="115" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Mar</text>
+    <text x="170" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Mié</text>
+    <text x="225" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Jue</text>
+    <text x="280" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Vie</text>
+    <text x="335" y="138" text-anchor="middle" font-size="10" fill="var(--cp-label-tertiary)">Sáb</text>
+  </svg>
+  <div class="cp-chart__legend">
+    <div class="cp-chart__legend-item"><div class="cp-chart__legend-dot" style="background:var(--cp-tint-primary);"></div><span>Usuarios activos</span></div>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-chart', type: 'class', description: 'Card wrapper con borde, fondo surface y padding', values: '—' },
+      { name: 'cp-chart__header', type: 'class', description: 'Cabecera flex space-between (margin-bottom:16px)', values: '—' },
+      { name: 'cp-chart__title', type: 'class', description: 'Título del gráfico (font-weight:600)', values: '—' },
+      { name: 'cp-chart__subtitle', type: 'class', description: 'Subtítulo secundario del gráfico', values: '—' },
+      { name: 'cp-chart__canvas', type: 'class', description: 'Elemento SVG o canvas (width:100%, height:auto)', values: '—' },
+      { name: 'cp-chart__legend', type: 'class', description: 'Contenedor de leyenda (flex, gap:16px, flex-wrap)', values: '—' },
+      { name: 'cp-chart__legend-item', type: 'class', description: 'Item individual de leyenda (flex, gap:6px)', values: '—' },
+      { name: 'cp-chart__legend-dot', type: 'class', description: 'Punto de color (8px círculo)', values: '—' },
+    ]}
+  />
+</DocsLayout>

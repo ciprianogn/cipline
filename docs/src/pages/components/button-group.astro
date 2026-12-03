@@ -1,0 +1,49 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Button Group" currentPath="/components/button-group">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Button Group</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Agrupa botones relacionados en una unidad visual horizontal o vertical con bordes compartidos.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Horizontal',
+        html: `<div class="cp-btn-group">
+  <button class="cp-btn cp-btn--secondary">Anterior</button>
+  <button class="cp-btn cp-btn--secondary">Hoy</button>
+  <button class="cp-btn cp-btn--secondary">Siguiente</button>
+</div>`,
+      },
+      {
+        label: 'Con activo',
+        html: `<div class="cp-btn-group">
+  <button class="cp-btn cp-btn--secondary">Semana</button>
+  <button class="cp-btn cp-btn--primary">Mes</button>
+  <button class="cp-btn cp-btn--secondary">Año</button>
+</div>`,
+      },
+      {
+        label: 'Vertical',
+        html: `<div class="cp-btn-group cp-btn-group--vertical">
+  <button class="cp-btn cp-btn--secondary">Opción A</button>
+  <button class="cp-btn cp-btn--secondary">Opción B</button>
+  <button class="cp-btn cp-btn--secondary">Opción C</button>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-btn-group', type: 'class', description: 'Contenedor horizontal de botones agrupados (inline-flex)', values: '—' },
+      { name: 'cp-btn-group--vertical', type: 'modifier', description: 'Variante de apilado vertical', values: '—' },
+      { name: 'cp-btn', type: 'class', description: 'Clase base requerida en cada botón hijo', values: '—' },
+      { name: 'cp-btn--primary', type: 'variant', description: 'Botón activo/destacado dentro del grupo', values: '—' },
+      { name: 'cp-btn--secondary', type: 'variant', description: 'Botón inactivo con borde visible', values: '—' },
+    ]}
+  />
+</DocsLayout>

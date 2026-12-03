@@ -1,0 +1,94 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="DatePicker" currentPath="/components/datepicker">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">DatePicker</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Selector de fecha con calendario desplegable, navegación mensual y soporte para selección de día.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Selector simple',
+        html: `<div class="cp-datepicker" style="position:relative;">
+  <button class="cp-datepicker__trigger" aria-expanded="false" aria-haspopup="dialog">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Seleccionar fecha</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto;opacity:0.5;"><polyline points="3 5 7 9 11 5"/></svg>
+  </button>
+</div>`,
+      },
+      {
+        label: 'Calendario abierto',
+        html: `<div class="cp-datepicker" style="position:relative;display:inline-block;">
+  <button class="cp-datepicker__trigger" aria-expanded="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>15 de diciembre, 2026</span>
+  </button>
+  <div class="cp-datepicker__calendar" style="position:relative;top:8px;margin-top:0;">
+    <div class="cp-datepicker__header">
+      <button class="cp-datepicker__nav" aria-label="Mes anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="10 4 6 8 10 12"/></svg></button>
+      <span class="cp-datepicker__title">Diciembre 2026</span>
+      <button class="cp-datepicker__nav" aria-label="Mes siguiente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg></button>
+    </div>
+    <div class="cp-datepicker__weekdays">
+      <div class="cp-datepicker__weekday">Lu</div><div class="cp-datepicker__weekday">Ma</div><div class="cp-datepicker__weekday">Mi</div><div class="cp-datepicker__weekday">Ju</div><div class="cp-datepicker__weekday">Vi</div><div class="cp-datepicker__weekday">Sa</div><div class="cp-datepicker__weekday">Do</div>
+    </div>
+    <div class="cp-datepicker__days">
+      <div class="cp-datepicker__day cp-datepicker__day--outside-month">30</div>
+      <div class="cp-datepicker__day cp-datepicker__day--outside-month">1</div>
+      <div class="cp-datepicker__day">2</div>
+      <div class="cp-datepicker__day">3</div>
+      <div class="cp-datepicker__day">4</div>
+      <div class="cp-datepicker__day">5</div>
+      <div class="cp-datepicker__day">6</div>
+      <div class="cp-datepicker__day">7</div>
+      <div class="cp-datepicker__day">8</div>
+      <div class="cp-datepicker__day">9</div>
+      <div class="cp-datepicker__day">10</div>
+      <div class="cp-datepicker__day">11</div>
+      <div class="cp-datepicker__day">12</div>
+      <div class="cp-datepicker__day">13</div>
+      <div class="cp-datepicker__day">14</div>
+      <div class="cp-datepicker__day cp-datepicker__day--selected">15</div>
+      <div class="cp-datepicker__day">16</div>
+      <div class="cp-datepicker__day">17</div>
+      <div class="cp-datepicker__day">18</div>
+      <div class="cp-datepicker__day">19</div>
+      <div class="cp-datepicker__day">20</div>
+      <div class="cp-datepicker__day cp-datepicker__day--today">21</div>
+      <div class="cp-datepicker__day">22</div>
+      <div class="cp-datepicker__day">23</div>
+      <div class="cp-datepicker__day">24</div>
+      <div class="cp-datepicker__day">25</div>
+      <div class="cp-datepicker__day">26</div>
+      <div class="cp-datepicker__day">27</div>
+      <div class="cp-datepicker__day">28</div>
+      <div class="cp-datepicker__day">29</div>
+      <div class="cp-datepicker__day">30</div>
+      <div class="cp-datepicker__day">31</div>
+    </div>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-datepicker', type: 'class', description: 'Contenedor raíz del componente. position:relative, display:inline-block.', values: '—' },
+      { name: 'cp-datepicker__trigger', type: 'class', description: 'Botón que abre el calendario. height:44px, border-radius:sm, border, flex center, gap:8px.', values: '—' },
+      { name: 'cp-datepicker__calendar', type: 'class', description: 'Panel del calendario. absolute, z-50, top:calc(100% + 8px), background:elevated, border-radius:lg, shadow:lg, padding:16px, min-width:280px.', values: '—' },
+      { name: 'cp-datepicker__header', type: 'class', description: 'Cabecera del calendario con mes/año y botones de navegación.', values: '—' },
+      { name: 'cp-datepicker__nav', type: 'class', description: 'Botones de navegación (mes anterior/siguiente). 44x44, border-radius:sm, transparent.', values: '—' },
+      { name: 'cp-datepicker__weekdays', type: 'class', description: 'Contenedor de los nombres de día de la semana. grid 7 cols, gap:2px.', values: '—' },
+      { name: 'cp-datepicker__days', type: 'class', description: 'Contenedor de los días del mes. grid 7 cols, gap:2px.', values: '—' },
+      { name: 'cp-datepicker__day', type: 'class', description: 'Celda de día. 36x36, border-radius:xs, hover:surface-secondary.', values: '—' },
+      { name: 'cp-datepicker__day--today', type: 'modifier', description: 'Marca el día actual con borde de color primario.', values: '—' },
+      { name: 'cp-datepicker__day--selected', type: 'modifier', description: 'Día seleccionado. background:tint-primary, color:inverse.', values: '—' },
+      { name: 'cp-datepicker__day--outside-month', type: 'modifier', description: 'Día fuera del mes actual. opacity:0.3.', values: '—' },
+    ]}
+  />
+</DocsLayout>

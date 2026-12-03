@@ -1,0 +1,61 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="OTP Input" currentPath="/components/otp">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">OTP Input</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Campo de entrada para códigos de verificación de un solo uso (One-Time Password) con celdas individuales.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Input OTP básico',
+        html: `<div class="cp-otp" role="group" aria-label="Código de verificación">
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1" autocomplete="one-time-code"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3"/>
+  <span class="cp-otp__separator">–</span>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6"/>
+</div>`,
+      },
+      {
+        label: 'Con valor parcial',
+        html: `<div class="cp-otp" role="group" aria-label="Código de verificación">
+  <input class="cp-otp__cell cp-otp__cell--filled" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Dígito 1"/>
+  <input class="cp-otp__cell cp-otp__cell--filled" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Dígito 2"/>
+  <input class="cp-otp__cell cp-otp__cell--filled" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Dígito 3"/>
+  <span class="cp-otp__separator">–</span>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5"/>
+  <input class="cp-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6"/>
+</div>`,
+      },
+      {
+        label: 'Estado error',
+        html: `<div class="cp-otp" role="group" aria-label="Código inválido" aria-invalid="true">
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+  <span class="cp-otp__separator">–</span>
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+  <input class="cp-otp__cell cp-otp__cell--error" type="text" inputmode="numeric" maxlength="1" value="9"/>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-otp', type: 'class', description: 'Contenedor raíz del OTP. flex, gap:8px, align-items:center.', values: '—' },
+      { name: 'cp-otp__cell', type: 'class', description: 'Celda de dígito individual. 48x56px, border-radius:sm, border:2px solid separator, background:surface, font-size:1.5rem, font-weight:600, text-align:center.', values: '—' },
+      { name: 'cp-otp__cell--filled', type: 'modifier', description: 'Celda con valor ingresado. border-color:tint-primary.', values: '—' },
+      { name: 'cp-otp__cell--error', type: 'modifier', description: 'Celda en estado de error. border-color:status-danger.', values: '—' },
+      { name: 'cp-otp__separator', type: 'class', description: 'Separador visual entre grupos de celdas. 1.25rem, color:tertiary, margin:0 4px.', values: '—' },
+    ]}
+  />
+</DocsLayout>

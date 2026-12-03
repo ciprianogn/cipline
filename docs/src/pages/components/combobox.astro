@@ -1,0 +1,62 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Combobox" currentPath="/components/combobox">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Combobox</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Campo de texto con lista desplegable filtrable, accesible mediante teclado y atributos ARIA.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Selector de país',
+        html: `<div class="cp-combobox" style="max-width:320px;">
+  <label class="cp-combobox-label" for="country">País</label>
+  <input
+    class="cp-combobox__input"
+    id="country"
+    type="text"
+    placeholder="Buscar país..."
+    autocomplete="off"
+    aria-autocomplete="list"
+    aria-expanded="true"
+    aria-controls="country-list"
+  />
+  <div class="cp-combobox__list" id="country-list" role="listbox" aria-label="Países">
+    <div class="cp-combobox__option" role="option" aria-selected="false">🇦🇷 Argentina</div>
+    <div class="cp-combobox__option" role="option" aria-selected="false">🇧🇷 Brasil</div>
+    <div class="cp-combobox__option cp-combobox__option--highlighted" role="option" aria-selected="true" style="background:var(--cp-tint-soft);color:var(--cp-tint-primary);">🇨🇱 Chile</div>
+    <div class="cp-combobox__option" role="option" aria-selected="false">🇲🇽 México</div>
+    <div class="cp-combobox__option" role="option" aria-selected="false">🇺🇾 Uruguay</div>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Sin resultados',
+        html: `<div class="cp-combobox" style="max-width:320px;">
+  <label class="cp-combobox-label" for="country2">Buscar tecnología</label>
+  <input class="cp-combobox__input" id="country2" type="text" value="xyz123" autocomplete="off"/>
+  <div class="cp-combobox__list" role="listbox">
+    <div class="cp-combobox__empty">Sin resultados para "xyz123"</div>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-combobox', type: 'class', description: 'Contenedor raíz (flex column, gap:6px, position:relative)', values: '—' },
+      { name: 'cp-combobox-label', type: 'class', description: 'Etiqueta del campo (0.875rem, font-weight:500)', values: '—' },
+      { name: 'cp-combobox__input', type: 'class', description: 'Input de búsqueda (height:44px, font-size:max(1rem,16px), border-radius:sm)', values: '—' },
+      { name: 'cp-combobox__list', type: 'class', description: 'Lista desplegable (posición absoluta, padding:4px, max-height:300px)', values: '—' },
+      { name: 'cp-combobox__option', type: 'class', description: 'Fila de opción (height:44px, hover:surface-secondary)', values: '—' },
+      { name: 'cp-combobox__option--highlighted', type: 'modifier', description: 'Opción con foco de teclado o hover activo', values: '—' },
+      { name: 'cp-combobox__empty', type: 'class', description: 'Mensaje cuando no hay resultados', values: '—' },
+      { name: 'aria-expanded', type: 'attribute', description: 'Indica si el dropdown está visible', values: 'true | false' },
+      { name: 'aria-selected', type: 'attribute', description: 'Marca la opción seleccionada actualmente', values: 'true | false' },
+    ]}
+  />
+</DocsLayout>

@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Dropzone" currentPath="/components/dropzone">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Dropzone</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Zona de arrastre y suelta para carga de archivos, con feedback visual de estado y progreso.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Estado vacío',
+        html: `<div class="cp-dropzone" style="max-width:400px;">
+  <svg class="cp-dropzone__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 32V16m0 0l-6 6m6-6l6 6"/><rect x="6" y="8" width="36" height="32" rx="4"/></svg>
+  <p class="cp-dropzone__title">Arrastrá archivos aquí</p>
+  <p class="cp-dropzone__hint">o hacé clic para seleccionar · PNG, JPG, PDF hasta 10 MB</p>
+</div>`,
+      },
+      {
+        label: 'Activo / Hovering',
+        html: `<div class="cp-dropzone cp-dropzone--active" style="max-width:400px;">
+  <svg class="cp-dropzone__icon" viewBox="0 0 48 48" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5"><path d="M24 32V16m0 0l-6 6m6-6l6 6"/><rect x="6" y="8" width="36" height="32" rx="4"/></svg>
+  <p class="cp-dropzone__title" style="color:var(--cp-tint-primary);">Soltá para subir</p>
+  <p class="cp-dropzone__hint">Archivo detectado</p>
+</div>`,
+      },
+      {
+        label: 'Con archivo adjunto',
+        html: `<div style="max-width:400px;">
+  <div class="cp-dropzone__file">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="var(--cp-tint-soft)"/><path d="M10 8h8l6 6v10a2 2 0 01-2 2H10a2 2 0 01-2-2V10a2 2 0 012-2z" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5"/><polyline points="18 8 18 14 24 14" stroke="var(--cp-tint-primary)" stroke-width="1.5" fill="none"/></svg>
+    <div style="flex:1;min-width:0;">
+      <p style="margin:0;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">documento-cipline.pdf</p>
+      <div class="cp-dropzone__progress" style="margin-top:6px;"><div class="cp-dropzone__progress-bar" style="width:75%;"></div></div>
+    </div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);flex-shrink:0;">75%</span>
+    <button style="background:none;border:none;cursor:pointer;color:var(--cp-label-tertiary);padding:4px;" aria-label="Cancelar">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>
+    </button>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-dropzone', type: 'class', description: 'Zona de arrastre. flex col center, padding:32px, border-radius:card, border:2px dashed separator, background:surface-secondary, cursor:pointer, min-height:120px.', values: '—' },
+      { name: 'cp-dropzone--active', type: 'modifier', description: 'Estado activo/hovering. border:tint-primary, background:tint-soft, scale(1.01).', values: '—' },
+      { name: 'cp-dropzone__icon', type: 'class', description: 'Ícono central de la zona. 48x48, color:tertiary.', values: '—' },
+      { name: 'cp-dropzone__title', type: 'class', description: 'Texto principal de la zona. font-weight:500, color:primary.', values: '—' },
+      { name: 'cp-dropzone__hint', type: 'class', description: 'Texto de ayuda secundario. 0.875rem, color:secondary.', values: '—' },
+      { name: 'cp-dropzone__file', type: 'class', description: 'Fila de archivo adjunto. flex, padding:12px, border-radius:sm, background:surface, border.', values: '—' },
+      { name: 'cp-dropzone__progress', type: 'class', description: 'Contenedor de barra de progreso. height:4px, border-radius:pill, background:surface-secondary.', values: '—' },
+      { name: 'cp-dropzone__progress-bar', type: 'class', description: 'Barra de progreso activa. height:100%, background:tint-primary.', values: '—' },
+    ]}
+  />
+</DocsLayout>

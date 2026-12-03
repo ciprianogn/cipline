@@ -1,0 +1,87 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="StepperNav" currentPath="/components/stepper-nav">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">StepperNav</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Indicador de progreso por pasos para flujos de onboarding, checkout y wizards multi-etapa.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: '3 pasos (paso 2 activo)',
+        html: `<div class="cp-stepper-nav" role="list" style="max-width:400px;padding:16px 0;">
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--completed" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator" aria-label="Paso 1 completado">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 8 6 11 13 5"/></svg>
+      </div>
+      <div class="cp-stepper-nav__connector" style="background:var(--cp-tint-primary);"></div>
+    </div>
+    <span class="cp-stepper-nav__label">Cuenta</span>
+  </div>
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--active" role="listitem" aria-current="step">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator">2</div>
+      <div class="cp-stepper-nav__connector"></div>
+    </div>
+    <span class="cp-stepper-nav__label" style="color:var(--cp-label-primary);font-weight:500;">Plan</span>
+  </div>
+  <div class="cp-stepper-nav__step" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator">3</div>
+    </div>
+    <span class="cp-stepper-nav__label">Pago</span>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Proceso completado',
+        html: `<div class="cp-stepper-nav" role="list" style="max-width:500px;padding:16px 0;">
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--completed" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 8 6 11 13 5"/></svg></div>
+      <div class="cp-stepper-nav__connector" style="background:var(--cp-tint-primary);"></div>
+    </div>
+    <span class="cp-stepper-nav__label">Info</span>
+  </div>
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--completed" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 8 6 11 13 5"/></svg></div>
+      <div class="cp-stepper-nav__connector" style="background:var(--cp-tint-primary);"></div>
+    </div>
+    <span class="cp-stepper-nav__label">Revisión</span>
+  </div>
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--completed" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 8 6 11 13 5"/></svg></div>
+      <div class="cp-stepper-nav__connector" style="background:var(--cp-tint-primary);"></div>
+    </div>
+    <span class="cp-stepper-nav__label">Pago</span>
+  </div>
+  <div class="cp-stepper-nav__step cp-stepper-nav__step--completed" role="listitem">
+    <div class="cp-stepper-nav__step-header">
+      <div class="cp-stepper-nav__indicator"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 8 6 11 13 5"/></svg></div>
+    </div>
+    <span class="cp-stepper-nav__label">Listo</span>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-stepper-nav', type: 'class', description: 'Contenedor del indicador de pasos. flex, align-items:flex-start.', values: '—' },
+      { name: 'cp-stepper-nav__step', type: 'class', description: 'Paso individual. flex col, align-items:center, flex:1.', values: '—' },
+      { name: 'cp-stepper-nav__step--active', type: 'modifier', description: 'Paso actual. El indicador muestra border:tint-primary, color:tint-primary.', values: '—' },
+      { name: 'cp-stepper-nav__step--completed', type: 'modifier', description: 'Paso completado. El indicador tiene background:tint-primary, color:white.', values: '—' },
+      { name: 'cp-stepper-nav__step-header', type: 'class', description: 'Fila con indicador y conector. flex, align-items:center, width:100%.', values: '—' },
+      { name: 'cp-stepper-nav__indicator', type: 'class', description: 'Círculo numerado del paso. 32x32, border-radius:50%, border:2px solid separator, font-size:0.875rem, font-weight:600.', values: '—' },
+      { name: 'cp-stepper-nav__connector', type: 'class', description: 'Línea conectora entre pasos. flex:1, height:2px, background:separator, margin-top:15px.', values: '—' },
+      { name: 'cp-stepper-nav__label', type: 'class', description: 'Etiqueta del paso. 0.75rem, color:secondary, margin-top:6px, text-align:center.', values: '—' },
+    ]}
+  />
+</DocsLayout>

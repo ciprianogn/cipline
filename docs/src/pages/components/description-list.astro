@@ -1,0 +1,61 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Description List" currentPath="/components/description-list">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Description List</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Muestra pares término/descripción en grilla de dos columnas, con variantes de card y líneas alternas.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Básica',
+        html: `<dl class="cp-dl">
+  <dt class="cp-dl__term">Nombre</dt>
+  <dd class="cp-dl__desc">Nahuel Gorosito</dd>
+  <dt class="cp-dl__term">Email</dt>
+  <dd class="cp-dl__desc">nahuel@cipline.dev</dd>
+  <dt class="cp-dl__term">Plan</dt>
+  <dd class="cp-dl__desc">Pro Annual</dd>
+  <dt class="cp-dl__term">Estado</dt>
+  <dd class="cp-dl__desc" style="color:var(--cp-status-success);font-weight:500;">Activo</dd>
+</dl>`,
+      },
+      {
+        label: 'Card con borde',
+        html: `<dl class="cp-dl cp-dl--card" style="max-width:400px;">
+  <dt class="cp-dl__term">Empresa</dt>
+  <dd class="cp-dl__desc">Cipline Inc.</dd>
+  <dt class="cp-dl__term">País</dt>
+  <dd class="cp-dl__desc">Argentina</dd>
+  <dt class="cp-dl__term">Tipo</dt>
+  <dd class="cp-dl__desc">SaaS B2B</dd>
+</dl>`,
+      },
+      {
+        label: 'Striped',
+        html: `<dl class="cp-dl cp-dl--striped" style="max-width:400px;">
+  <dt class="cp-dl__term">CPU</dt>
+  <dd class="cp-dl__desc">Apple M4 Pro</dd>
+  <dt class="cp-dl__term">RAM</dt>
+  <dd class="cp-dl__desc">24 GB</dd>
+  <dt class="cp-dl__term">Storage</dt>
+  <dd class="cp-dl__desc">512 GB SSD</dd>
+</dl>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-dl', type: 'class', description: 'Grid de 2 columnas (auto 1fr, gap:8px 24px)', values: '—' },
+      { name: 'cp-dl--full', type: 'modifier', description: 'Fuerza 1 columna (término y descripción en filas separadas)', values: '—' },
+      { name: 'cp-dl--card', type: 'modifier', description: 'Agrega borde, fondo surface y padding tipo card', values: '—' },
+      { name: 'cp-dl--striped', type: 'modifier', description: 'Agrega líneas divisorias entre filas', values: '—' },
+      { name: 'cp-dl__term', type: 'class', description: 'Etiqueta del término (font-weight:500, color:secondary)', values: '—' },
+      { name: 'cp-dl__desc', type: 'class', description: 'Valor de la descripción (color:primary, margin:0)', values: '—' },
+    ]}
+  />
+</DocsLayout>

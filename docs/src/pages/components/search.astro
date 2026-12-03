@@ -1,0 +1,51 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Search" currentPath="/components/search">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Search</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Campo de búsqueda con forma de píldora, ícono de lupa, botón de limpiar y atajo de teclado opcional.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Simple',
+        html: `<div class="cp-search" style="max-width:360px;">
+  <svg class="cp-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <input class="cp-search__input" type="search" placeholder="Buscar componentes..." aria-label="Buscar"/>
+</div>`,
+      },
+      {
+        label: 'Con valor y limpiar',
+        html: `<div class="cp-search cp-search--has-value" style="max-width:360px;">
+  <svg class="cp-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <input class="cp-search__input" type="search" value="Button" aria-label="Buscar"/>
+  <button class="cp-search__clear" aria-label="Limpiar búsqueda" style="display:flex;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>
+  </button>
+</div>`,
+      },
+      {
+        label: 'Con shortcut',
+        html: `<div class="cp-search" style="max-width:360px;">
+  <svg class="cp-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <input class="cp-search__input" type="search" placeholder="Buscar..." aria-label="Buscar"/>
+  <span class="cp-search__kbd">⌘K</span>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-search', type: 'class', description: 'Contenedor (flex, height:44px, padding:0 12px, border-radius:pill, background:surface-secondary)', values: '—' },
+      { name: 'cp-search--has-value', type: 'modifier', description: 'Revela el botón de limpiar cuando hay texto ingresado', values: '—' },
+      { name: 'cp-search__icon', type: 'class', description: 'Ícono de lupa (18x18, color:tertiary)', values: '—' },
+      { name: 'cp-search__input', type: 'class', description: 'Input (flex:1, border:none, fondo transparente, font-size:max(1rem,16px))', values: '—' },
+      { name: 'cp-search__clear', type: 'class', description: 'Botón limpiar (20x20, oculto por defecto, visible con --has-value)', values: '—' },
+      { name: 'cp-search__kbd', type: 'class', description: 'Atajo de teclado decorativo (ej: ⌘K)', values: '—' },
+    ]}
+  />
+</DocsLayout>

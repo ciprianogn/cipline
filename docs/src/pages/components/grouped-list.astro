@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Grouped List" currentPath="/components/grouped-list">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Grouped List</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Lista de filas agrupadas en secciones con estilo iOS Settings: íconos, etiquetas, valores y chevron.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Ajustes de cuenta',
+        html: `<div class="cp-grouped-list" style="max-width:360px;">
+  <div class="cp-grouped-list__section">
+    <p class="cp-grouped-list__section-title">Cuenta</p>
+    <div class="cp-grouped-list__item cp-grouped-list__item--interactive">
+      <div class="cp-grouped-list__icon" style="background:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;color:var(--cp-tint-primary);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="cp-grouped-list__content">
+        <div class="cp-grouped-list__label">Perfil</div>
+        <div class="cp-grouped-list__value">nahuel@cipline.dev</div>
+      </div>
+      <svg class="cp-grouped-list__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <div class="cp-grouped-list__item cp-grouped-list__item--interactive">
+      <div class="cp-grouped-list__icon" style="background:rgba(88,86,214,0.1);display:flex;align-items:center;justify-content:center;color:#5856D6;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="cp-grouped-list__content">
+        <div class="cp-grouped-list__label">Seguridad</div>
+      </div>
+      <svg class="cp-grouped-list__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+  </div>
+  <div class="cp-grouped-list__section">
+    <p class="cp-grouped-list__section-title">Sistema</p>
+    <div class="cp-grouped-list__item cp-grouped-list__item--interactive">
+      <div class="cp-grouped-list__content">
+        <div class="cp-grouped-list__label">Idioma</div>
+      </div>
+      <div class="cp-grouped-list__value">Español</div>
+      <svg class="cp-grouped-list__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <div class="cp-grouped-list__item cp-grouped-list__item--interactive">
+      <div class="cp-grouped-list__content">
+        <div class="cp-grouped-list__label">Notificaciones</div>
+      </div>
+      <div class="cp-grouped-list__value" style="color:var(--cp-status-success);">Activadas</div>
+      <svg class="cp-grouped-list__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-grouped-list', type: 'class', description: 'Contenedor raíz (flex column, gap:24px)', values: '—' },
+      { name: 'cp-grouped-list__section', type: 'class', description: 'Sección con border-radius:card y background:surface', values: '—' },
+      { name: 'cp-grouped-list__section-title', type: 'class', description: 'Título de sección (0.8125rem, uppercase, secondary)', values: '—' },
+      { name: 'cp-grouped-list__item', type: 'class', description: 'Fila (flex, min-height:44px, padding:0 16px, border-bottom)', values: '—' },
+      { name: 'cp-grouped-list__item--interactive', type: 'modifier', description: 'Agrega cursor:pointer y estado hover', values: '—' },
+      { name: 'cp-grouped-list__icon', type: 'class', description: 'Ícono izquierdo (32x32, border-radius:xs)', values: '—' },
+      { name: 'cp-grouped-list__content', type: 'class', description: 'Contenedor de texto flexible (flex:1)', values: '—' },
+      { name: 'cp-grouped-list__label', type: 'class', description: 'Texto principal de la fila (1rem)', values: '—' },
+      { name: 'cp-grouped-list__value', type: 'class', description: 'Valor secundario alineado a la derecha (0.875rem)', values: '—' },
+      { name: 'cp-grouped-list__chevron', type: 'class', description: 'Flecha de navegación derecha (16x16, tertiary)', values: '—' },
+    ]}
+  />
+</DocsLayout>

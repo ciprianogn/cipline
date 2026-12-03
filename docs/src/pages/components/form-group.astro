@@ -1,0 +1,93 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="FormGroup" currentPath="/components/form-group">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">FormGroup</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Agrupador de filas de formulario estilo iOS Settings. Ideal para configuraciones, perfiles y preferencias.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Perfil de usuario',
+        html: `<div style="max-width:360px;display:flex;flex-direction:column;gap:24px;">
+  <div class="cp-form-group">
+    <p class="cp-form-group__title">Información personal</p>
+    <div class="cp-form-group__row cp-form-group__row--interactive">
+      <span class="cp-form-group__row-label">Nombre</span>
+      <span class="cp-form-group__row-value">Nahuel Gorosito</span>
+      <svg class="cp-form-group__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <div class="cp-form-group__row cp-form-group__row--interactive">
+      <span class="cp-form-group__row-label">Email</span>
+      <span class="cp-form-group__row-value">nahuel@cipline.dev</span>
+      <svg class="cp-form-group__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <div class="cp-form-group__row cp-form-group__row--interactive">
+      <span class="cp-form-group__row-label">Teléfono</span>
+      <span class="cp-form-group__row-value">+54 11 1234-5678</span>
+      <svg class="cp-form-group__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <p class="cp-form-group__footer">Este número se usa para verificación en dos pasos.</p>
+  </div>
+  <div class="cp-form-group">
+    <p class="cp-form-group__title">Acceso</p>
+    <div class="cp-form-group__row cp-form-group__row--interactive">
+      <span class="cp-form-group__row-label" style="color:var(--cp-tint-primary);">Cambiar contraseña</span>
+      <svg class="cp-form-group__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+    </div>
+    <div class="cp-form-group__row cp-form-group__row--interactive">
+      <span class="cp-form-group__row-label" style="color:var(--cp-status-danger);">Cerrar todas las sesiones</span>
+    </div>
+  </div>
+</div>`,
+      },
+      {
+        label: 'Configuración simple',
+        html: `<div class="cp-form-group" style="max-width:360px;">
+  <p class="cp-form-group__title">Notificaciones</p>
+  <div class="cp-form-group__row">
+    <span class="cp-form-group__row-label">Emails de marketing</span>
+    <label style="position:relative;display:inline-block;width:44px;height:26px;flex-shrink:0;">
+      <input type="checkbox" checked style="opacity:0;width:0;height:0;position:absolute;" aria-label="Emails de marketing"/>
+      <span style="position:absolute;inset:0;border-radius:13px;background:var(--cp-tint-primary);cursor:pointer;transition:background 0.2s;"></span>
+      <span style="position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform 0.2s;transform:translateX(18px);"></span>
+    </label>
+  </div>
+  <div class="cp-form-group__row">
+    <span class="cp-form-group__row-label">Notificaciones push</span>
+    <label style="position:relative;display:inline-block;width:44px;height:26px;flex-shrink:0;">
+      <input type="checkbox" style="opacity:0;width:0;height:0;position:absolute;" aria-label="Notificaciones push"/>
+      <span style="position:absolute;inset:0;border-radius:13px;background:var(--cp-separator-default);cursor:pointer;transition:background 0.2s;"></span>
+      <span style="position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform 0.2s;transform:translateX(0);"></span>
+    </label>
+  </div>
+  <div class="cp-form-group__row">
+    <span class="cp-form-group__row-label">Resumen semanal</span>
+    <label style="position:relative;display:inline-block;width:44px;height:26px;flex-shrink:0;">
+      <input type="checkbox" checked style="opacity:0;width:0;height:0;position:absolute;" aria-label="Resumen semanal"/>
+      <span style="position:absolute;inset:0;border-radius:13px;background:var(--cp-tint-primary);cursor:pointer;transition:background 0.2s;"></span>
+      <span style="position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform 0.2s;transform:translateX(18px);"></span>
+    </label>
+  </div>
+  <p class="cp-form-group__footer">Podés cambiar estas preferencias en cualquier momento.</p>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-form-group', type: 'class', description: 'Contenedor del grupo. border-radius:card, background:surface, overflow:hidden.', values: '—' },
+      { name: 'cp-form-group__title', type: 'class', description: 'Encabezado de sección. 0.8125rem, uppercase, color:secondary, padding:16px 16px 8px.', values: '—' },
+      { name: 'cp-form-group__row', type: 'class', description: 'Fila del grupo. flex, min-height:44px, padding:0 16px, gap:12px, border-bottom:separator.', values: '—' },
+      { name: 'cp-form-group__row--interactive', type: 'modifier', description: 'Fila clickeable. cursor:pointer, hover:surface-secondary.', values: '—' },
+      { name: 'cp-form-group__row-label', type: 'class', description: 'Etiqueta de la fila. flex:1, 1rem, color:primary.', values: '—' },
+      { name: 'cp-form-group__row-value', type: 'class', description: 'Valor secundario de la fila. color:secondary, 1rem.', values: '—' },
+      { name: 'cp-form-group__chevron', type: 'class', description: 'Ícono de flecha de navegación. 16x16, color:tertiary.', values: '—' },
+      { name: 'cp-form-group__footer', type: 'class', description: 'Texto de ayuda al pie del grupo. 0.8125rem, color:secondary, padding:8px 16px 16px.', values: '—' },
+    ]}
+  />
+</DocsLayout>

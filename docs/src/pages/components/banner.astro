@@ -1,0 +1,58 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Banner" currentPath="/components/banner">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Banner</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Franja de comunicación global que se fija en la parte superior o inferior de la pantalla con variantes semánticas.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Info',
+        html: `<div class="cp-banner" role="banner" style="position:relative;">
+  <span class="cp-banner__message">🎉 Nueva versión v0.2.0 disponible. <a href="#" style="color:white;font-weight:600;text-decoration:underline;">Ver cambios</a></span>
+  <button class="cp-banner__close" aria-label="Cerrar">✕</button>
+</div>`,
+      },
+      {
+        label: 'Success',
+        html: `<div class="cp-banner cp-banner--success" role="status" style="position:relative;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span class="cp-banner__message">¡Cambios guardados correctamente!</span>
+  <button class="cp-banner__close" aria-label="Cerrar">✕</button>
+</div>`,
+      },
+      {
+        label: 'Warning',
+        html: `<div class="cp-banner cp-banner--warning" role="alert" style="position:relative;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <span class="cp-banner__message">Tu plan expira en 7 días. Renovalo antes de que caduque.</span>
+  <button class="cp-banner__close" aria-label="Cerrar">✕</button>
+</div>`,
+      },
+      {
+        label: 'Danger',
+        html: `<div class="cp-banner cp-banner--danger" role="alert" style="position:relative;">
+  <span class="cp-banner__message">Error de pago. Actualizá tu método de pago para continuar.</span>
+  <button class="cp-banner__close" aria-label="Cerrar">✕</button>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-banner', type: 'class', description: 'Banner sticky top (flex center, padding:12px 20px, min-height:44px, background:tint-primary)', values: '—' },
+      { name: 'cp-banner--bottom', type: 'modifier', description: 'Fija el banner en la parte inferior con border-radius superior', values: '—' },
+      { name: 'cp-banner--success', type: 'variant', description: 'Fondo verde (status-success)', values: '—' },
+      { name: 'cp-banner--warning', type: 'variant', description: 'Fondo naranja con texto oscuro (status-warning)', values: '—' },
+      { name: 'cp-banner--danger', type: 'variant', description: 'Fondo rojo (status-error)', values: '—' },
+      { name: 'cp-banner__message', type: 'class', description: 'Texto centrado del banner (flex:1, text-align:center)', values: '—' },
+      { name: 'cp-banner__close', type: 'class', description: 'Botón de cierre (36x36, opacity:0.7)', values: '—' },
+      { name: 'role', type: 'attribute', description: 'Rol semántico: "banner" (info), "status" (success), "alert" (warning/danger)', values: 'banner | status | alert' },
+    ]}
+  />
+</DocsLayout>

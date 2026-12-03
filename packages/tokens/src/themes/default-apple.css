@@ -1,2 +1,3 @@
-/* Theme: default-apple */
-:root[data-theme="default-apple"] {}
+/* Theme: default-apple — Base (tokens definidos en semantic.css) */
+/* Este archivo está intencionalmente vacío: el tema Apple default
+   está definido en src/semantic.css y es el fallback global. */

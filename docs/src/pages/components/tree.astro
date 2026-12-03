@@ -1,0 +1,65 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Tree" currentPath="/components/tree">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Tree</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Vista jerárquica de nodos expandibles con soporte para íconos de archivo, carpeta y estado seleccionado.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Árbol de archivos',
+        html: `<div class="cp-tree" style="max-width:280px;" role="tree">
+  <div class="cp-tree__item" role="treeitem" aria-expanded="true">
+    <button class="cp-tree__toggle cp-tree__toggle--expanded" aria-label="Colapsar">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2 4 6 8 10 4"/></svg>
+    </button>
+    <svg class="cp-tree__icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h6l2 2h4v8H2z" fill="var(--cp-tint-soft)" stroke="var(--cp-tint-primary)" stroke-width="1.2"/></svg>
+    <span class="cp-tree__label">src</span>
+  </div>
+  <div class="cp-tree__children">
+    <div class="cp-tree__item" role="treeitem" aria-expanded="false">
+      <button class="cp-tree__toggle" aria-label="Expandir">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 2 8 6 4 10"/></svg>
+      </button>
+      <svg class="cp-tree__icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h6l2 2h4v8H2z" fill="var(--cp-bg-surface-secondary)" stroke="var(--cp-label-tertiary)" stroke-width="1.2"/></svg>
+      <span class="cp-tree__label">components</span>
+    </div>
+    <div class="cp-tree__item cp-tree__item--selected" role="treeitem">
+      <span style="width:20px;flex-shrink:0;"></span>
+      <svg class="cp-tree__icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="1.5" fill="var(--cp-tint-soft)" stroke="var(--cp-tint-primary)" stroke-width="1.2"/><path d="M5 6h6M5 9h4" stroke="var(--cp-tint-primary)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="cp-tree__label">index.ts</span>
+    </div>
+    <div class="cp-tree__item" role="treeitem">
+      <span style="width:20px;flex-shrink:0;"></span>
+      <svg class="cp-tree__icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="1.5" fill="var(--cp-bg-surface-secondary)" stroke="var(--cp-label-tertiary)" stroke-width="1.2"/><path d="M5 6h6M5 9h4" stroke="var(--cp-label-tertiary)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="cp-tree__label">types.ts</span>
+    </div>
+  </div>
+  <div class="cp-tree__item" role="treeitem">
+    <span style="width:20px;flex-shrink:0;"></span>
+    <svg class="cp-tree__icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="1.5" fill="var(--cp-bg-surface-secondary)" stroke="var(--cp-label-tertiary)" stroke-width="1.2"/></svg>
+    <span class="cp-tree__label">package.json</span>
+  </div>
+</div>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'cp-tree', type: 'class', description: 'Contenedor raíz (flex column, gap:2px)', values: '—' },
+      { name: 'cp-tree__item', type: 'class', description: 'Fila de nodo (flex, min-height:36px, padding:0 8px, border-radius:xs)', values: '—' },
+      { name: 'cp-tree__item--selected', type: 'modifier', description: 'Estado seleccionado (fondo tint-soft, color primary)', values: '—' },
+      { name: 'cp-tree__toggle', type: 'class', description: 'Botón de expandir/colapsar (20x20, color:tertiary)', values: '—' },
+      { name: 'cp-tree__toggle--expanded', type: 'modifier', description: 'Rota el ícono 90° para indicar estado expandido', values: '—' },
+      { name: 'cp-tree__icon', type: 'class', description: 'Ícono de archivo o carpeta (16x16)', values: '—' },
+      { name: 'cp-tree__label', type: 'class', description: 'Texto del nodo (flex:1)', values: '—' },
+      { name: 'cp-tree__children', type: 'class', description: 'Contenedor de hijos (margin-left:24px, border-left)', values: '—' },
+      { name: 'hidden', type: 'attribute', description: 'Oculta los hijos cuando el nodo está colapsado', values: 'boolean' },
+    ]}
+  />
+</DocsLayout>

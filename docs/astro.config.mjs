@@ -5,7 +5,11 @@ import path from 'path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Deploy targets:
+// - Vercel / Cloudflare Pages: works as-is, no extra config needed
+// - GitHub Pages: set site='https://<user>.github.io' and base='/<repo>'
 export default defineConfig({
+  output: 'static',
   integrations: [tailwind({ applyBaseStyles: false })],
   vite: {
     resolve: {

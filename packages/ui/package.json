@@ -1,11 +1,13 @@
 {
   "name": "@cipline/ui",
   "version": "0.1.0",
-  "description": "Biblioteca de componentes UI de Cipline — Apple HIG, WCAG 2.2 AA, Tailwind CSS",
+  "description": "Biblioteca de componentes UI de Cipline – Apple HIG, WCAG 2.2 AA, Tailwind CSS",
   "type": "module",
   "main": "./src/index.css",
   "exports": {
     ".": "./src/index.css",
+    "./standalone": "./dist/cipline.min.css",
+    "./dist": "./dist/cipline.min.css",
     "./actions/*": "./src/actions/*",
     "./forms/*": "./src/forms/*",
     "./navigation/*": "./src/navigation/*",
@@ -13,7 +15,10 @@
     "./data-display/*": "./src/data-display/*",
     "./feedback/*": "./src/feedback/*"
   },
-  "files": ["src"],
+  "files": ["src", "dist"],
+  "scripts": {
+    "build": "node build.js"
+  },
   "peerDependencies": {
     "@cipline/tokens": "workspace:*",
     "@cipline/tailwind-preset": "workspace:*"
