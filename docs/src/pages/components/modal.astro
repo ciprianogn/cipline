@@ -1,0 +1,113 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Modal" currentPath="/components/modal">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Modal</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Dialogo superpuesto para confirmaciones, formularios y alertas críticas. Soporta focus trap y cierre por Escape.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Modal básico",
+      html: `<div style="padding: 24px; display: flex; gap: 12px;">
+  <button class="cp-btn cp-btn--primary" data-cp-modal="#demo-modal-1">
+    Abrir Modal
+  </button>
+
+  <div id="demo-modal-1" data-cp-modal-container class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" aria-modal="true" role="dialog">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" data-cp-modal-close></div>
+    <div class="cp-card cp-card--elevated relative z-10 w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start justify-between">
+        <h2 style="font-size:1.125rem;font-weight:600;color:var(--cp-label-primary);">Confirmar acción</h2>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm" data-cp-modal-close aria-label="Cerrar">✕</button>
+      </div>
+      <p style="color:var(--cp-label-secondary);font-size:0.875rem;line-height:1.5;">
+        ¿Estás seguro de que querés realizar esta acción? Este cambio no se puede deshacer.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="cp-btn cp-btn--ghost" data-cp-modal-close>Cancelar</button>
+        <button class="cp-btn cp-btn--danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>`
+    },
+    {
+      label: "Modal de formulario",
+      html: `<div style="padding: 24px; display: flex; gap: 12px;">
+  <button class="cp-btn cp-btn--secondary" data-cp-modal="#demo-modal-2">
+    Nuevo usuario
+  </button>
+
+  <div id="demo-modal-2" data-cp-modal-container class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" aria-modal="true" role="dialog">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" data-cp-modal-close></div>
+    <div class="cp-card cp-card--elevated relative z-10 w-full max-w-md p-6">
+      <div class="flex items-start justify-between" style="margin-bottom:20px;">
+        <h2 style="font-size:1.125rem;font-weight:600;color:var(--cp-label-primary);">Crear usuario</h2>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm" data-cp-modal-close aria-label="Cerrar">✕</button>
+      </div>
+      <form style="display:flex;flex-direction:column;gap:16px;" onsubmit="return false;">
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Nombre</label>
+          <input type="text" class="cp-input" placeholder="Ej: Juan García" style="width:100%;" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Email</label>
+          <input type="email" class="cp-input" placeholder="nombre@empresa.com" style="width:100%;" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Rol</label>
+          <select class="cp-input" style="width:100%;">
+            <option>Seleccioná un rol</option>
+            <option>Administrador</option>
+            <option>Editor</option>
+            <option>Visor</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+          <button class="cp-btn cp-btn--ghost" data-cp-modal-close type="button">Cancelar</button>
+          <button class="cp-btn cp-btn--primary" type="submit">Crear usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>`
+    },
+    {
+      label: "Modal small (alerta)",
+      html: `<div style="padding: 24px; display: flex; gap: 12px;">
+  <button class="cp-btn cp-btn--outline" data-cp-modal="#demo-modal-3">
+    Alerta pequeña
+  </button>
+
+  <div id="demo-modal-3" data-cp-modal-container class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" aria-modal="true" role="alertdialog">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" data-cp-modal-close></div>
+    <div class="cp-card cp-card--elevated relative z-10 w-full max-w-sm p-6 text-center">
+      <div style="width:48px;height:48px;border-radius:50%;background-color:rgba(var(--cp-status-warning-rgb,255,149,0),0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cp-status-warning)" stroke-width="2" stroke-linecap="round"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      </div>
+      <h2 style="font-size:1rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:8px;">Acción irreversible</h2>
+      <p style="font-size:0.875rem;color:var(--cp-label-secondary);line-height:1.5;margin-bottom:20px;">
+        Esta operación no se puede deshacer. ¿Continuás?
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="cp-btn cp-btn--ghost cp-btn--sm" data-cp-modal-close>No, volver</button>
+        <button class="cp-btn cp-btn--danger cp-btn--sm">Sí, continuar</button>
+      </div>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-modal="#id"', type: 'attribute', description: 'En el trigger: abre el modal con el id especificado al hacer click', values: 'String selector CSS' },
+    { name: 'data-cp-modal-container', type: 'attribute', description: 'Marca el elemento raíz como contenedor del modal; el JS lo gestiona', values: '—' },
+    { name: 'data-cp-modal-close', type: 'attribute', description: 'Cierra el modal padre al hacer click (overlay, botón ✕, Cancelar)', values: '—' },
+    { name: 'cp:open', type: 'event', description: 'Disparado en el contenedor cuando el modal termina de abrirse', values: 'CustomEvent' },
+    { name: 'cp:close', type: 'event', description: 'Disparado en el contenedor cuando el modal termina de cerrarse', values: 'CustomEvent' },
+    { name: 'aria-modal="true"', type: 'attribute', description: 'Obligatorio en el contenedor para accesibilidad (screen readers)', values: 'true' },
+    { name: 'role="dialog" / "alertdialog"', type: 'attribute', description: 'Rol semántico: dialog para formularios, alertdialog para confirmaciones críticas', values: 'dialog | alertdialog' },
+  ]} />
+</DocsLayout>

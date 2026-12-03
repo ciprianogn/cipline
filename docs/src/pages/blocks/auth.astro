@@ -1,0 +1,66 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Auth & Forms" currentPath="/blocks/auth">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Auth & Forms</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Formularios de login, registro y contacto. Font-size ≥ 16px para evitar zoom en Safari iOS.</p>
+
+  <ComponentPreview title="Formulario de login" variants={[{
+    label: "Card centrada",
+    html: `<div style="padding:32px;display:flex;justify-content:center;">
+  <div class="cp-card cp-card--elevated" style="width:100%;max-width:360px;padding:32px;">
+    <h2 style="font-size:1.25rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;text-align:center;">Iniciar sesión</h2>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);text-align:center;margin-bottom:24px;">Ingresá tus credenciales para continuar</p>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Email</label>
+        <input type="email" class="cp-input" placeholder="nombre@empresa.com" style="width:100%;" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Contraseña</label>
+        <input type="password" class="cp-input" placeholder="••••••••" style="width:100%;" />
+      </div>
+      <button class="cp-btn cp-btn--primary" style="width:100%;">Iniciar sesión</button>
+      <p style="text-align:center;font-size:0.8rem;color:var(--cp-label-tertiary);">
+        ¿No tenés cuenta? <a href="#" style="color:var(--cp-tint-primary);">Registrate</a>
+      </p>
+    </div>
+  </div>
+</div>`
+  }]} />
+
+  <ComponentPreview title="Formulario de registro" variants={[{
+    label: "Con campos de nombre y confirmación",
+    html: `<div style="padding:32px;display:flex;justify-content:center;">
+  <div class="cp-card cp-card--elevated" style="width:100%;max-width:400px;padding:32px;">
+    <h2 style="font-size:1.25rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;text-align:center;">Crear cuenta</h2>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);text-align:center;margin-bottom:24px;">Completá tus datos para comenzar</p>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Nombre</label>
+          <input type="text" class="cp-input" placeholder="Juan" style="width:100%;" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Apellido</label>
+          <input type="text" class="cp-input" placeholder="García" style="width:100%;" />
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Email</label>
+        <input type="email" class="cp-input" placeholder="nombre@empresa.com" style="width:100%;" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Contraseña</label>
+        <input type="password" class="cp-input" placeholder="Mínimo 8 caracteres" style="width:100%;" />
+      </div>
+      <button class="cp-btn cp-btn--primary" style="width:100%;margin-top:4px;">Crear cuenta</button>
+      <p style="text-align:center;font-size:0.75rem;color:var(--cp-label-tertiary);line-height:1.5;">
+        Al registrarte aceptás los <a href="#" style="color:var(--cp-tint-primary);">Términos de uso</a> y la <a href="#" style="color:var(--cp-tint-primary);">Política de privacidad</a>.
+      </p>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

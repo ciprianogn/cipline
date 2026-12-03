@@ -1,0 +1,132 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+<DocsLayout title="Design Tokens" currentPath="/tokens">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Design Tokens</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Variables CSS semánticas para theming consistente.</p>
+
+  <!-- Colores de Superficie -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Superficies</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {[
+        { name: '--cp-bg-canvas', label: 'Canvas', desc: '#F5F5F7 / #000' },
+        { name: '--cp-bg-surface', label: 'Surface', desc: '#FFFFFF / #1C1C1E' },
+        { name: '--cp-bg-surface-secondary', label: 'Surface Secondary', desc: '#F2F2F7 / #2C2C2E' },
+        { name: '--cp-bg-surface-elevated', label: 'Surface Elevated', desc: '#FFF / #2C2C2E' },
+      ].map(token => (
+        <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] overflow-hidden">
+          <div class="h-16" style={`background-color: var(${token.name}); border-bottom: 1px solid var(--cp-separator-default);`}></div>
+          <div class="p-3">
+            <code class="text-xs font-mono text-[var(--cp-tint-primary)] block mb-0.5">{token.name}</code>
+            <p class="text-xs font-medium text-[var(--cp-label-primary)]">{token.label}</p>
+            <p class="text-xs text-[var(--cp-label-tertiary)]">{token.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Colores de Acento -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Acento (Tint)</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {[
+        { name: '--cp-tint-primary', label: 'Primary' },
+        { name: '--cp-tint-soft', label: 'Soft (12% alpha)' },
+      ].map(token => (
+        <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] overflow-hidden">
+          <div class="h-16" style={`background-color: var(${token.name}); border-bottom: 1px solid var(--cp-separator-default);`}></div>
+          <div class="p-3">
+            <code class="text-xs font-mono text-[var(--cp-tint-primary)] block mb-0.5">{token.name}</code>
+            <p class="text-xs font-medium text-[var(--cp-label-primary)]">{token.label}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Glass Materials -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Materiales Glass</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {[
+        { name: '--cp-glass-ultra-thin', label: 'Ultra Thin', opacity: '45%' },
+        { name: '--cp-glass-thin', label: 'Thin', opacity: '65%' },
+        { name: '--cp-glass-regular', label: 'Regular', opacity: '78%' },
+        { name: '--cp-glass-thick', label: 'Thick', opacity: '90%' },
+      ].map(token => (
+        <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] overflow-hidden">
+          <div class="h-16 relative" style="background: linear-gradient(135deg, var(--cp-tint-primary), var(--cp-tint-soft));">
+            <div class="absolute inset-0" style={`background-color: var(${token.name}); backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate));`}></div>
+          </div>
+          <div class="p-3">
+            <code class="text-xs font-mono text-[var(--cp-tint-primary)] block mb-0.5">{token.name}</code>
+            <p class="text-xs font-medium text-[var(--cp-label-primary)]">{token.label}</p>
+            <p class="text-xs text-[var(--cp-label-tertiary)]">Opacidad {token.opacity}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Radios -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Radios Concéntricos</h2>
+    <div class="flex flex-wrap gap-4">
+      {[
+        { name: '--cp-radius-xs', label: 'XS', size: '8px' },
+        { name: '--cp-radius-sm', label: 'SM', size: '12px' },
+        { name: '--cp-radius-md', label: 'MD', size: '16px' },
+        { name: '--cp-radius-lg', label: 'LG', size: '24px' },
+        { name: '--cp-radius-xl', label: 'XL', size: '32px' },
+        { name: '--cp-radius-pill', label: 'Pill', size: '9999px' },
+      ].map(token => (
+        <div class="text-center">
+          <div class="w-16 h-16 bg-[var(--cp-tint-soft)] border border-[var(--cp-tint-primary)] mb-2" style={`border-radius: var(${token.name});`}></div>
+          <code class="text-xs text-[var(--cp-label-secondary)] block">{token.label}</code>
+          <span class="text-xs text-[var(--cp-label-tertiary)]">{token.size}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Labels -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Labels (Texto)</h2>
+    <div class="space-y-3">
+      {[
+        { name: '--cp-label-primary', label: 'Primary', desc: 'Texto principal, headings' },
+        { name: '--cp-label-secondary', label: 'Secondary', desc: 'Texto secundario, subtítulos' },
+        { name: '--cp-label-tertiary', label: 'Tertiary', desc: 'Texto de apoyo, placeholders' },
+        { name: '--cp-label-quaternary', label: 'Quaternary', desc: 'Texto deshabilitado' },
+      ].map(token => (
+        <div class="flex items-center gap-4 py-2 border-b border-[var(--cp-separator-default)]">
+          <div class="text-base font-medium" style={`color: var(${token.name}); min-width: 120px;`}>Aa {token.label}</div>
+          <code class="text-xs font-mono text-[var(--cp-tint-primary)]">{token.name}</code>
+          <span class="text-xs text-[var(--cp-label-tertiary)]">{token.desc}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Timing & Easing -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Timing & Easing</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {[
+        { name: '--cp-ease-spring', label: 'Spring', value: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        { name: '--cp-ease-out', label: 'Ease Out', value: 'cubic-bezier(0, 0, 0.2, 1)' },
+        { name: '--cp-duration-fast', label: 'Duration Fast', value: '150ms' },
+        { name: '--cp-duration-normal', label: 'Duration Normal', value: '250ms' },
+        { name: '--cp-duration-slow', label: 'Duration Slow', value: '400ms' },
+      ].map(token => (
+        <div class="p-3 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)]">
+          <code class="text-xs font-mono text-[var(--cp-tint-primary)] block mb-0.5">{token.name}</code>
+          <p class="text-xs font-medium text-[var(--cp-label-primary)] mb-0.5">{token.label}</p>
+          <p class="text-xs text-[var(--cp-label-tertiary)] font-mono">{token.value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</DocsLayout>

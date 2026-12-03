@@ -1,0 +1,55 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Bento Grids" currentPath="/blocks/bento">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Bento Grids</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Grids de características estilo Apple. Combinan cards de distintos tamaños para landing pages y secciones de features.</p>
+
+  <ComponentPreview title="Bento 4 cards" variants={[{
+    label: "2x2 con tint",
+    html: `<div style="padding:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:600px;">
+  <div style="padding:24px;border-radius:var(--cp-radius-card);background-color:var(--cp-tint-primary);color:white;">
+    <div style="font-size:2rem;margin-bottom:12px;">⚡</div>
+    <h3 style="font-weight:600;margin-bottom:4px;">Rápido</h3>
+    <p style="font-size:0.875rem;opacity:0.85;">Sin dependencias, 8KB gzip.</p>
+  </div>
+  <div style="padding:24px;border-radius:var(--cp-radius-card);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);">
+    <div style="font-size:2rem;margin-bottom:12px;">🎨</div>
+    <h3 style="font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Tokens</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);">Variables CSS semánticas.</p>
+  </div>
+  <div style="padding:24px;border-radius:var(--cp-radius-card);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);">
+    <div style="font-size:2rem;margin-bottom:12px;">🌙</div>
+    <h3 style="font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Dark Mode</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);">OLED por elevación.</p>
+  </div>
+  <div style="padding:24px;border-radius:var(--cp-radius-card);background-color:var(--cp-bg-surface-secondary);">
+    <div style="font-size:2rem;margin-bottom:12px;">♿</div>
+    <h3 style="font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Accesible</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);">WCAG 2.2 AA out of the box.</p>
+  </div>
+</div>`
+  }]} />
+
+  <ComponentPreview title="Bento asimétrico" variants={[{
+    label: "1 grande + 2 pequeñas",
+    html: `<div style="padding:24px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:16px;max-width:640px;">
+  <div style="grid-row:span 2;padding:32px;border-radius:var(--cp-radius-card);background:linear-gradient(135deg, var(--cp-tint-primary) 0%, color-mix(in srgb, var(--cp-tint-primary) 60%, #7c3aed) 100%);color:white;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;">
+    <span style="font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;opacity:0.75;margin-bottom:8px;">Cipline UI</span>
+    <h3 style="font-size:1.5rem;font-weight:700;line-height:1.2;margin-bottom:8px;">Design System para productos reales</h3>
+    <p style="font-size:0.875rem;opacity:0.85;line-height:1.5;">Componentes, tokens y bloques listos para producción.</p>
+  </div>
+  <div style="padding:20px;border-radius:var(--cp-radius-card);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);">
+    <div style="font-size:1.75rem;margin-bottom:8px;">🧩</div>
+    <h3 style="font-weight:600;font-size:0.9rem;color:var(--cp-label-primary);margin-bottom:4px;">40+ Componentes</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);">UI kit completo.</p>
+  </div>
+  <div style="padding:20px;border-radius:var(--cp-radius-card);background-color:var(--cp-bg-surface-secondary);">
+    <div style="font-size:1.75rem;margin-bottom:8px;">🚀</div>
+    <h3 style="font-weight:600;font-size:0.9rem;color:var(--cp-label-primary);margin-bottom:4px;">Desde NPM</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);">pnpm add @cipline/ui</p>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

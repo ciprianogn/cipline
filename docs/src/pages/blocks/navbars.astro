@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Navbars" currentPath="/blocks/navbars">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Navbars</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Barras de navegación listas para copiar. Glass blur, links activos y CTA integrado.</p>
+
+  <ComponentPreview title="Navbar simple" variants={[{
+    label: "Con logo, links y CTA",
+    html: `<nav class="cp-navbar" style="position:sticky;top:0;z-index:40;backdrop-filter:blur(20px);background-color:var(--cp-glass-regular);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:32px;height:56px;">
+    <a href="#" style="font-weight:600;color:var(--cp-label-primary);text-decoration:none;">⬡ App</a>
+    <div style="display:flex;gap:4px;flex:1;">
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;transition:background-color 150ms;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Inicio</a>
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;transition:background-color 150ms;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Producto</a>
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;transition:background-color 150ms;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Precios</a>
+    </div>
+    <button class="cp-btn cp-btn--primary cp-btn--sm">Empezar</button>
+  </div>
+</nav>`
+  }]} />
+
+  <ComponentPreview title="Navbar con link activo y avatar" variants={[{
+    label: "Dashboard app",
+    html: `<nav style="border-bottom:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:24px;height:56px;">
+    <a href="#" style="font-weight:700;font-size:1rem;color:var(--cp-label-primary);text-decoration:none;margin-right:8px;">⬡ Cipline</a>
+    <div style="display:flex;gap:2px;flex:1;">
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;font-weight:500;color:var(--cp-tint-primary);background-color:var(--cp-tint-soft);text-decoration:none;" aria-current="page">Dashboard</a>
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Proyectos</a>
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Equipo</a>
+      <a href="#" style="padding:6px 12px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;" onmouseover="this.style.backgroundColor='var(--cp-bg-surface-secondary)'" onmouseout="this.style.backgroundColor='transparent'">Reportes</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-label="Notificaciones">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 1a6 6 0 016 6c0 3 1 4 1.5 5H1.5C2 11 3 10 3 7a6 6 0 016-6zM7 15a2 2 0 004 0"/></svg>
+      </button>
+      <div style="width:32px;height:32px;border-radius:50%;background-color:var(--cp-tint-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+        <span style="font-size:0.75rem;font-weight:600;color:white;">JG</span>
+      </div>
+    </div>
+  </div>
+</nav>`
+  }]} />
+</DocsLayout>

@@ -1,0 +1,87 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const snippetCDN = `<!-- En tu <head> -->
+<link rel="stylesheet" href="https://cdn.cipline.dev/cipline@latest.css" />
+
+<!-- Antes del </body> -->
+<script type="module" src="https://cdn.cipline.dev/core@latest.js"></script>`;
+
+const snippetInstall = `pnpm add @cipline/tokens @cipline/ui @cipline/core @cipline/tailwind-preset`;
+
+const snippetTailwind = `import preset from '@cipline/tailwind-preset';
+
+export default {
+  presets: [preset],
+  content: ['./src/**/*.{html,js,ts,astro,vue,svelte}'],
+  darkMode: ['class', '[data-mode="dark"]'],
+};`;
+
+const snippetCSS = `@import '@cipline/tokens';
+@import '@cipline/ui';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;`;
+
+const snippetThemes = `<!-- Apple Default (azul #0071E3) -->
+<html data-theme="default-apple">
+
+<!-- Prichelco (verde #16A34A) -->
+<html data-theme="prichelco">
+
+<!-- SIR (índigo #5856D6) -->
+<html data-theme="sir">
+
+<!-- Yateino (naranja #FF9500) -->
+<html data-theme="yateino">
+
+<!-- Rights (púrpura #AF52DE) -->
+<html data-theme="rights">`;
+---
+<DocsLayout title="Instalación" currentPath="/getting-started">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Instalación</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Tres formas de agregar Cipline a tu proyecto.</p>
+
+  <div class="space-y-10">
+    <!-- CDN -->
+    <section>
+      <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-3">CDN (más rápido)</h2>
+      <p class="text-sm text-[var(--cp-label-secondary)] mb-4">Perfecto para prototipos rápidos. Sin instalación.</p>
+      <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117]">
+        <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code set:text={snippetCDN} /></pre>
+      </div>
+    </section>
+
+    <!-- NPM -->
+    <section>
+      <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-3">NPM + Tailwind CSS</h2>
+      <p class="text-sm text-[var(--cp-label-secondary)] mb-4">Para proyectos con bundler (Vite, Webpack, Next.js, Astro).</p>
+      <div class="space-y-3">
+        <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117]">
+          <div class="px-4 py-2 border-b border-white/10 text-xs text-[#8b949e]">Terminal</div>
+          <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code set:text={snippetInstall} /></pre>
+        </div>
+        <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117]">
+          <div class="px-4 py-2 border-b border-white/10 text-xs text-[#8b949e]">tailwind.config.js</div>
+          <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code set:text={snippetTailwind} /></pre>
+        </div>
+        <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117]">
+          <div class="px-4 py-2 border-b border-white/10 text-xs text-[#8b949e]">styles/main.css</div>
+          <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code set:text={snippetCSS} /></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temas de proyecto -->
+    <section>
+      <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-3">Temas de Proyecto</h2>
+      <p class="text-sm text-[var(--cp-label-secondary)] mb-4">
+        Activá el tema de tu proyecto con un atributo en el
+        <code class="text-xs bg-[var(--cp-bg-surface-secondary)] px-1.5 py-0.5 rounded">&lt;html&gt;</code>.
+      </p>
+      <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117]">
+        <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code set:text={snippetThemes} /></pre>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

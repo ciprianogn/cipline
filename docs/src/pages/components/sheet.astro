@@ -1,0 +1,79 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Bottom Sheet" currentPath="/components/sheet">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Bottom Sheet</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Panel deslizable desde el borde inferior. Patrón mobile-first de iOS/Android para acciones contextuales y listas de opciones.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Sheet básico",
+      html: `<div style="padding: 24px;">
+  <button class="cp-btn cp-btn--primary" data-cp-sheet="#demo-sheet-1">
+    Abrir Bottom Sheet
+  </button>
+
+  <div id="demo-sheet-1" data-cp-sheet-container class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-label="Opciones">
+    <div class="absolute inset-0 bg-black/40" data-cp-sheet-backdrop data-cp-sheet-close></div>
+    <div class="absolute bottom-0 left-0 right-0 rounded-t-[var(--cp-radius-modal)] bg-[var(--cp-bg-surface)] shadow-[var(--cp-shadow-sheet)] p-6 pb-safe" style="max-height: 80vh; overflow-y: auto;">
+      <div style="width:40px;height:4px;border-radius:2px;background-color:var(--cp-separator-strong);margin:0 auto 20px;" aria-hidden="true"></div>
+      <h3 style="font-size:1.125rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:8px;">Opciones</h3>
+      <p style="font-size:0.875rem;color:var(--cp-label-secondary);margin-bottom:20px;line-height:1.5;">
+        Deslizá hacia abajo para cerrar, o tocá el botón.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="cp-btn cp-btn--secondary" style="width:100%;">Opción 1</button>
+        <button class="cp-btn cp-btn--secondary" style="width:100%;">Opción 2</button>
+        <button class="cp-btn cp-btn--ghost" data-cp-sheet-close style="width:100%;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>`
+    },
+    {
+      label: "Sheet con lista de acciones",
+      html: `<div style="padding: 24px;">
+  <button class="cp-btn cp-btn--outline" data-cp-sheet="#demo-sheet-2">
+    Compartir archivo
+  </button>
+
+  <div id="demo-sheet-2" data-cp-sheet-container class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-label="Compartir">
+    <div class="absolute inset-0 bg-black/40" data-cp-sheet-backdrop data-cp-sheet-close></div>
+    <div class="absolute bottom-0 left-0 right-0 rounded-t-[var(--cp-radius-modal)] bg-[var(--cp-bg-surface)] shadow-[var(--cp-shadow-sheet)]" style="max-height: 80vh; overflow-y: auto;">
+      <div style="padding:16px 24px 0;text-align:center;">
+        <div style="width:40px;height:4px;border-radius:2px;background-color:var(--cp-separator-strong);margin:0 auto 16px;" aria-hidden="true"></div>
+        <h3 style="font-size:1rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Compartir "Diseño v3.fig"</h3>
+        <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin-bottom:16px;">Elegí una opción</p>
+      </div>
+      <div style="padding:0 8px 8px;">
+        <button class="cp-btn cp-btn--ghost" style="width:100%;justify-content:flex-start;gap:12px;padding:12px 16px;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-label-secondary)" stroke-width="1.5" stroke-linecap="round"><path d="M10 13V3M6 7l4-4 4 4"/><path d="M4 14v2a1 1 0 001 1h10a1 1 0 001-1v-2"/></svg>
+          <span style="font-size:0.9rem;color:var(--cp-label-primary);">Enviar a...</span>
+        </button>
+        <button class="cp-btn cp-btn--ghost" style="width:100%;justify-content:flex-start;gap:12px;padding:12px 16px;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-label-secondary)" stroke-width="1.5" stroke-linecap="round"><path d="M13 10a3 3 0 100-6 3 3 0 000 6zM4 15a3 3 0 100-6 3 3 0 000 6zM13 10c0 2.76-4.03 5-9 5"/></svg>
+          <span style="font-size:0.9rem;color:var(--cp-label-primary);">Copiar enlace</span>
+        </button>
+        <div style="height:1px;background-color:var(--cp-separator-default);margin:4px 16px;"></div>
+        <button class="cp-btn cp-btn--ghost" data-cp-sheet-close style="width:100%;justify-content:center;padding:12px 16px;">
+          <span style="font-size:0.9rem;font-weight:500;color:var(--cp-tint-primary);">Cancelar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-sheet="#id"', type: 'attribute', description: 'En el trigger: referencia al id del sheet container. Abre el sheet al hacer click', values: 'String selector CSS' },
+    { name: 'data-cp-sheet-container', type: 'attribute', description: 'Marca el elemento raíz del sheet. El JS lo gestiona (mostrar/ocultar, animación slide-up)', values: '—' },
+    { name: 'data-cp-sheet-backdrop', type: 'attribute', description: 'Fondo semitransparente detrás del panel. Generalmente también tiene data-cp-sheet-close', values: '—' },
+    { name: 'data-cp-sheet-close', type: 'attribute', description: 'Cierra el sheet al hacer click (backdrop, botón Cancelar, etc.)', values: '—' },
+    { name: 'cp:open', type: 'event', description: 'Disparado en el container cuando el sheet termina de abrirse', values: 'CustomEvent' },
+    { name: 'cp:close', type: 'event', description: 'Disparado en el container cuando el sheet termina de cerrarse', values: 'CustomEvent' },
+    { name: 'pb-safe', type: 'clase utilitaria', description: 'Padding-bottom seguro para el notch de iPhone (env(safe-area-inset-bottom))', values: '—' },
+  ]} />
+</DocsLayout>

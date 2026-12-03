@@ -1,0 +1,34 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+const { title, description, currentPath = Astro.url.pathname } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <div class="min-h-screen flex flex-col">
+    <SiteHeader />
+    <div class="flex flex-1 pt-14">
+      <!-- Sidebar desktop -->
+      <aside class="hidden lg:block w-64 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto border-r border-[var(--cp-separator-default)]">
+        <Sidebar currentPath={currentPath} />
+      </aside>
+      <!-- Main content -->
+      <main class="flex-1 min-w-0 px-6 py-8 lg:px-10 max-w-4xl">
+        <slot />
+      </main>
+    </div>
+  </div>
+  <!-- Drawer sidebar mobile -->
+  <div id="sidebar-drawer" data-cp-modal-container class="fixed inset-0 z-50 hidden lg:hidden" aria-modal="true">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" data-cp-modal-close></div>
+    <div class="absolute left-0 top-0 h-full w-72 bg-[var(--cp-bg-surface)] overflow-y-auto shadow-xl">
+      <Sidebar currentPath={currentPath} />
+    </div>
+  </div>
+</BaseLayout>

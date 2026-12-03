@@ -1,0 +1,47 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Button" currentPath="/components/button">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Button</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Elemento de acción principal. Implementa los 5 estados interactivos y ergonomía táctil de 44px.</p>
+
+  <ComponentPreview
+    title="Variantes"
+    variants={[
+      {
+        label: 'Primary',
+        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-tint-primary)] text-white text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Acción Principal</button>`,
+      },
+      {
+        label: 'Secondary',
+        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] text-[var(--cp-label-primary)] text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:bg-[var(--cp-bg-surface-secondary)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Acción Secundaria</button>`,
+      },
+      {
+        label: 'Ghost',
+        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] text-[var(--cp-tint-primary)] text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:bg-[var(--cp-tint-soft)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Acción Ghost</button>`,
+      },
+      {
+        label: 'Destructive',
+        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-status-error)] text-white text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-status-error)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Eliminar</button>`,
+      },
+      {
+        label: 'Disabled',
+        html: `<button disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-tint-primary)] text-white text-sm font-medium opacity-40 pointer-events-none">Deshabilitado</button>`,
+      },
+    ]}
+  />
+
+  <ApiTable
+    rows={[
+      { name: 'bg-[var(--cp-tint-primary)]', type: 'class', description: 'Fondo primario de acento', values: 'token CSS' },
+      { name: 'rounded-[var(--cp-radius-btn)]', type: 'class', description: 'Radio del botón', values: 'token CSS' },
+      { name: 'min-h-[44px]', type: 'class', description: 'Altura mínima táctil (HIG)', values: '44px' },
+      { name: 'active:scale-[0.98]', type: 'modifier', description: 'Escala al presionar', values: '0.98' },
+      { name: 'cp-touch', type: 'class', description: 'Clase de utilidad min 44x44px', values: '—' },
+      { name: 'cp-interactive', type: 'class', description: 'Transición + hover + active + focus-ring', values: '—' },
+      { name: 'disabled', type: 'attribute', description: 'Estado deshabilitado (opacity 40%)', values: 'boolean' },
+    ]}
+  />
+</DocsLayout>

@@ -1,0 +1,8 @@
+/*
+ * cipline.css — archivo público placeholder.
+ *
+ * En desarrollo, Astro importa los tokens directamente desde src/styles/global.css
+ * que hace @import de packages/tokens y packages/ui.
+ *
+ * Para producción (CDN), este archivo se reemplaza por el bundle compilado.
+ */

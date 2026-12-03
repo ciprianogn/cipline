@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Tabs" currentPath="/components/tabs">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Tabs</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Navegación por pestañas. Estilo underline clásico o pill redondeado (iOS style). Soporte completo de teclado con flechas.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Tabs underline",
+      html: `<div style="padding: 24px;">
+  <div class="cp-tablist" data-cp-tabs role="tablist" aria-label="Secciones">
+    <button class="cp-tab" data-cp-tab="#tab-overview" aria-selected="true" role="tab" aria-controls="tab-overview" id="tab-trigger-overview">Resumen</button>
+    <button class="cp-tab" data-cp-tab="#tab-details" aria-selected="false" role="tab" aria-controls="tab-details" id="tab-trigger-details">Detalles</button>
+    <button class="cp-tab" data-cp-tab="#tab-settings" aria-selected="false" role="tab" aria-controls="tab-settings" id="tab-trigger-settings">Config</button>
+  </div>
+  <div id="tab-overview" role="tabpanel" aria-labelledby="tab-trigger-overview" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;">
+    Contenido del panel Resumen. Aquí va la información general del elemento.
+  </div>
+  <div id="tab-details" role="tabpanel" aria-labelledby="tab-trigger-details" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;" hidden>
+    Contenido del panel Detalles. Especificaciones técnicas y datos adicionales.
+  </div>
+  <div id="tab-settings" role="tabpanel" aria-labelledby="tab-trigger-settings" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;" hidden>
+    Contenido del panel Configuración. Opciones y preferencias del componente.
+  </div>
+</div>`
+    },
+    {
+      label: "Tabs pill",
+      html: `<div style="padding: 24px;">
+  <div class="cp-tablist cp-tablist--pill" data-cp-tabs role="tablist" aria-label="Período de facturación">
+    <button class="cp-tab" data-cp-tab="#pill-tab-1" aria-selected="true" role="tab" aria-controls="pill-tab-1" id="pill-trigger-1">Mensual</button>
+    <button class="cp-tab" data-cp-tab="#pill-tab-2" aria-selected="false" role="tab" aria-controls="pill-tab-2" id="pill-trigger-2">Anual</button>
+    <button class="cp-tab" data-cp-tab="#pill-tab-3" aria-selected="false" role="tab" aria-controls="pill-tab-3" id="pill-trigger-3">Empresa</button>
+  </div>
+  <div id="pill-tab-1" role="tabpanel" aria-labelledby="pill-trigger-1" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;">
+    Precio mensual: <strong style="color:var(--cp-label-primary);">$29/mes</strong>. Cancelá cuando quieras.
+  </div>
+  <div id="pill-tab-2" role="tabpanel" aria-labelledby="pill-trigger-2" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;" hidden>
+    Precio anual: <strong style="color:var(--cp-label-primary);">$290/año</strong> — ahorrás $58 (2 meses gratis).
+  </div>
+  <div id="pill-tab-3" role="tabpanel" aria-labelledby="pill-trigger-3" style="padding: 16px 0; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;" hidden>
+    Planes empresa desde <strong style="color:var(--cp-label-primary);">$199/mes</strong>. Incluye SLA y soporte dedicado.
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-tablist', type: 'class', description: 'Contenedor de tabs. Estilo underline con línea inferior animada', values: '—' },
+    { name: 'cp-tablist--pill', type: 'modifier', description: 'Variante pill: fondo redondeado estilo iOS sobre contenedor', values: '—' },
+    { name: 'cp-tab', type: 'class', description: 'Pestaña individual. Aplica estilos activo/inactivo según aria-selected', values: '—' },
+    { name: 'data-cp-tabs', type: 'attribute', description: 'Inicializa el comportamiento JS: navegación por teclado con ← → y gestión de paneles', values: '—' },
+    { name: 'data-cp-tab="#panel-id"', type: 'attribute', description: 'Vincula la pestaña con su panel de contenido por id', values: 'String selector CSS' },
+    { name: 'aria-selected', type: 'attribute', description: 'Estado activo de la pestaña. El JS lo actualiza automáticamente al cambiar', values: 'true | false' },
+    { name: 'hidden', type: 'attribute', description: 'Oculta el panel inactivo. El JS lo gestiona al cambiar de pestaña', values: 'boolean' },
+  ]} />
+</DocsLayout>

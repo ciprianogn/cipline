@@ -1,0 +1,129 @@
+---
+---
+<header class="fixed top-0 inset-x-0 z-40 h-14 flex items-center px-4 lg:px-6 gap-4 border-b border-[var(--cp-separator-default)] cp-glass" style="backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate)); background-color: var(--cp-glass-regular);">
+  <!-- Mobile menu button -->
+  <button
+    class="lg:hidden cp-touch flex items-center justify-center rounded-[var(--cp-radius-btn)] text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-all"
+    id="sidebar-toggle"
+    aria-label="Abrir menú"
+  >
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M3 5h14M3 10h14M3 15h14"/>
+    </svg>
+  </button>
+
+  <!-- Logo -->
+  <a href="/" class="flex items-center gap-2 font-semibold text-[var(--cp-label-primary)] shrink-0">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Cipline</span>
+    <span class="text-xs text-[var(--cp-label-tertiary)] font-normal ml-1">v0.1</span>
+  </a>
+
+  <!-- Nav principal (desktop) -->
+  <nav class="hidden md:flex items-center gap-1 ml-4">
+    <a href="/components/button" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Componentes</a>
+    <a href="/blocks/hero" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Bloques</a>
+    <a href="/templates" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Plantillas</a>
+    <a href="/tokens" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Tokens</a>
+  </nav>
+
+  <div class="ml-auto flex items-center gap-2">
+    <!-- Selector de tema de proyecto -->
+    <select
+      id="theme-select"
+      class="hidden md:block h-8 px-2 text-xs rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] text-[var(--cp-label-secondary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)]"
+      aria-label="Selector de tema"
+    >
+      <option value="default-apple">Apple Default</option>
+      <option value="prichelco">Prichelco</option>
+      <option value="sir">SIR</option>
+      <option value="yateino">Yateino</option>
+      <option value="rights">Rights</option>
+    </select>
+
+    <!-- Selector de viewport -->
+    <div class="hidden md:flex items-center gap-1 p-0.5 rounded-[var(--cp-radius-btn)] bg-[var(--cp-bg-surface-secondary)]" id="viewport-switcher">
+      <button data-vp="100%" class="vp-btn active px-2 py-1 text-xs rounded transition-all" title="Desktop">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="12" height="8" rx="1"/><path d="M4 12h6"/><path d="M7 10v2"/></svg>
+      </button>
+      <button data-vp="768px" class="vp-btn px-2 py-1 text-xs rounded transition-all" title="Tablet">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="10" height="12" rx="1.5"/><circle cx="7" cy="11" r="0.5" fill="currentColor"/></svg>
+      </button>
+      <button data-vp="375px" class="vp-btn px-2 py-1 text-xs rounded transition-all" title="Mobile">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1" width="7" height="12" rx="1.5"/><circle cx="7" cy="11.5" r="0.5" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <!-- Dark mode toggle -->
+    <button
+      id="dark-toggle"
+      class="cp-touch w-9 h-9 flex items-center justify-center rounded-[var(--cp-radius-btn)] text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-all"
+      aria-label="Alternar modo oscuro"
+    >
+      <svg class="dark-icon-sun hidden" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.22 3.22l1.42 1.42M13.36 13.36l1.42 1.42M3.22 14.78l1.42-1.42M13.36 4.64l1.42-1.42"/></svg>
+      <svg class="dark-icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 10.5A7.5 7.5 0 018.5 3c0-.83.13-1.63.37-2.37A7.5 7.5 0 1015 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  .vp-btn {
+    color: var(--cp-label-tertiary);
+  }
+  .vp-btn.active {
+    background-color: var(--cp-bg-surface);
+    color: var(--cp-label-primary);
+    box-shadow: var(--cp-shadow-sm);
+  }
+</style>
+
+<script>
+  // Dark mode toggle
+  const darkToggle = document.getElementById('dark-toggle');
+  const sunIcon = document.querySelector('.dark-icon-sun') as HTMLElement | null;
+  const moonIcon = document.querySelector('.dark-icon-moon') as HTMLElement | null;
+
+  function updateDarkIcons(isDark: boolean) {
+    sunIcon?.classList.toggle('hidden', !isDark);
+    moonIcon?.classList.toggle('hidden', isDark);
+  }
+
+  const isDark = document.documentElement.classList.contains('dark');
+  updateDarkIcons(isDark);
+
+  darkToggle?.addEventListener('click', () => {
+    const nowDark = document.documentElement.classList.toggle('dark');
+    document.documentElement.setAttribute('data-mode', nowDark ? 'dark' : 'light');
+    localStorage.setItem('cp-mode', nowDark ? 'dark' : 'light');
+    updateDarkIcons(nowDark);
+  });
+
+  // Theme selector
+  const themeSelect = document.getElementById('theme-select') as HTMLSelectElement | null;
+  if (themeSelect) {
+    themeSelect.value = localStorage.getItem('cp-theme') || 'default-apple';
+    themeSelect.addEventListener('change', () => {
+      const theme = themeSelect.value;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cp-theme', theme);
+    });
+  }
+
+  // Viewport switcher
+  document.querySelectorAll<HTMLButtonElement>('.vp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const vp = btn.dataset.vp || '100%';
+      document.documentElement.style.setProperty('--docs-preview-width', vp);
+    });
+  });
+
+  // Mobile sidebar toggle
+  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+    const drawer = document.getElementById('sidebar-drawer');
+    drawer?.classList.toggle('hidden');
+  });
+</script>

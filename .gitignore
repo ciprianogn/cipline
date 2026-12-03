@@ -3,9 +3,13 @@ node_modules/
 .pnpm-store/
 
 # Build outputs
-dist/
 build/
 *.js.map
+
+# Astro docs build (no publicar en git)
+docs/dist/
+docs/.astro/
+docs/src/env.d.ts
 
 # Turbo
 .turbo/
@@ -33,3 +37,6 @@ coverage/
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Turbo cache (all subdirectories)
+**/.turbo/

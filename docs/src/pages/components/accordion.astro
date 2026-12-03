@@ -1,0 +1,55 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Accordion" currentPath="/components/accordion">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Accordion</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Contenido expandible y colapsable. Ideal para FAQs, detalles y secciones opcionales. Soporte de teclado con Enter/Space.</p>
+
+  <ComponentPreview title="FAQ Accordion" variants={[
+    {
+      label: "Tres ítems",
+      html: `<div style="padding: 24px; max-width: 480px;">
+  <div data-cp-accordion>
+    <div>
+      <button class="cp-btn cp-btn--ghost" data-cp-accordion-trigger aria-expanded="false" aria-controls="acc-1" style="width:100%;justify-content:space-between;border-radius:var(--cp-radius-btn);">
+        <span>¿Cómo instalo Cipline?</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="transition: transform 200ms; transform: rotate(0deg); flex-shrink:0;"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div id="acc-1" hidden style="padding: 8px 16px 16px; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;">
+        Podés instalarlo via NPM: <code style="background-color:var(--cp-bg-surface-secondary);padding:2px 6px;border-radius:4px;font-family:monospace;">pnpm add @cipline/tokens @cipline/ui @cipline/core</code>
+      </div>
+    </div>
+    <div>
+      <button class="cp-btn cp-btn--ghost" data-cp-accordion-trigger aria-expanded="false" aria-controls="acc-2" style="width:100%;justify-content:space-between;border-radius:var(--cp-radius-btn);">
+        <span>¿Es compatible con Tailwind v4?</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="flex-shrink:0;"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div id="acc-2" hidden style="padding: 8px 16px 16px; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;">
+        Sí. Usá <code style="background-color:var(--cp-bg-surface-secondary);padding:2px 6px;border-radius:4px;font-family:monospace;">@cipline/tailwind-preset/v4-theme.css</code> para Tailwind v4.
+      </div>
+    </div>
+    <div>
+      <button class="cp-btn cp-btn--ghost" data-cp-accordion-trigger aria-expanded="false" aria-controls="acc-3" style="width:100%;justify-content:space-between;border-radius:var(--cp-radius-btn);">
+        <span>¿Tiene soporte para dark mode?</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="flex-shrink:0;"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div id="acc-3" hidden style="padding: 8px 16px 16px; color: var(--cp-label-secondary); font-size: 0.875rem; line-height: 1.6;">
+        Sí. Todos los tokens tienen variantes dark. Activá con clase <code style="background-color:var(--cp-bg-surface-secondary);padding:2px 6px;border-radius:4px;font-family:monospace;">.dark</code> o atributo <code style="background-color:var(--cp-bg-surface-secondary);padding:2px 6px;border-radius:4px;font-family:monospace;">data-mode="dark"</code> en el html.
+      </div>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-accordion', type: 'attribute', description: 'Inicializa el comportamiento JS en el contenedor. Gestiona el estado expandido/colapsado de los ítems', values: '—' },
+    { name: 'data-cp-accordion-trigger', type: 'attribute', description: 'Marca el botón como trigger del ítem. Al hacer click alterna aria-expanded y muestra/oculta el panel', values: '—' },
+    { name: 'aria-expanded', type: 'attribute', description: 'Estado del ítem: true = expandido, false = colapsado. Actualizado automáticamente por el JS', values: 'true | false' },
+    { name: 'aria-controls', type: 'attribute', description: 'Vincula el trigger con el id del panel de contenido', values: 'String id' },
+    { name: 'hidden', type: 'attribute', description: 'Oculta el panel colapsado. El JS lo agrega/quita al hacer toggle', values: 'boolean' },
+    { name: 'cp:change', type: 'event', description: 'Disparado en el contenedor cuando un ítem cambia de estado', values: 'CustomEvent { detail: { id, expanded } }' },
+  ]} />
+</DocsLayout>

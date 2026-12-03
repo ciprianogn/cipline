@@ -54,3 +54,20 @@ if (typeof document !== 'undefined') {
 if (typeof window !== 'undefined') {
   (window as unknown as Record<string, unknown>)['CP'] = CP;
 }
+
+/**
+ * API de compatibilidad con Preline UI (HSStaticMethods).
+ * Permite migrar HTML escrito para Preline sin modificar atributos data-hs-*.
+ */
+export const HSStaticMethods = {
+  autoInit: (category?: string) => {
+    void category; // se ignora — CP inicializa todos los plugins
+    CP.autoInit();
+  },
+  getClassProperty: (el: Element, prop: string, pseudoEl?: string): string =>
+    getComputedStyle(el, pseudoEl ?? null).getPropertyValue(prop).trim(),
+  on: (name: string, el: Element, listener: EventListenerOrEventListenerObject) =>
+    el.addEventListener(name, listener),
+  off: (name: string, el: Element, listener: EventListenerOrEventListenerObject) =>
+    el.removeEventListener(name, listener),
+};

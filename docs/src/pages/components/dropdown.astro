@@ -1,0 +1,68 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Dropdown" currentPath="/components/dropdown">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Dropdown</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Menú contextual desplegable. Se cierra con Escape, click exterior y al seleccionar. Posicionamiento automático si hay poco espacio.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Menú de opciones",
+      html: `<div style="padding: 24px; display: flex; gap: 12px; min-height: 180px;">
+  <div style="position: relative;">
+    <button class="cp-btn cp-btn--outline" data-cp-dropdown="#dd-demo-1">
+      Opciones
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5l4 4 4-4"/></svg>
+    </button>
+    <div id="dd-demo-1" data-cp-dropdown-menu class="hidden absolute top-full left-0 mt-1 w-48 py-1 rounded-[var(--cp-radius-card)] bg-[var(--cp-bg-surface)] border border-[var(--cp-separator-default)] shadow-[var(--cp-shadow-md)]" style="z-index:50;">
+      <a href="#" class="block px-4 py-2 text-sm text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">Ver perfil</a>
+      <a href="#" class="block px-4 py-2 text-sm text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">Configuración</a>
+      <div style="height:1px;background-color:var(--cp-separator-default);margin:4px 0;"></div>
+      <a href="#" class="block px-4 py-2 text-sm text-[var(--cp-status-danger)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">Cerrar sesión</a>
+    </div>
+  </div>
+</div>`
+    },
+    {
+      label: "Con iconos",
+      html: `<div style="padding: 24px; display: flex; gap: 12px; min-height: 220px;">
+  <div style="position: relative;">
+    <button class="cp-btn cp-btn--secondary" data-cp-dropdown="#dd-demo-2">
+      Acciones
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5l4 4 4-4"/></svg>
+    </button>
+    <div id="dd-demo-2" data-cp-dropdown-menu class="hidden absolute top-full left-0 mt-1 w-56 py-1 rounded-[var(--cp-radius-card)] bg-[var(--cp-bg-surface)] border border-[var(--cp-separator-default)] shadow-[var(--cp-shadow-md)]" style="z-index:50;">
+      <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 1v13M1 7.5h13"/></svg>
+        Crear nuevo
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M5 7.5h5M5 5h5M5 10h3"/></svg>
+        Duplicar
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M11 2l2 2-8 8H3v-2l8-8z"/></svg>
+        Editar
+      </a>
+      <div style="height:1px;background-color:var(--cp-separator-default);margin:4px 0;"></div>
+      <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-[var(--cp-status-danger)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3 6 4 13 11 13 12 6"/><path d="M1 6h13M6 6V3h3v3"/></svg>
+        Eliminar
+      </a>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-dropdown="#id"', type: 'attribute', description: 'En el trigger: referencia al id del menú. Alterna la visibilidad al hacer click', values: 'String selector CSS' },
+    { name: 'data-cp-dropdown-menu', type: 'attribute', description: 'Marca el elemento como el menú desplegable. El JS lo gestiona (show/hide)', values: '—' },
+    { name: 'hidden', type: 'class / attribute', description: 'Estado cerrado del menú. El JS agrega/quita esta clase al hacer toggle', values: '—' },
+    { name: 'cp:open', type: 'event', description: 'Disparado en el menú cuando se abre', values: 'CustomEvent' },
+    { name: 'cp:close', type: 'event', description: 'Disparado en el menú cuando se cierra (Escape, click exterior, selección)', values: 'CustomEvent' },
+    { name: 'role="menu" / "menuitem"', type: 'attribute', description: 'Roles semánticos opcionales para accesibilidad avanzada con teclado', values: 'menu | menuitem | menuitemcheckbox' },
+  ]} />
+</DocsLayout>

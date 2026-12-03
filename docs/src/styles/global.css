@@ -1,0 +1,13 @@
+@import '@cipline/tokens';
+@import '@cipline/ui';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --docs-preview-width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}

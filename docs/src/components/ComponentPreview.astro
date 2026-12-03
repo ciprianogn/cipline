@@ -1,0 +1,115 @@
+---
+import { codeToHtml } from 'shiki';
+
+interface Variant {
+  label: string;
+  html: string;
+  description?: string;
+}
+
+interface Props {
+  title?: string;
+  variants: Variant[];
+}
+
+const { title, variants } = Astro.props;
+
+// Pre-render código HTML con Shiki
+const renderedVariants = await Promise.all(
+  variants.map(async (v) => ({
+    ...v,
+    highlighted: await codeToHtml(v.html.trim(), {
+      lang: 'html',
+      theme: 'github-dark',
+    }),
+  }))
+);
+---
+
+{title && <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4 mt-8">{title}</h2>}
+
+<div class="space-y-6">
+  {renderedVariants.map((variant, i) => (
+    <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] overflow-hidden" data-preview-card>
+      <!-- Header de la tarjeta -->
+      <div class="flex items-center justify-between px-4 py-2 border-b border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface-secondary)]">
+        <span class="text-sm font-medium text-[var(--cp-label-secondary)]">{variant.label}</span>
+        <!-- Tabs -->
+        <div class="flex items-center gap-1 p-0.5 rounded-[var(--cp-radius-btn)] bg-[var(--cp-bg-surface)]" data-cp-tabs>
+          <button
+            data-cp-tab={`#preview-${i}`}
+            class="px-3 py-1 text-xs rounded transition-all text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)]"
+            aria-selected="true"
+            role="tab"
+          >Vista Previa</button>
+          <button
+            data-cp-tab={`#code-${i}`}
+            class="px-3 py-1 text-xs rounded transition-all text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)]"
+            aria-selected="false"
+            role="tab"
+          >HTML</button>
+        </div>
+      </div>
+
+      <!-- Panel Preview -->
+      <div
+        id={`preview-${i}`}
+        role="tabpanel"
+        class="p-6 min-h-24 bg-[var(--cp-bg-canvas)] flex items-center justify-center transition-all"
+        style="max-width: var(--docs-preview-width, 100%);"
+      >
+        <Fragment set:html={variant.html} />
+      </div>
+
+      <!-- Panel Código -->
+      <div id={`code-${i}`} role="tabpanel" class="hidden relative">
+        <button
+          class="copy-btn absolute top-3 right-3 z-10 px-2 py-1 text-xs rounded-[var(--cp-radius-btn)] bg-[var(--cp-bg-surface-secondary)] text-[var(--cp-label-secondary)] border border-[var(--cp-separator-default)] hover:text-[var(--cp-label-primary)] transition-all"
+          data-code={variant.html.trim()}
+          aria-label="Copiar código"
+        >Copiar</button>
+        <div class="overflow-x-auto text-sm [&>pre]:p-4 [&>pre]:m-0 [&>pre]:rounded-none" set:html={variant.highlighted} />
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Tab switching logic
+  document.querySelectorAll<HTMLElement>('[data-cp-tabs]').forEach(tabGroup => {
+    const tabs = tabGroup.querySelectorAll<HTMLButtonElement>('[data-cp-tab]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.cpTab;
+        if (!targetId) return;
+        const card = tab.closest('[data-preview-card]');
+        if (!card) return;
+
+        // Update tab states
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+
+        // Show/hide panels
+        card.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach(panel => {
+          panel.classList.add('hidden');
+        });
+        const target = card.querySelector<HTMLElement>(targetId);
+        target?.classList.remove('hidden');
+      });
+    });
+  });
+
+  // Copiar código
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.code || '';
+      await navigator.clipboard.writeText(code);
+      btn.textContent = 'Copiado ✓';
+      btn.style.color = 'var(--cp-status-success)';
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.style.color = '';
+      }, 2000);
+    });
+  });
+</script>

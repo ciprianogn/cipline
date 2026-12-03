@@ -106,13 +106,28 @@ Luego en el HTML:
 </label>
 ```
 
+## Compatibilidad con Preline UI
+
+Cipline es compatible con HTML escrito para [Preline UI](https://preline.co). El runtime detecta atributos `data-hs-*` y los mapea automáticamente a `data-cp-*`:
+
+```html
+<!-- Funciona sin modificar el HTML de Preline -->
+<button data-hs-overlay="#modal">Abrir</button>
+
+<!-- También disponible como API compatible -->
+<script type="module">
+  import { HSStaticMethods } from '@cipline/core';
+  HSStaticMethods.autoInit(); // equivalente a CP.autoInit()
+</script>
+```
+
 ## Levantar la documentación local
 
 ```bash
-# Instalar dependencias
+# Instalar dependencias del monorepo
 pnpm install
 
-# Iniciar el servidor de docs
+# Iniciar el servidor de docs (Astro)
 pnpm dev
 
 # La documentación corre en http://localhost:5173
@@ -124,14 +139,20 @@ pnpm dev
 cipline/
 ├── packages/
 │   ├── tokens/           # @cipline/tokens — CSS variables Light/Dark/Temas
-│   ├── tailwind-preset/  # @cipline/tailwind-preset — Preset para Tailwind 4
-│   ├── core/             # @cipline/core — Runtime interactivo (4.85 KB)
-│   ├── ui/               # @cipline/ui — 56 componentes CSS
+│   ├── tailwind-preset/  # @cipline/tailwind-preset — Preset para Tailwind v3 y v4
+│   ├── core/             # @cipline/core — Runtime interactivo (<8KB gzip)
+│   ├── ui/               # @cipline/ui — 55+ componentes CSS
 │   └── cli/              # CLI npx cipline
-├── blocks/               # Bloques marketing + app UI listos para copiar
+├── blocks/               # 55 bloques HTML listos para copiar (marketing + app)
 ├── templates/            # 4 plantillas completas (SaaS, Admin, Portfolio, App)
 ├── figma-system/         # tokens.json W3C + specs para Figma Variables
-└── docs/                 # Sitio de documentación interactiva (Vite)
+└── docs/                 # Sitio de documentación multipágina (Astro)
+    ├── /                 #   Home: hero + bento grid
+    ├── /getting-started  #   Instalación NPM, CDN y temas
+    ├── /tokens           #   Explorador visual de tokens
+    ├── /components/*     #   Página dedicada por componente
+    ├── /blocks/*         #   Bloques por categoría
+    └── /templates        #   Galería de plantillas
 ```
 
 ## Proyectos que usan Cipline

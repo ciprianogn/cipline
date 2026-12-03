@@ -1,0 +1,65 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Badge" currentPath="/components/badge">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Badge</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Etiquetas de estado, categorías y contadores. Tres tamaños y seis variantes de color semántico.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Colores semánticos",
+      html: `<div style="padding: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+  <span class="cp-badge cp-badge--success">Activo</span>
+  <span class="cp-badge cp-badge--warning">Pendiente</span>
+  <span class="cp-badge cp-badge--danger">Error</span>
+  <span class="cp-badge cp-badge--info">Nuevo</span>
+  <span class="cp-badge">Default</span>
+  <span class="cp-badge cp-badge--outline">Outline</span>
+</div>`
+    },
+    {
+      label: "Tamaños",
+      html: `<div style="padding: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+  <span class="cp-badge cp-badge--success cp-badge--sm">SM · Activo</span>
+  <span class="cp-badge cp-badge--info">MD · Nuevo</span>
+  <span class="cp-badge cp-badge--warning cp-badge--lg">LG · Pendiente</span>
+</div>`
+    },
+    {
+      label: "En contexto (tabla)",
+      html: `<div style="padding: 24px; max-width: 480px;">
+  <div style="border:1px solid var(--cp-separator-default);border-radius:var(--cp-radius-card);overflow:hidden;">
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:0;border-bottom:1px solid var(--cp-separator-default);padding:10px 16px;background-color:var(--cp-bg-surface-secondary);">
+      <span style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);text-transform:uppercase;letter-spacing:0.05em;">Proyecto</span>
+      <span style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);text-transform:uppercase;letter-spacing:0.05em;">Estado</span>
+      <span></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:0;padding:12px 16px;align-items:center;border-bottom:1px solid var(--cp-separator-default);">
+      <span style="font-size:0.875rem;color:var(--cp-label-primary);">Cipline UI v2</span>
+      <span class="cp-badge cp-badge--success cp-badge--sm">Activo</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:0;padding:12px 16px;align-items:center;border-bottom:1px solid var(--cp-separator-default);">
+      <span style="font-size:0.875rem;color:var(--cp-label-primary);">Docs site</span>
+      <span class="cp-badge cp-badge--warning cp-badge--sm">En progreso</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:0;padding:12px 16px;align-items:center;">
+      <span style="font-size:0.875rem;color:var(--cp-label-primary);">Figma kit</span>
+      <span class="cp-badge cp-badge--info cp-badge--sm">Nuevo</span>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-badge', type: 'class', description: 'Clase base. Aplica padding, border-radius pill, font-size y peso de fuente', values: '—' },
+    { name: 'cp-badge--success', type: 'modifier', description: 'Color verde: estados activos y operaciones exitosas', values: '—' },
+    { name: 'cp-badge--warning', type: 'modifier', description: 'Color naranja/amarillo: pendiente, en revisión, advertencia', values: '—' },
+    { name: 'cp-badge--danger', type: 'modifier', description: 'Color rojo: errores, bloqueado, crítico', values: '—' },
+    { name: 'cp-badge--info', type: 'modifier', description: 'Color azul: nuevo, informativo, destacado', values: '—' },
+    { name: 'cp-badge--outline', type: 'modifier', description: 'Variante solo borde: fondo transparente, borde del color semántico', values: '—' },
+    { name: 'cp-badge--sm / --lg', type: 'modifier', description: 'Tamaños small y large. El tamaño default es medium', values: 'sm | lg' },
+  ]} />
+</DocsLayout>

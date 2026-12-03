@@ -1,0 +1,62 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const templates = [
+  {
+    name: 'Dashboard Admin',
+    desc: 'Panel de administración completo con sidebar, métricas, tablas y gráficos.',
+    tags: ['Admin', 'Dark Mode', 'Responsive'],
+    href: '#',
+  },
+  {
+    name: 'Landing SaaS',
+    desc: 'Landing page con hero, features, pricing, testimonials y footer.',
+    tags: ['Marketing', 'Animaciones', 'CTA'],
+    href: '#',
+  },
+  {
+    name: 'App Móvil',
+    desc: 'Shell de aplicación móvil con bottom nav, cards y sheets.',
+    tags: ['Mobile First', 'Touch', 'Sheets'],
+    href: '#',
+  },
+  {
+    name: 'Portal Interno',
+    desc: 'Portal de empresa con autenticación, perfil y gestión de equipo.',
+    tags: ['Auth', 'Forms', 'Multi-proyecto'],
+    href: '#',
+  },
+];
+---
+<DocsLayout title="Plantillas" currentPath="/templates">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Plantillas</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Layouts completos multipágina listos para personalizar.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {templates.map(t => (
+      <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] overflow-hidden hover:shadow-[var(--cp-shadow-md)] transition-all">
+        <!-- Preview placeholder -->
+        <div class="h-40 bg-[var(--cp-bg-surface-secondary)] flex items-center justify-center border-b border-[var(--cp-separator-default)]">
+          <span class="text-3xl">◱</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">{t.name}</h3>
+          <p class="text-sm text-[var(--cp-label-secondary)] mb-3">{t.desc}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            {t.tags.map(tag => (
+              <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--cp-tint-soft)] text-[var(--cp-tint-primary)] font-medium">{tag}</span>
+            ))}
+          </div>
+          <a
+            href={t.href}
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface-secondary)] text-[var(--cp-label-primary)] text-sm font-medium hover:bg-[var(--cp-tint-soft)] hover:text-[var(--cp-tint-primary)] hover:border-[var(--cp-tint-primary)] active:scale-[0.98] transition-all"
+            style="min-height: 36px;"
+          >
+            Ver plantilla
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</DocsLayout>

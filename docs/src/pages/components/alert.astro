@@ -1,0 +1,51 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Alert" currentPath="/components/alert">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Alert</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Mensajes de retroalimentación del sistema: éxito, advertencia, peligro e información. Siempre incluir role="alert" para accesibilidad.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Los cuatro tipos",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; max-width: 480px;">
+  <div class="cp-alert cp-alert--success" role="alert">
+    <strong>Guardado exitosamente.</strong> Los cambios se aplicaron correctamente.
+  </div>
+  <div class="cp-alert cp-alert--warning" role="alert">
+    <strong>Atención.</strong> Estás a punto de realizar una acción irreversible.
+  </div>
+  <div class="cp-alert cp-alert--danger" role="alert">
+    <strong>Error.</strong> No se pudo procesar la solicitud. Intentá de nuevo.
+  </div>
+  <div class="cp-alert cp-alert--info" role="alert">
+    <strong>Información.</strong> Esta funcionalidad estará disponible próximamente.
+  </div>
+</div>`
+    },
+    {
+      label: "Con acción inline",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; max-width: 480px;">
+  <div class="cp-alert cp-alert--warning" role="alert" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <span><strong>Sesión por expirar.</strong> Tu sesión vence en 5 minutos.</span>
+    <button class="cp-btn cp-btn--sm cp-btn--secondary" style="flex-shrink:0;">Renovar</button>
+  </div>
+  <div class="cp-alert cp-alert--info" role="alert" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <span><strong>Nueva versión disponible.</strong> v2.1.0 incluye mejoras de rendimiento.</span>
+    <button class="cp-btn cp-btn--sm cp-btn--ghost" style="flex-shrink:0;">Ver changelog</button>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-alert', type: 'class', description: 'Clase base. Aplica padding, border-radius, border izquierdo de acento y fondo suave', values: '—' },
+    { name: 'cp-alert--success', type: 'modifier', description: 'Color verde: confirmaciones y operaciones exitosas', values: '—' },
+    { name: 'cp-alert--warning', type: 'modifier', description: 'Color amarillo/naranja: advertencias y acciones que requieren atención', values: '—' },
+    { name: 'cp-alert--danger', type: 'modifier', description: 'Color rojo: errores críticos y estados de falla', values: '—' },
+    { name: 'cp-alert--info', type: 'modifier', description: 'Color azul: información neutral y novedades del sistema', values: '—' },
+    { name: 'role="alert"', type: 'attribute', description: 'OBLIGATORIO. Anuncia el mensaje a lectores de pantalla apenas se inyecta al DOM', values: 'alert | status' },
+  ]} />
+</DocsLayout>

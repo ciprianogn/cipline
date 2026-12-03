@@ -13,7 +13,18 @@ declare class CiplineRuntime {
     private plugins;
     private instances;
     private observer;
+    private aliases;
     register(plugin: CiplinePlugin): void;
+    /**
+     * Registra un alias data-hs-* → data-cp-* para compatibilidad con HTML escrito para Preline.
+     * Llama antes de autoInit() si añadís aliases en tiempo de ejecución.
+     */
+    registerAlias(hsAttr: string, cpAttr: string): void;
+    /**
+     * Copia atributos data-hs-* como data-cp-* en los elementos que solo tienen el attr HS.
+     * Se ejecuta automáticamente antes de cada autoInit().
+     */
+    private applyAliases;
     autoInit(root?: ParentNode): void;
     /**
      * Observa el DOM y re-inicializa plugins en nodos dinámicos añadidos (SPA/SSR).
@@ -191,4 +202,15 @@ declare const selectPlugin: CiplinePlugin;
 
 declare const commandPalettePlugin: CiplinePlugin;
 
-export { CP, type CiplinePlugin, type ToastOptions, type ToastType, accordionPlugin, bottomSheetPlugin, commandPalettePlugin, createDismissable, createFocusTrap, createKeyboardNav, createSwipeDismiss, drawerPlugin, dropdownPlugin, modalPlugin, popoverPlugin, segmentedControlPlugin, selectPlugin, tabsPlugin, toastPlugin, tooltipPlugin };
+/**
+ * API de compatibilidad con Preline UI (HSStaticMethods).
+ * Permite migrar HTML escrito para Preline sin modificar atributos data-hs-*.
+ */
+declare const HSStaticMethods: {
+    autoInit: (category?: string) => void;
+    getClassProperty: (el: Element, prop: string, pseudoEl?: string) => string;
+    on: (name: string, el: Element, listener: EventListenerOrEventListenerObject) => void;
+    off: (name: string, el: Element, listener: EventListenerOrEventListenerObject) => void;
+};
+
+export { CP, type CiplinePlugin, HSStaticMethods, type ToastOptions, type ToastType, accordionPlugin, bottomSheetPlugin, commandPalettePlugin, createDismissable, createFocusTrap, createKeyboardNav, createSwipeDismiss, drawerPlugin, dropdownPlugin, modalPlugin, popoverPlugin, segmentedControlPlugin, selectPlugin, tabsPlugin, toastPlugin, tooltipPlugin };

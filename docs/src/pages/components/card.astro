@@ -1,0 +1,86 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Card" currentPath="/components/card">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Card</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Contenedor de superficie con cuatro elevaciones: elevated, glass, outlined e interactive. Usa radios concéntricos para elementos internos.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Elevated",
+      html: `<div style="padding: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+  <div class="cp-card cp-card--elevated" style="width: 240px; padding: 20px;">
+    <div style="width:40px;height:40px;border-radius:var(--cp-radius-btn);background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="7" r="3"/><path d="M3 18c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+    </div>
+    <h3 style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);margin-bottom:4px;">Perfil de usuario</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Gestión de cuenta y preferencias personales.</p>
+  </div>
+  <div class="cp-card cp-card--elevated" style="width: 240px; padding: 20px;">
+    <div style="width:40px;height:40px;border-radius:var(--cp-radius-btn);background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M2 8h16"/></svg>
+    </div>
+    <h3 style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);margin-bottom:4px;">Facturación</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Historial de pagos y métodos de pago.</p>
+  </div>
+</div>`
+    },
+    {
+      label: "Glass",
+      html: `<div style="padding: 24px; display: flex; gap: 16px; flex-wrap: wrap; background: linear-gradient(135deg, var(--cp-tint-primary) 0%, var(--cp-tint-soft) 100%); border-radius: var(--cp-radius-card);">
+  <div class="cp-card cp-card--glass" style="width: 240px; padding: 20px;">
+    <h3 style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);margin-bottom:4px;">Glassmorphism</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Superficie con blur y transparencia. Ideal sobre gradientes.</p>
+    <button class="cp-btn cp-btn--outline cp-btn--sm" style="margin-top:12px;">Ver más</button>
+  </div>
+</div>`
+    },
+    {
+      label: "Outlined",
+      html: `<div style="padding: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+  <div class="cp-card cp-card--outlined" style="width: 240px; padding: 20px;">
+    <h3 style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);margin-bottom:4px;">Card Outlined</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Sin sombra, solo borde. Uso en listados y tablas de datos.</p>
+  </div>
+  <div class="cp-card cp-card--outlined" style="width: 240px; padding: 20px;">
+    <h3 style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);margin-bottom:4px;">Card Outlined 2</h3>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Mantiene consistencia visual en grids uniformes.</p>
+  </div>
+</div>`
+    },
+    {
+      label: "Interactive",
+      html: `<div style="padding: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+  <a href="#" class="cp-card cp-card--interactive" style="width: 240px; padding: 20px; display:block; text-decoration:none;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <div style="width:36px;height:36px;border-radius:var(--cp-radius-btn);background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9h12M9 3v12"/></svg>
+      </div>
+      <span style="font-weight:600;font-size:0.9rem;color:var(--cp-label-primary);">Nuevo proyecto</span>
+    </div>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Hover eleva, active escala. Ideal para dashboards.</p>
+  </a>
+  <a href="#" class="cp-card cp-card--interactive" style="width: 240px; padding: 20px; display:block; text-decoration:none;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <div style="width:36px;height:36px;border-radius:var(--cp-radius-btn);background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M9 6v3l2 2"/></svg>
+      </div>
+      <span style="font-weight:600;font-size:0.9rem;color:var(--cp-label-primary);">Historial</span>
+    </div>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;">Actividad reciente y cambios del sistema.</p>
+  </a>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-card', type: 'class', description: 'Clase base. Aplica border-radius, background y overflow hidden', values: '—' },
+    { name: 'cp-card--elevated', type: 'modifier', description: 'Agrega sombra de elevación (cp-shadow-card). La más usada en contenido principal', values: '—' },
+    { name: 'cp-card--glass', type: 'modifier', description: 'Glassmorphism: backdrop-blur + background semitransparente. Usar sobre superficies con color', values: '—' },
+    { name: 'cp-card--outlined', type: 'modifier', description: 'Solo borde separator-default, sin sombra. Para listados y grids uniformes', values: '—' },
+    { name: 'cp-card--interactive', type: 'modifier', description: 'Agrega hover (sombra + translateY), active (scale 0.98) y cursor pointer', values: '—' },
+    { name: '--cp-radius-card', type: 'token CSS', description: 'Radio del contenedor. Elemenos internos deben usar R_interno = R_card - P_contenedor', values: 'var(--cp-radius-card)' },
+  ]} />
+</DocsLayout>

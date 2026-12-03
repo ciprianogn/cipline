@@ -1,0 +1,48 @@
+---
+interface Row {
+  name: string;
+  type: 'class' | 'attribute' | 'modifier' | 'variant';
+  description: string;
+  values?: string;
+}
+
+interface Props {
+  rows: Row[];
+}
+
+const { rows } = Astro.props;
+const typeColors: Record<Row['type'], string> = {
+  class: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+  attribute: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+  modifier: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+  variant: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+};
+---
+
+<div class="mt-8 overflow-x-auto">
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">API</h2>
+  <table class="w-full text-sm border-collapse">
+    <thead>
+      <tr class="border-b border-[var(--cp-separator-default)] text-left">
+        <th class="pb-2 pr-4 font-semibold text-[var(--cp-label-secondary)]">Nombre</th>
+        <th class="pb-2 pr-4 font-semibold text-[var(--cp-label-secondary)]">Tipo</th>
+        <th class="pb-2 pr-4 font-semibold text-[var(--cp-label-secondary)]">Descripción</th>
+        <th class="pb-2 font-semibold text-[var(--cp-label-secondary)]">Valores</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(row => (
+        <tr class="border-b border-[var(--cp-separator-default)] hover:bg-[var(--cp-bg-surface-secondary)] transition-colors">
+          <td class="py-2.5 pr-4">
+            <code class="text-xs font-mono bg-[var(--cp-bg-surface-secondary)] px-1.5 py-0.5 rounded text-[var(--cp-tint-primary)]">{row.name}</code>
+          </td>
+          <td class="py-2.5 pr-4">
+            <span class={`text-xs px-1.5 py-0.5 rounded font-medium ${typeColors[row.type]}`}>{row.type}</span>
+          </td>
+          <td class="py-2.5 pr-4 text-[var(--cp-label-secondary)]">{row.description}</td>
+          <td class="py-2.5 text-[var(--cp-label-tertiary)] font-mono text-xs">{row.values || '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,93 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Input" currentPath="/components/input">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Input</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Campos de texto, email, contraseña y textarea. Font-size ≥ 16px para evitar zoom automático en Safari iOS.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Input básico",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 320px;">
+  <div class="cp-form-group">
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">
+      Nombre
+    </label>
+    <input type="text" class="cp-input" placeholder="Ej: Juan García" style="width:100%;" />
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-top:4px;display:block;">
+      Texto de ayuda opcional
+    </span>
+  </div>
+  <div class="cp-form-group">
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">
+      Contraseña
+    </label>
+    <input type="password" class="cp-input" placeholder="••••••••" style="width:100%;" />
+  </div>
+</div>`
+    },
+    {
+      label: "Con estado de error",
+      html: `<div style="padding: 24px; max-width: 320px;">
+  <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">
+    Email
+  </label>
+  <input type="email" class="cp-input cp-input--error" value="no-es-un-email" style="width:100%;" aria-invalid="true" aria-describedby="email-error" />
+  <span id="email-error" style="font-size:0.75rem;color:var(--cp-status-danger);margin-top:4px;display:block;">
+    Por favor ingresá un email válido.
+  </span>
+</div>`
+    },
+    {
+      label: "Estado válido",
+      html: `<div style="padding: 24px; max-width: 320px;">
+  <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">
+    Usuario
+  </label>
+  <input type="text" class="cp-input cp-input--valid" value="juan.garcia" style="width:100%;" aria-invalid="false" />
+  <span style="font-size:0.75rem;color:var(--cp-status-success);margin-top:4px;display:block;">
+    ✓ Nombre de usuario disponible.
+  </span>
+</div>`
+    },
+    {
+      label: "Con ícono de búsqueda",
+      html: `<div style="padding: 24px; max-width: 320px;">
+  <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">
+    Buscar
+  </label>
+  <div class="cp-input-wrap" style="position:relative;display:flex;align-items:center;">
+    <svg style="position:absolute;left:12px;pointer-events:none;color:var(--cp-label-tertiary);" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l2.5 2.5"/></svg>
+    <input type="search" class="cp-input" placeholder="Buscar componentes..." style="width:100%;padding-left:36px;" />
+  </div>
+</div>`
+    },
+    {
+      label: "Textarea",
+      html: `<div style="padding: 24px; max-width: 320px;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+    <label style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">
+      Descripción
+    </label>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">0 / 200</span>
+  </div>
+  <textarea class="cp-input" rows="4" placeholder="Escribí una descripción..." style="width:100%;resize:vertical;" maxlength="200"></textarea>
+  <span style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-top:4px;display:block;">
+    Máximo 200 caracteres.
+  </span>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-input', type: 'class', description: 'Clase base del campo. Aplica estilos de borde, fondo, radio y los 5 estados interactivos', values: '—' },
+    { name: 'cp-input--error', type: 'modifier', description: 'Estado de error: borde rojo y ring de foco rojo', values: '—' },
+    { name: 'cp-input--valid', type: 'modifier', description: 'Estado válido: borde verde y ring de foco verde', values: '—' },
+    { name: 'cp-input-wrap', type: 'class', description: 'Contenedor para input con ícono prefijo/sufijo. Usa position:relative internamente', values: '—' },
+    { name: 'aria-invalid', type: 'attribute', description: 'Indica el estado de validación a tecnologías asistivas', values: 'true | false' },
+    { name: 'aria-describedby', type: 'attribute', description: 'Vincula el input con el mensaje de error o ayuda por id', values: 'String id' },
+    { name: 'disabled', type: 'attribute', description: 'Estado deshabilitado: opacity 40%, sin interacción', values: 'boolean' },
+  ]} />
+</DocsLayout>

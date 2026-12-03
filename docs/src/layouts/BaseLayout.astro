@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Cipline — Design system estilo Apple HIG para Tailwind CSS' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} — Cipline</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Script de tema inline para evitar flash -->
+  <script is:inline>
+    (function() {
+      const stored = localStorage.getItem('cp-mode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const mode = stored || (prefersDark ? 'dark' : 'light');
+      if (mode === 'dark') document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-mode', mode);
+      const theme = localStorage.getItem('cp-theme') || 'default-apple';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="bg-[var(--cp-bg-canvas)] text-[var(--cp-label-primary)] antialiased">
+  <slot />
+  <!-- Core JS -->
+  <script type="module">
+    import { CP } from '@cipline/core';
+    window.CP = CP;
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Cipline — Design System estilo Apple HIG">
+  <!-- Header minimal en la home (sin DocsLayout para tener pantalla completa) -->
+  <header class="fixed top-0 inset-x-0 z-40 h-14 flex items-center px-6 gap-4 border-b border-[var(--cp-separator-default)]" style="backdrop-filter: blur(var(--cp-glass-blur)) saturate(var(--cp-glass-saturate)); background-color: var(--cp-glass-regular);">
+    <span class="flex items-center gap-2 font-semibold text-[var(--cp-label-primary)]">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="var(--cp-tint-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Cipline
+      <span class="text-xs text-[var(--cp-label-tertiary)] font-normal">v0.1</span>
+    </span>
+    <nav class="hidden md:flex items-center gap-1 ml-4">
+      <a href="/components/button" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Componentes</a>
+      <a href="/blocks/hero" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Bloques</a>
+      <a href="/templates" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Plantillas</a>
+      <a href="/tokens" class="px-3 py-1.5 text-sm text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] rounded-[var(--cp-radius-btn)] transition-all">Tokens</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <select
+        id="theme-select-home"
+        class="hidden md:block h-8 px-2 text-xs rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] text-[var(--cp-label-secondary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)]"
+        aria-label="Selector de tema"
+      >
+        <option value="default-apple">Apple Default</option>
+        <option value="prichelco">Prichelco</option>
+        <option value="sir">SIR</option>
+        <option value="yateino">Yateino</option>
+        <option value="rights">Rights</option>
+      </select>
+      <button
+        id="dark-toggle-home"
+        class="w-9 h-9 flex items-center justify-center rounded-[var(--cp-radius-btn)] text-[var(--cp-label-secondary)] hover:text-[var(--cp-label-primary)] hover:bg-[var(--cp-bg-surface-secondary)] transition-all"
+        aria-label="Alternar modo oscuro"
+      >
+        <svg class="sun-icon hidden" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.22 3.22l1.42 1.42M13.36 13.36l1.42 1.42M3.22 14.78l1.42-1.42M13.36 4.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 10.5A7.5 7.5 0 018.5 3c0-.83.13-1.63.37-2.37A7.5 7.5 0 1015 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden pt-14">
+    <!-- Background decorativo -->
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--cp-tint-soft)] rounded-full blur-3xl opacity-50"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[var(--cp-tint-soft)] rounded-full blur-3xl opacity-30"></div>
+    </div>
+
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] text-sm text-[var(--cp-label-secondary)] mb-6">
+      <span class="w-2 h-2 rounded-full bg-green-500"></span>
+      v0.1 · MIT License · Sin dependencias externas
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-[var(--cp-label-primary)] mb-6 max-w-4xl" style="letter-spacing: -0.03em;">
+      Design system<br/>
+      <span style="color: var(--cp-tint-primary);">estilo Apple HIG</span>
+    </h1>
+
+    <p class="text-xl text-[var(--cp-label-secondary)] max-w-2xl mb-10 leading-relaxed">
+      Componentes Tailwind CSS con tokens semánticos, glassmorphism, física spring y accesibilidad WCAG 2.2 AA.
+      Listo para Prichelco, SIR, Yateino y Rights.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-16">
+      <a href="/getting-started" class="inline-flex items-center gap-2 px-6 py-3 rounded-[var(--cp-radius-btn)] bg-[var(--cp-tint-primary)] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all" style="min-height: 44px;">
+        Empezar
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="/components/button" class="inline-flex items-center gap-2 px-6 py-3 rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] text-[var(--cp-label-primary)] font-medium text-sm hover:bg-[var(--cp-bg-surface-secondary)] active:scale-[0.98] transition-all" style="min-height: 44px;">
+        Ver componentes
+      </a>
+    </div>
+
+    <!-- Bento Grid de características -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl w-full text-left">
+      <div class="p-5 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)]">
+        <div class="w-10 h-10 rounded-[var(--cp-radius-btn)] flex items-center justify-center mb-3" style="background-color: var(--cp-tint-soft);">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v8M6 10h8"/></svg>
+        </div>
+        <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">Tokens Semánticos</h3>
+        <p class="text-sm text-[var(--cp-label-secondary)] leading-relaxed">Variables CSS para Light, Dark y temas de proyecto. Cero colores hardcodeados.</p>
+      </div>
+
+      <div class="p-5 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)]">
+        <div class="w-10 h-10 rounded-[var(--cp-radius-btn)] flex items-center justify-center mb-3" style="background-color: var(--cp-tint-soft);">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2C6 2 2 6 2 10s4 8 8 8 8-4 8-8-4-8-8-8z" opacity=".3" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="8"/></svg>
+        </div>
+        <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">Glassmorphism</h3>
+        <p class="text-sm text-[var(--cp-label-secondary)] leading-relaxed">Materiales translúcidos calibrados para Light y Dark. backdrop-filter con saturación precisa.</p>
+      </div>
+
+      <div class="p-5 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)]">
+        <div class="w-10 h-10 rounded-[var(--cp-radius-btn)] flex items-center justify-center mb-3" style="background-color: var(--cp-tint-soft);">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><path d="M4 10c0-1 1-2 2-2s2 1 2 2 1 2 2 2 2-1 2-2 1-2 2-2"/></svg>
+        </div>
+        <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">Spring Physics</h3>
+        <p class="text-sm text-[var(--cp-label-secondary)] leading-relaxed">cubic-bezier(0.22, 1, 0.36, 1) para todos los componentes. Sensación de iOS nativo.</p>
+      </div>
+
+      <div class="p-5 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)]">
+        <div class="w-10 h-10 rounded-[var(--cp-radius-btn)] flex items-center justify-center mb-3" style="background-color: var(--cp-tint-soft);">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="6" height="12" rx="1"/><rect x="12" y="4" width="6" height="12" rx="1"/></svg>
+        </div>
+        <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">Multi-Proyecto</h3>
+        <p class="text-sm text-[var(--cp-label-secondary)] leading-relaxed">Temas para Prichelco, SIR, Yateino y Rights activables con data-theme.</p>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div class="mt-16 grid grid-cols-3 gap-4 max-w-2xl w-full">
+      <a href="/components/button" class="p-4 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] hover:bg-[var(--cp-bg-surface-secondary)] active:scale-[0.98] transition-all text-center">
+        <div class="text-2xl mb-1">⬡</div>
+        <div class="text-sm font-medium text-[var(--cp-label-primary)]">Componentes</div>
+        <div class="text-xs text-[var(--cp-label-tertiary)]">55+ disponibles</div>
+      </a>
+      <a href="/blocks/hero" class="p-4 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] hover:bg-[var(--cp-bg-surface-secondary)] active:scale-[0.98] transition-all text-center">
+        <div class="text-2xl mb-1">▦</div>
+        <div class="text-sm font-medium text-[var(--cp-label-primary)]">Bloques</div>
+        <div class="text-xs text-[var(--cp-label-tertiary)]">55 HTML blocks</div>
+      </a>
+      <a href="/templates" class="p-4 rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] hover:bg-[var(--cp-bg-surface-secondary)] active:scale-[0.98] transition-all text-center">
+        <div class="text-2xl mb-1">◱</div>
+        <div class="text-sm font-medium text-[var(--cp-label-primary)]">Plantillas</div>
+        <div class="text-xs text-[var(--cp-label-tertiary)]">4 completas</div>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // Dark mode toggle (home)
+    const btn = document.getElementById('dark-toggle-home');
+    const sun = document.querySelector('.sun-icon') as HTMLElement | null;
+    const moon = document.querySelector('.moon-icon') as HTMLElement | null;
+
+    function syncIcons(dark: boolean) {
+      sun?.classList.toggle('hidden', !dark);
+      moon?.classList.toggle('hidden', dark);
+    }
+    syncIcons(document.documentElement.classList.contains('dark'));
+
+    btn?.addEventListener('click', () => {
+      const nowDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.setAttribute('data-mode', nowDark ? 'dark' : 'light');
+      localStorage.setItem('cp-mode', nowDark ? 'dark' : 'light');
+      syncIcons(nowDark);
+    });
+
+    // Theme selector (home)
+    const sel = document.getElementById('theme-select-home') as HTMLSelectElement | null;
+    if (sel) {
+      sel.value = localStorage.getItem('cp-theme') || 'default-apple';
+      sel.addEventListener('change', () => {
+        document.documentElement.setAttribute('data-theme', sel.value);
+        localStorage.setItem('cp-theme', sel.value);
+      });
+    }
+  </script>
+</BaseLayout>

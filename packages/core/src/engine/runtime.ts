@@ -11,16 +11,54 @@ export interface CiplinePlugin {
   destroy(element: HTMLElement): void;
 }
 
+/** Mapa de compatibilidad Preline → Cipline para atributos data-hs-* */
+const HS_ALIASES: Record<string, string> = {
+  'data-hs-overlay':        'data-cp-modal',
+  'data-hs-collapse':       'data-cp-accordion',
+  'data-hs-dropdown':       'data-cp-dropdown',
+  'data-hs-tab':            'data-cp-tab',
+  'data-hs-tooltip':        'data-cp-tooltip',
+  'data-hs-remove-element': 'data-cp-modal-close',
+  'data-hs-overlay-close':  'data-cp-modal-close',
+  'data-hs-accordion':      'data-cp-accordion',
+  'data-hs-select':         'data-cp-select',
+};
+
 class CiplineRuntime {
   private plugins = new Map<string, CiplinePlugin>();
   private instances = new WeakMap<Element, Record<string, unknown>>();
   private observer: MutationObserver | null = null;
+  private aliases = new Map<string, string>(Object.entries(HS_ALIASES));
 
   register(plugin: CiplinePlugin): void {
     this.plugins.set(plugin.name, plugin);
   }
 
+  /**
+   * Registra un alias data-hs-* → data-cp-* para compatibilidad con HTML escrito para Preline.
+   * Llama antes de autoInit() si añadís aliases en tiempo de ejecución.
+   */
+  registerAlias(hsAttr: string, cpAttr: string): void {
+    this.aliases.set(hsAttr, cpAttr);
+  }
+
+  /**
+   * Copia atributos data-hs-* como data-cp-* en los elementos que solo tienen el attr HS.
+   * Se ejecuta automáticamente antes de cada autoInit().
+   */
+  private applyAliases(root: ParentNode = document): void {
+    this.aliases.forEach((cpAttr, hsAttr) => {
+      const selector = `[${hsAttr}]`;
+      (root as Document | Element).querySelectorAll<HTMLElement>(selector).forEach(el => {
+        if (!el.hasAttribute(cpAttr)) {
+          el.setAttribute(cpAttr, el.getAttribute(hsAttr) ?? '');
+        }
+      });
+    });
+  }
+
   autoInit(root: ParentNode = document): void {
+    this.applyAliases(root);
     for (const plugin of this.plugins.values()) {
       plugin.init(root);
     }

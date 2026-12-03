@@ -1,0 +1,49 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Pricing" currentPath="/blocks/pricing">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Pricing</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Tablas de precios con plan destacado y toggle mensual/anual. Listas para copiar en landing pages.</p>
+
+  <ComponentPreview title="3 planes" variants={[{
+    label: "Free, Pro, Enterprise",
+    html: `<div style="padding:32px;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:800px;">
+    <div class="cp-card cp-card--outlined" style="padding:24px;">
+      <h3 style="font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Free</h3>
+      <p style="font-size:2rem;font-weight:700;color:var(--cp-label-primary);margin:12px 0;">$0<span style="font-size:1rem;font-weight:400;color:var(--cp-label-secondary);">/mes</span></p>
+      <ul style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:0.875rem;color:var(--cp-label-secondary);">
+        <li>✓ 5 proyectos</li>
+        <li>✓ 1 usuario</li>
+        <li>✓ 1GB almacenamiento</li>
+      </ul>
+      <button class="cp-btn cp-btn--outline" style="width:100%;">Comenzar gratis</button>
+    </div>
+    <div class="cp-card cp-card--elevated" style="padding:24px;border:2px solid var(--cp-tint-primary);">
+      <div style="display:flex;justify-content:space-between;align-items:start;">
+        <h3 style="font-weight:600;color:var(--cp-label-primary);">Pro</h3>
+        <span class="cp-badge cp-badge--info cp-badge--sm">Popular</span>
+      </div>
+      <p style="font-size:2rem;font-weight:700;color:var(--cp-label-primary);margin:12px 0;">$29<span style="font-size:1rem;font-weight:400;color:var(--cp-label-secondary);">/mes</span></p>
+      <ul style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:0.875rem;color:var(--cp-label-secondary);">
+        <li>✓ Proyectos ilimitados</li>
+        <li>✓ 5 usuarios</li>
+        <li>✓ 50GB almacenamiento</li>
+      </ul>
+      <button class="cp-btn cp-btn--primary" style="width:100%;">Suscribirse</button>
+    </div>
+    <div class="cp-card cp-card--outlined" style="padding:24px;">
+      <h3 style="font-weight:600;color:var(--cp-label-primary);margin-bottom:4px;">Enterprise</h3>
+      <p style="font-size:2rem;font-weight:700;color:var(--cp-label-primary);margin:12px 0;">Custom</p>
+      <ul style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:0.875rem;color:var(--cp-label-secondary);">
+        <li>✓ Todo ilimitado</li>
+        <li>✓ SLA garantizado</li>
+        <li>✓ Soporte dedicado</li>
+      </ul>
+      <button class="cp-btn cp-btn--secondary" style="width:100%;">Contactar ventas</button>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>
