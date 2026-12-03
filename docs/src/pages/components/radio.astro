@@ -1,0 +1,71 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Radio" currentPath="/components/radio">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Radio</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Botones de radio para selección excluyente. Agrupados por name para garantizar selección única dentro del grupo.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Grupo de radio",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+  <fieldset style="border:none;padding:0;margin:0;">
+    <legend style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:12px;">Plan de suscripción</legend>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="radio" name="plan" value="free"
+          style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Free — $0/mes</span>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="radio" name="plan" value="pro" checked
+          style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Pro — $29/mes</span>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="radio" name="plan" value="enterprise"
+          style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Enterprise — Consultar</span>
+      </label>
+    </div>
+  </fieldset>
+</div>`
+    },
+    {
+      label: "Radio con descripción",
+      html: `<div style="padding: 24px;">
+  <fieldset style="border:none;padding:0;margin:0;">
+    <legend style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:12px;">Método de pago</legend>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:12px;border-radius:var(--cp-radius-card);border:1px solid var(--cp-separator-default);">
+        <input type="radio" name="payment" value="card" checked
+          style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;margin-top:1px;" />
+        <div>
+          <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);display:block;">Tarjeta de crédito</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Visa, Mastercard, Amex</span>
+        </div>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:12px;border-radius:var(--cp-radius-card);border:1px solid var(--cp-separator-default);">
+        <input type="radio" name="payment" value="transfer"
+          style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;margin-top:1px;" />
+        <div>
+          <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);display:block;">Transferencia bancaria</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Acreditación en 24-48hs</span>
+        </div>
+      </label>
+    </div>
+  </fieldset>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'name', type: 'attribute', description: 'Agrupa los radio buttons en un grupo mutuamente excluyente', values: 'string' },
+    { name: 'accent-color', type: 'css property', description: 'Color del radio seleccionado con el token de acento', values: 'var(--cp-tint-primary)' },
+    { name: 'checked', type: 'attribute', description: 'Opción seleccionada por defecto', values: 'boolean' },
+    { name: 'cp-radio', type: 'class', description: 'Clase base del componente radio', values: '—' },
+    { name: 'fieldset + legend', type: 'element', description: 'Agrupa semánticamente los radio y anuncia el contexto al lector de pantalla', values: '—' },
+  ]} />
+</DocsLayout>

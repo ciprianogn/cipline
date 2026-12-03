@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Timeline" currentPath="/components/timeline">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Timeline</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Línea de tiempo vertical para mostrar eventos o historial de actividad en orden cronológico.</p>
+
+  <ComponentPreview title="Timeline" variants={[
+    {
+      label: "Historial de actividad",
+      html: `<div style="padding: 24px; max-width: 400px;">
+  <div style="position:relative;padding-left:24px;">
+    <div style="position:absolute;left:7px;top:8px;bottom:8px;width:1px;background-color:var(--cp-separator-default);"></div>
+    <div style="position:relative;margin-bottom:24px;">
+      <div style="position:absolute;left:-24px;width:14px;height:14px;border-radius:50%;background-color:var(--cp-tint-primary);border:2px solid var(--cp-bg-canvas);top:3px;"></div>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:2px;">Hoy, 14:30</p>
+      <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Proyecto publicado</p>
+      <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin-top:2px;">El proyecto fue publicado exitosamente en producción.</p>
+    </div>
+    <div style="position:relative;margin-bottom:24px;">
+      <div style="position:absolute;left:-24px;width:14px;height:14px;border-radius:50%;background-color:var(--cp-status-success);border:2px solid var(--cp-bg-canvas);top:3px;"></div>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:2px;">Ayer, 10:15</p>
+      <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Tests pasados</p>
+      <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin-top:2px;">Todos los tests de QA aprobados: 142/142.</p>
+    </div>
+    <div style="position:relative;">
+      <div style="position:absolute;left:-24px;width:14px;height:14px;border-radius:50%;background-color:var(--cp-separator-strong);border:2px solid var(--cp-bg-canvas);top:3px;"></div>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:2px;">Lunes, 09:00</p>
+      <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Proyecto creado</p>
+      <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin-top:2px;">Se inició el repositorio y la estructura base del proyecto.</p>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-timeline', type: 'class', description: 'Contenedor del timeline con línea vertical', values: '—' },
+    { name: 'cp-timeline__item', type: 'class', description: 'Ítem individual del timeline con posicionamiento relativo', values: '—' },
+    { name: 'cp-timeline__dot', type: 'class', description: 'Punto circular que marca el evento en la línea', values: '—' },
+    { name: 'cp-timeline__content', type: 'class', description: 'Contenido del evento: timestamp, título y descripción', values: '—' },
+    { name: 'cp-tint-primary / cp-status-*', type: 'token', description: 'Color del dot para indicar tipo o estado del evento', values: 'primary | success | warning | danger' },
+  ]} />
+</DocsLayout>

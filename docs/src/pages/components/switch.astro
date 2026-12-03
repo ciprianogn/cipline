@@ -1,0 +1,71 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Switch" currentPath="/components/switch">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Switch</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Toggle de encendido/apagado estilo iOS. Semánticamente correcto con role="switch" para accesibilidad.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Switch básico",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+    <div style="position:relative;width:44px;height:26px;">
+      <input type="checkbox" role="switch" style="position:absolute;opacity:0;width:0;height:0;" id="sw1" checked />
+      <div style="width:44px;height:26px;border-radius:13px;background-color:var(--cp-tint-primary);transition:background-color 200ms;"></div>
+      <div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background-color:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform 200ms;transform:translateX(18px);"></div>
+    </div>
+    <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Notificaciones</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+    <div style="position:relative;width:44px;height:26px;">
+      <input type="checkbox" role="switch" style="position:absolute;opacity:0;width:0;height:0;" id="sw2" />
+      <div style="width:44px;height:26px;border-radius:13px;background-color:var(--cp-separator-default);transition:background-color 200ms;"></div>
+      <div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background-color:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform 200ms;"></div>
+    </div>
+    <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Emails</span>
+  </label>
+</div>`
+    },
+    {
+      label: "Estados y tamaños",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+    <div style="position:relative;width:44px;height:26px;">
+      <input type="checkbox" role="switch" style="position:absolute;opacity:0;width:0;height:0;" checked />
+      <div style="width:44px;height:26px;border-radius:13px;background-color:var(--cp-tint-primary);"></div>
+      <div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background-color:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);transform:translateX(18px);"></div>
+    </div>
+    <span style="font-size:0.875rem;color:var(--cp-label-primary);">Activado</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+    <div style="position:relative;width:44px;height:26px;">
+      <input type="checkbox" role="switch" style="position:absolute;opacity:0;width:0;height:0;" />
+      <div style="width:44px;height:26px;border-radius:13px;background-color:var(--cp-separator-default);"></div>
+      <div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background-color:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>
+    </div>
+    <span style="font-size:0.875rem;color:var(--cp-label-primary);">Desactivado</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;opacity:0.5;">
+    <div style="position:relative;width:44px;height:26px;">
+      <input type="checkbox" role="switch" style="position:absolute;opacity:0;width:0;height:0;" disabled />
+      <div style="width:44px;height:26px;border-radius:13px;background-color:var(--cp-separator-default);"></div>
+      <div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background-color:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>
+    </div>
+    <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Deshabilitado</span>
+  </label>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'role="switch"', type: 'attribute', description: 'Semántica ARIA para toggle de encendido/apagado', values: 'switch' },
+    { name: 'checked', type: 'attribute', description: 'Estado inicial activado', values: 'boolean' },
+    { name: 'disabled', type: 'attribute', description: 'Switch no interactivo', values: 'boolean' },
+    { name: 'cp-switch', type: 'class', description: 'Contenedor del switch', values: '—' },
+    { name: 'cp-switch__track', type: 'class', description: 'Pista del switch (fondo colorido)', values: '—' },
+    { name: 'cp-switch__thumb', type: 'class', description: 'Thumb deslizante del switch', values: '—' },
+  ]} />
+</DocsLayout>

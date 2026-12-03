@@ -1,0 +1,39 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Textarea" currentPath="/components/textarea">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Textarea</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Área de texto de múltiples líneas con soporte para helper text, contador de caracteres y redimensionado vertical.</p>
+
+  <ComponentPreview title="Textarea" variants={[
+    {
+      label: "Básico y con contador",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 400px;">
+  <div>
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;" for="ta1">Descripción</label>
+    <textarea id="ta1" class="cp-textarea" placeholder="Escribí una descripción detallada..." rows="4"
+      style="width:100%;padding:10px 12px;border-radius:var(--cp-radius-input);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);color:var(--cp-label-primary);font-size:max(1rem, 16px);resize:vertical;transition:all 150ms var(--cp-ease-spring);font-family:inherit;"></textarea>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);display:block;margin-top:4px;">Máximo 500 caracteres</span>
+  </div>
+  <div>
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;" for="ta2">Comentario</label>
+    <textarea id="ta2" class="cp-textarea" rows="3" maxlength="140"
+      style="width:100%;padding:10px 12px;border-radius:var(--cp-radius-input);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);color:var(--cp-label-primary);font-size:max(1rem, 16px);resize:vertical;font-family:inherit;"></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+      <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">0 / 140</span>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-textarea', type: 'class', description: 'Área de texto expandible con altura mínima de 44px', values: '—' },
+    { name: 'font-size: max(1rem, 16px)', type: 'css', description: 'Evita zoom automático en Safari iOS al enfocar el campo', values: '—' },
+    { name: 'resize: vertical', type: 'css', description: 'Solo permite redimensionar verticalmente', values: 'none | vertical | both' },
+    { name: 'rows', type: 'attribute', description: 'Número de filas visibles por defecto', values: 'number' },
+    { name: 'maxlength', type: 'attribute', description: 'Límite de caracteres del textarea', values: 'number' },
+  ]} />
+</DocsLayout>

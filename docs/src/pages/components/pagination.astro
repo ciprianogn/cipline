@@ -1,0 +1,59 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Pagination" currentPath="/components/pagination">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Pagination</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Control de paginación para listas y tablas. Incluye botones anterior/siguiente y páginas numeradas con elipsis.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Paginación estándar",
+      html: `<div style="padding: 24px; display: flex; justify-content: center;">
+  <nav aria-label="Paginación" style="display:flex;align-items:center;gap:4px;">
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-label="Anterior" disabled style="opacity:0.4;pointer-events:none;">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 2L4 7l5 5"/></svg>
+    </button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-current="page" style="background-color:var(--cp-tint-soft);color:var(--cp-tint-primary);font-weight:600;">1</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">2</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">3</button>
+    <span style="color:var(--cp-label-tertiary);padding:0 4px;">...</span>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">10</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-label="Siguiente">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg>
+    </button>
+  </nav>
+</div>`
+    },
+    {
+      label: "Página intermedia",
+      html: `<div style="padding: 24px; display: flex; justify-content: center;">
+  <nav aria-label="Paginación" style="display:flex;align-items:center;gap:4px;">
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-label="Anterior">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 2L4 7l5 5"/></svg>
+    </button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">1</button>
+    <span style="color:var(--cp-label-tertiary);padding:0 4px;">...</span>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">4</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-current="page" style="background-color:var(--cp-tint-soft);color:var(--cp-tint-primary);font-weight:600;">5</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">6</button>
+    <span style="color:var(--cp-label-tertiary);padding:0 4px;">...</span>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">10</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" aria-label="Siguiente">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg>
+    </button>
+  </nav>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'aria-label="Paginación"', type: 'attribute', description: 'Identifica la navegación para screen readers', values: 'string' },
+    { name: 'aria-current="page"', type: 'attribute', description: 'Marca la página activa', values: 'page' },
+    { name: 'disabled', type: 'attribute', description: 'Deshabilita el botón Anterior/Siguiente en extremos', values: 'boolean' },
+    { name: 'cp-pagination', type: 'class', description: 'Contenedor del control de paginación', values: '—' },
+    { name: 'cp-pagination__btn', type: 'class', description: 'Botón de página individual', values: '—' },
+    { name: 'cp-pagination__btn--active', type: 'class', description: 'Estado activo de la página seleccionada', values: '—' },
+  ]} />
+</DocsLayout>

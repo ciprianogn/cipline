@@ -1,0 +1,40 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Icon Button" currentPath="/components/icon-button">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Icon Button</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Botón cuadrado con solo un ícono SVG. Reutiliza las variantes de <code>cp-btn</code> con dimensiones fijas y sin texto.</p>
+
+  <ComponentPreview title="Icon Button" variants={[
+    {
+      label: "Variantes y tamaños",
+      html: `<div style="padding: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+  <button class="cp-btn cp-btn--primary" style="width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;" aria-label="Agregar">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>
+  </button>
+  <button class="cp-btn cp-btn--outline" style="width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;" aria-label="Editar">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13 2l3 3-10 10H3v-3L13 2z"/></svg>
+  </button>
+  <button class="cp-btn cp-btn--ghost" style="width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;" aria-label="Buscar">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
+  </button>
+  <button class="cp-btn cp-btn--danger" style="width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;" aria-label="Eliminar">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h12M8 5V3h2v2M6 5l1 10h4l1-10"/></svg>
+  </button>
+  <button class="cp-btn cp-btn--ghost" style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:var(--cp-radius-btn);" aria-label="Configuración">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="2"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2M2.93 2.93l1.41 1.41M9.66 9.66l1.41 1.41M2.93 11.07l1.41-1.41M9.66 4.34l1.41-1.41"/></svg>
+  </button>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-btn cp-icon-btn', type: 'class', description: 'Clase base de icon button (cuadrado, sin texto)', values: '—' },
+    { name: 'cp-btn--primary/outline/ghost/danger', type: 'modifier', description: 'Variante de color heredada de cp-btn', values: 'primary | outline | ghost | danger' },
+    { name: 'width/height: 44px', type: 'css', description: 'Tamaño táctil mínimo recomendado (default MD)', values: '32px | 44px' },
+    { name: 'aria-label', type: 'attribute', description: 'Obligatorio: describe la acción al no haber texto visible', values: 'string' },
+    { name: 'padding: 0', type: 'css', description: 'Eliminar el padding horizontal del btn base para centrar el ícono', values: '—' },
+  ]} />
+</DocsLayout>

@@ -1,0 +1,69 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Popover" currentPath="/components/popover">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Popover</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Panel flotante activado por click. Se cierra con Escape, click exterior o el botón de cierre interno.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Popover con contenido",
+      html: `<div style="padding: 48px; display: flex; gap: 16px; justify-content: center; min-height: 220px;">
+  <div style="position:relative;">
+    <button class="cp-btn cp-btn--outline" data-cp-popover="#pop1">
+      Abrir Popover
+    </button>
+    <div id="pop1" data-cp-popover-container class="hidden" style="position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:260px;padding:16px;border-radius:var(--cp-radius-card);background-color:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);box-shadow:var(--cp-shadow-md);">
+      <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+        <h4 style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Información adicional</h4>
+        <button data-cp-popover-close style="background:none;border:none;cursor:pointer;color:var(--cp-label-tertiary);padding:2px;line-height:1;" aria-label="Cerrar">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--cp-label-secondary);line-height:1.5;margin:0;">
+        Este popover aparece al hacer click en el trigger. Podés cerrar presionando Escape o haciendo click afuera.
+      </p>
+    </div>
+  </div>
+</div>`
+    },
+    {
+      label: "Popover con acciones",
+      html: `<div style="padding: 48px; display: flex; gap: 16px; justify-content: center; min-height: 240px;">
+  <div style="position:relative;">
+    <button class="cp-btn cp-btn--secondary" data-cp-popover="#pop2">
+      Opciones
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+    </button>
+    <div id="pop2" data-cp-popover-container class="hidden" style="position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:220px;padding:12px;border-radius:var(--cp-radius-card);background-color:var(--cp-bg-surface);border:1px solid var(--cp-separator-default);box-shadow:var(--cp-shadow-md);">
+      <p style="font-size:0.75rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;letter-spacing:0.05em;margin:0 0 8px 0;">Acciones rápidas</p>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <button style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--cp-radius-btn);background:none;border:none;cursor:pointer;color:var(--cp-label-primary);font-size:0.875rem;text-align:left;width:100%;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M11 2l1 1-7 7H3V8l7-7z"/></svg>
+          Renombrar
+        </button>
+        <button style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--cp-radius-btn);background:none;border:none;cursor:pointer;color:var(--cp-label-primary);font-size:0.875rem;text-align:left;width:100%;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M5 7h4M7 5v4"/></svg>
+          Duplicar
+        </button>
+        <div style="height:1px;background-color:var(--cp-separator-default);margin:4px 0;"></div>
+        <button style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--cp-radius-btn);background:none;border:none;cursor:pointer;color:var(--cp-status-error);font-size:0.875rem;text-align:left;width:100%;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2 5 3 12 11 12 12 5"/><path d="M1 5h12M5 5V3h4v2"/></svg>
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-popover="#id"', type: 'attribute', description: 'En el trigger: referencia al contenedor del popover. Toggle al hacer click', values: 'string selector CSS' },
+    { name: 'data-cp-popover-container', type: 'attribute', description: 'Marca el elemento como contenedor del popover', values: '—' },
+    { name: 'data-cp-popover-close', type: 'attribute', description: 'Botón interno que cierra el popover al hacer click', values: '—' },
+    { name: 'hidden', type: 'class', description: 'Estado cerrado. El JS agrega/quita al hacer toggle', values: '—' },
+    { name: 'cp:open / cp:close', type: 'event', description: 'Disparados en el contenedor al abrir/cerrar', values: 'CustomEvent' },
+    { name: 'Escape', type: 'keyboard', description: 'Cierra el popover activo y devuelve el foco al trigger', values: '—' },
+  ]} />
+</DocsLayout>

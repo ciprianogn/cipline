@@ -1,0 +1,61 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Navbar" currentPath="/components/navbar">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Navbar</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Barra de navegación principal. Flex horizontal de altura fija 56px con soporte para logo, links y acciones.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Navbar con logo y links",
+      html: `<div style="width: 100%; border-radius: var(--cp-radius-card); overflow: hidden;">
+  <nav style="display:flex;align-items:center;gap:24px;padding:0 20px;height:56px;background-color:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);">
+    <a href="#" style="font-weight:600;font-size:0.95rem;color:var(--cp-label-primary);text-decoration:none;display:flex;align-items:center;gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Cipline
+    </a>
+    <div style="display:flex;gap:2px;flex:1;">
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-tint-primary);background-color:var(--cp-tint-soft);text-decoration:none;font-weight:500;">Inicio</a>
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;">Producto</a>
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;">Precios</a>
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;">Docs</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">Entrar</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">Empezar</button>
+    </div>
+  </nav>
+</div>`
+    },
+    {
+      label: "Navbar glassmorphism",
+      html: `<div style="width: 100%; border-radius: var(--cp-radius-card); overflow: hidden; background: linear-gradient(135deg, var(--cp-tint-soft) 0%, var(--cp-bg-canvas) 100%); padding: 24px 0 0 0;">
+  <nav style="display:flex;align-items:center;gap:24px;padding:0 20px;height:56px;background-color:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--cp-separator-default);">
+    <a href="#" style="font-weight:700;font-size:1rem;color:var(--cp-label-primary);text-decoration:none;display:flex;align-items:center;gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="var(--cp-tint-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Cipline
+    </a>
+    <div style="display:flex;gap:2px;flex:1;">
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;">Inicio</a>
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-label-secondary);text-decoration:none;">Producto</a>
+      <a href="#" style="padding:6px 10px;border-radius:var(--cp-radius-btn);font-size:0.875rem;color:var(--cp-tint-primary);font-weight:500;text-decoration:none;">Docs</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="width:32px;height:32px;border-radius:50%;background-color:var(--cp-tint-primary);display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem;font-weight:600;">JD</div>
+    </div>
+  </nav>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-navbar', type: 'class', description: 'Barra de navegación base con flex y altura 56px', values: '—' },
+    { name: 'cp-navbar__brand', type: 'class', description: 'Logo/nombre de la app', values: '—' },
+    { name: 'cp-navbar__actions', type: 'class', description: 'Contenedor de acciones del lado derecho', values: '—' },
+    { name: 'backdrop-filter: blur()', type: 'css', description: 'Efecto glassmorphism sobre el fondo', values: 'blur(8px) – blur(20px)' },
+    { name: 'height: 56px', type: 'css', description: 'Altura estándar de la navbar (múltiplo de 8pt)', values: '56px' },
+    { name: 'border-bottom', type: 'css', description: 'Separador inferior usando token semántico', values: 'var(--cp-separator-default)' },
+  ]} />
+</DocsLayout>

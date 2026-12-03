@@ -1,0 +1,65 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Spinner" currentPath="/components/spinner">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Spinner</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Indicador de carga animado. Disponible en tres tamaños y adaptable para usar dentro de botones.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Tamaños",
+      html: `<div style="padding: 24px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:16px;height:16px;border:2px solid var(--cp-separator-default);border-top-color:var(--cp-tint-primary);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">SM</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border:2.5px solid var(--cp-separator-default);border-top-color:var(--cp-tint-primary);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">MD</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:36px;height:36px;border:3px solid var(--cp-separator-default);border-top-color:var(--cp-tint-primary);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">LG</span>
+  </div>
+  <button class="cp-btn cp-btn--primary" disabled style="display:flex;align-items:center;gap:8px;opacity:0.7;pointer-events:none;">
+    <div style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    Guardando...
+  </button>
+</div>
+<style>@keyframes cp-spin { to { transform: rotate(360deg); } }</style>`
+    },
+    {
+      label: "Colores contextuales",
+      html: `<div style="padding: 24px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border:2.5px solid var(--cp-separator-default);border-top-color:var(--cp-tint-primary);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Primary</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border:2.5px solid var(--cp-separator-default);border-top-color:var(--cp-status-success);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Success</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border:2.5px solid var(--cp-separator-default);border-top-color:var(--cp-status-warning);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Warning</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border:2.5px solid var(--cp-separator-default);border-top-color:var(--cp-status-error);border-radius:50%;animation:cp-spin 0.7s linear infinite;"></div>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Error</span>
+  </div>
+</div>
+<style>@keyframes cp-spin { to { transform: rotate(360deg); } }</style>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-spinner', type: 'class', description: 'Spinner de tamaño base (24px)', values: '—' },
+    { name: 'cp-spinner--sm', type: 'class', description: 'Variante pequeña 16px', values: '—' },
+    { name: 'cp-spinner--lg', type: 'class', description: 'Variante grande 36px', values: '—' },
+    { name: 'border-top-color', type: 'css property', description: 'Arco visible del spinner con token de color semántico', values: 'var(--cp-tint-primary)' },
+    { name: 'animation: cp-spin', type: 'css', description: 'Rotación continua a 0.7s por vuelta', values: '0.7s linear infinite' },
+    { name: 'aria-label / role="status"', type: 'attribute', description: 'Accesibilidad: informa al lector de pantalla que hay actividad de carga', values: 'string' },
+  ]} />
+</DocsLayout>

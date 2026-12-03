@@ -1,0 +1,56 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Avatar" currentPath="/components/avatar">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Avatar</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Representación circular de un usuario mediante iniciales o imagen. Cinco tamaños y variante stack para grupos.</p>
+
+  <ComponentPreview title="Avatar" variants={[
+    {
+      label: "Tamaños y stack",
+      html: `<div style="padding: 24px; display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:24px;height:24px;border-radius:50%;background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:var(--cp-tint-primary);">AG</div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">XS</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:32px;height:32px;border-radius:50%;background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:600;color:var(--cp-tint-primary);">AG</div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">SM</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:40px;height:40px;border-radius:50%;background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:600;color:var(--cp-tint-primary);">AG</div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">MD</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:52px;height:52px;border-radius:50%;background-color:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:600;color:var(--cp-tint-primary);">AG</div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">LG</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background-color:var(--cp-bg-surface-secondary);">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--cp-tint-primary),var(--cp-tint-soft));display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;color:white;">JD</div>
+    </div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">XL</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="display:flex;">
+      <div style="width:36px;height:36px;border-radius:50%;background-color:var(--cp-tint-primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:white;border:2px solid var(--cp-bg-canvas);z-index:3;">A</div>
+      <div style="width:36px;height:36px;border-radius:50%;background-color:var(--cp-status-success);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:white;border:2px solid var(--cp-bg-canvas);margin-left:-10px;z-index:2;">B</div>
+      <div style="width:36px;height:36px;border-radius:50%;background-color:var(--cp-status-warning);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:white;border:2px solid var(--cp-bg-canvas);margin-left:-10px;z-index:1;">+3</div>
+    </div>
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Stack</span>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-avatar', type: 'class', description: 'Avatar base circular', values: '—' },
+    { name: 'cp-avatar--sm', type: 'modifier', description: 'Tamaño small: 32px', values: '—' },
+    { name: 'cp-avatar--md', type: 'modifier', description: 'Tamaño medium (default): 40px', values: '—' },
+    { name: 'cp-avatar--lg', type: 'modifier', description: 'Tamaño large: 52px', values: '—' },
+    { name: 'cp-avatar--xl', type: 'modifier', description: 'Tamaño extra large: 64px', values: '—' },
+    { name: 'cp-avatar__initials', type: 'class', description: 'Iniciales centradas en el avatar', values: '—' },
+  ]} />
+</DocsLayout>

@@ -1,0 +1,41 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Select" currentPath="/components/select">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Select</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Selector nativo estilizado con tokens semánticos. Para casos avanzados (búsqueda, opciones custom) usar el select customizado con <code>data-cp-select</code>.</p>
+
+  <ComponentPreview title="Select" variants={[
+    {
+      label: "Nativo estilizado",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 320px;">
+  <div>
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">País</label>
+    <select style="width:100%;height:44px;padding:0 12px;border-radius:var(--cp-radius-input);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);color:var(--cp-label-primary);font-size:max(1rem, 16px);cursor:pointer;appearance:auto;">
+      <option value="">Seleccioná un país</option>
+      <option value="ar">Argentina</option>
+      <option value="cl">Chile</option>
+      <option value="uy">Uruguay</option>
+      <option value="br">Brasil</option>
+    </select>
+  </div>
+  <div>
+    <label style="display:block;font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);margin-bottom:4px;">Rol</label>
+    <select style="width:100%;height:44px;padding:0 12px;border-radius:var(--cp-radius-input);border:1px solid var(--cp-separator-default);background-color:var(--cp-bg-surface);color:var(--cp-label-primary);font-size:max(1rem, 16px);cursor:pointer;appearance:auto;opacity:0.4;" disabled>
+      <option>Admin (deshabilitado)</option>
+    </select>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-select', type: 'class', description: 'Select nativo estilizado con tokens semánticos', values: '—' },
+    { name: 'data-cp-select', type: 'attribute', description: 'Activa el select customizado con soporte de teclado y aria', values: '—' },
+    { name: 'height: 44px', type: 'css', description: 'Altura mínima táctil requerida por HIG', values: '—' },
+    { name: 'font-size: max(1rem, 16px)', type: 'css', description: 'Evita zoom automático en Safari iOS', values: '—' },
+    { name: 'disabled', type: 'attribute', description: 'Deshabilita el select (opacity 0.4, pointer-events none)', values: '—' },
+  ]} />
+</DocsLayout>

@@ -1,0 +1,55 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Table" currentPath="/components/table">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Table</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Tabla de datos con encabezados semánticos, filas hover y soporte para badges y acciones inline.</p>
+
+  <ComponentPreview title="Tabla" variants={[
+    {
+      label: "Tabla con estados y acciones",
+      html: `<div style="padding: 24px; overflow-x: auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
+    <thead>
+      <tr style="border-bottom:1px solid var(--cp-separator-default);">
+        <th style="text-align:left;padding:8px 12px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--cp-label-tertiary);">Nombre</th>
+        <th style="text-align:left;padding:8px 12px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--cp-label-tertiary);">Email</th>
+        <th style="text-align:left;padding:8px 12px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--cp-label-tertiary);">Estado</th>
+        <th style="text-align:right;padding:8px 12px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--cp-label-tertiary);">Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--cp-separator-default);">
+        <td style="padding:12px;color:var(--cp-label-primary);font-weight:500;">Ana García</td>
+        <td style="padding:12px;color:var(--cp-label-secondary);">ana@empresa.com</td>
+        <td style="padding:12px;"><span class="cp-badge cp-badge--success cp-badge--sm">Activo</span></td>
+        <td style="padding:12px;text-align:right;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Editar</button></td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--cp-separator-default);">
+        <td style="padding:12px;color:var(--cp-label-primary);font-weight:500;">Carlos López</td>
+        <td style="padding:12px;color:var(--cp-label-secondary);">carlos@empresa.com</td>
+        <td style="padding:12px;"><span class="cp-badge cp-badge--warning cp-badge--sm">Pendiente</span></td>
+        <td style="padding:12px;text-align:right;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Editar</button></td>
+      </tr>
+      <tr>
+        <td style="padding:12px;color:var(--cp-label-primary);font-weight:500;">María Rodríguez</td>
+        <td style="padding:12px;color:var(--cp-label-secondary);">maria@empresa.com</td>
+        <td style="padding:12px;"><span class="cp-badge cp-badge--danger cp-badge--sm">Inactivo</span></td>
+        <td style="padding:12px;text-align:right;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Editar</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-table', type: 'class', description: 'Tabla base con hover rows y estilos semánticos', values: '—' },
+    { name: 'thead / tbody', type: 'element', description: 'Usar siempre para accesibilidad y estilos correctos', values: '—' },
+    { name: 'th', type: 'element', description: 'Encabezado de columna: uppercase, letter-spacing, color tertiary', values: '—' },
+    { name: 'cp-badge (en celda)', type: 'class', description: 'Combiná con cp-badge para mostrar estados en celdas', values: '—' },
+    { name: 'cp-btn--ghost cp-btn--sm', type: 'modifier', description: 'Botón de acción inline discreta para filas de tabla', values: '—' },
+  ]} />
+</DocsLayout>

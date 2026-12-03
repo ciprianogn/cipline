@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Empty State" currentPath="/components/empty-state">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Empty State</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Estado vacío centrado con ícono, título, descripción y llamada a la acción. Usado cuando no hay datos para mostrar.</p>
+
+  <ComponentPreview title="Empty State" variants={[
+    {
+      label: "Sin datos",
+      html: `<div style="padding: 32px; display: flex; justify-content: center;">
+  <div style="max-width:300px;text-align:center;padding:40px 24px;">
+    <div style="width:60px;height:60px;border-radius:50%;background-color:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="1.5" stroke-linecap="round"><path d="M13 2a11 11 0 100 22A11 11 0 0013 2z"/><path d="M13 9v4M13 17h.01"/></svg>
+    </div>
+    <h3 style="font-size:1rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:8px;">No hay datos aún</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);line-height:1.5;margin-bottom:20px;">Comenzá agregando tu primer elemento para ver los datos acá.</p>
+    <button class="cp-btn cp-btn--primary cp-btn--sm">Crear elemento</button>
+  </div>
+</div>`
+    },
+    {
+      label: "Sin resultados de búsqueda",
+      html: `<div style="padding: 32px; display: flex; justify-content: center;">
+  <div style="max-width:300px;text-align:center;padding:40px 24px;">
+    <div style="width:60px;height:60px;border-radius:50%;background-color:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--cp-label-tertiary)" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+    </div>
+    <h3 style="font-size:1rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:8px;">Sin resultados</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);line-height:1.5;margin-bottom:20px;">No encontramos nada con tu búsqueda actual.</p>
+    <button class="cp-btn cp-btn--outline cp-btn--sm">Limpiar filtros</button>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-empty-state', type: 'class', description: 'Contenedor centrado del estado vacío', values: '—' },
+    { name: 'ícono circular', type: 'pattern', description: 'Ícono SVG dentro de un contenedor circular con fondo surface-secondary', values: '—' },
+    { name: 'h3 (título)', type: 'element', description: 'Título breve y descriptivo del estado vacío', values: 'string' },
+    { name: 'p (descripción)', type: 'element', description: 'Texto de apoyo que orienta la acción al usuario', values: 'string' },
+    { name: 'cp-btn--primary / cp-btn--outline', type: 'modifier', description: 'CTA principal o secundario según el contexto del estado vacío', values: 'primary | outline' },
+  ]} />
+</DocsLayout>

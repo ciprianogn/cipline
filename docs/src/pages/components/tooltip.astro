@@ -1,0 +1,48 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Tooltip" currentPath="/components/tooltip">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Tooltip</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Etiqueta flotante contextual activada con hover o foco. Inicializado automáticamente por CP.autoInit() al detectar el atributo data-cp-tooltip.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Tooltips en botones y links",
+      html: `<div style="padding: 48px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: center;">
+  <button class="cp-btn cp-btn--outline" data-cp-tooltip="Este es un tooltip informativo">
+    Hover aquí
+  </button>
+  <button class="cp-btn cp-btn--ghost" data-cp-tooltip="Acción peligrosa — pensalo dos veces">
+    Con advertencia
+  </button>
+  <a href="#" data-cp-tooltip="Ir a la documentación de Tokens" style="color:var(--cp-tint-primary);font-size:0.875rem;text-decoration:none;border-bottom:1px dashed var(--cp-tint-primary);">
+    Link con tooltip
+  </a>
+</div>`
+    },
+    {
+      label: "Tooltip en iconos",
+      html: `<div style="padding: 48px; display: flex; gap: 16px; justify-content: center; align-items: center;">
+  <button data-cp-tooltip="Editar" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--cp-radius-btn);border:1px solid var(--cp-separator-default);background:transparent;color:var(--cp-label-secondary);cursor:pointer;">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M11 2l2 2-8 8H3v-2l8-8z"/></svg>
+  </button>
+  <button data-cp-tooltip="Compartir" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--cp-radius-btn);border:1px solid var(--cp-separator-default);background:transparent;color:var(--cp-label-secondary);cursor:pointer;">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="3" cy="7.5" r="1.5"/><path d="M10.5 3.75L4.5 7M10.5 11.25L4.5 8"/></svg>
+  </button>
+  <button data-cp-tooltip="Eliminar (irreversible)" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--cp-radius-btn);border:1px solid var(--cp-separator-default);background:transparent;color:var(--cp-status-error);cursor:pointer;">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3 6 4 13 11 13 12 6"/><path d="M1 6h13M6 6V3h3v3"/></svg>
+  </button>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'data-cp-tooltip="texto"', type: 'attribute', description: 'Texto del tooltip (inicializado por CP.autoInit())', values: 'string' },
+    { name: 'data-hs-tooltip="texto"', type: 'attribute', description: 'Alias de compatibilidad Preline', values: 'string' },
+    { name: 'data-cp-tooltip-placement', type: 'attribute', description: 'Posición del tooltip respecto al trigger', values: 'top | bottom | left | right' },
+    { name: 'CP.autoInit()', type: 'js', description: 'Inicializa automáticamente todos los tooltips del documento', values: '—' },
+    { name: 'cp:show / cp:hide', type: 'event', description: 'Disparados en el elemento trigger al mostrar/ocultar', values: 'CustomEvent' },
+  ]} />
+</DocsLayout>

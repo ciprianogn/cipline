@@ -1,0 +1,41 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Toast" currentPath="/components/toast">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Toast</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Notificaciones temporales invocadas por JavaScript.</p>
+
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4 mt-8">Demo interactivo</h2>
+  <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] overflow-hidden mb-8">
+    <div class="px-4 py-2 border-b border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface-secondary)]">
+      <span class="text-sm font-medium text-[var(--cp-label-secondary)]">Tipos de Toast</span>
+    </div>
+    <div class="p-6 bg-[var(--cp-bg-canvas)] flex flex-wrap gap-3">
+      <button class="cp-btn cp-btn--secondary cp-btn--sm" onclick="window.CP?.toast({ message: 'Guardado exitosamente', type: 'success' })">Success</button>
+      <button class="cp-btn cp-btn--secondary cp-btn--sm" onclick="window.CP?.toast({ message: 'Atención: cambios sin guardar', type: 'warning' })">Warning</button>
+      <button class="cp-btn cp-btn--secondary cp-btn--sm" onclick="window.CP?.toast({ message: 'Error al procesar solicitud', type: 'danger' })">Error</button>
+      <button class="cp-btn cp-btn--secondary cp-btn--sm" onclick="window.CP?.toast({ message: 'Nueva versión disponible', type: 'info' })">Info</button>
+    </div>
+  </div>
+
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4">Uso</h2>
+  <div class="rounded-[var(--cp-radius-card)] overflow-hidden border border-[var(--cp-separator-default)] bg-[#0d1117] mb-8">
+    <pre class="p-4 text-sm text-[#e6edf3] font-mono overflow-x-auto"><code>// Importar el runtime
+import { CP } from '@cipline/core';
+
+// Invocar un toast
+CP.toast({ message: 'Guardado', type: 'success' });
+CP.toast({ message: 'Error crítico', type: 'danger', duration: 6000 });
+CP.toast({ message: 'Info', type: 'info', duration: 0 }); // persiste hasta cerrar</code></pre>
+  </div>
+
+  <ApiTable rows={[
+    { name: 'CP.toast(options)', type: 'class', description: 'Muestra un toast. Opciones: message, type, duration', values: '—' },
+    { name: 'message', type: 'attribute', description: 'Texto del toast', values: 'string' },
+    { name: 'type', type: 'variant', description: 'Estilo visual del toast', values: 'success | warning | danger | info' },
+    { name: 'duration', type: 'attribute', description: 'Duración en ms (0 = persiste)', values: 'number (default: 4000)' },
+    { name: 'cp:open', type: 'attribute', description: 'Evento emitido cuando aparece el toast', values: '—' },
+    { name: 'cp:close', type: 'attribute', description: 'Evento emitido cuando desaparece', values: '—' },
+  ]} />
+</DocsLayout>

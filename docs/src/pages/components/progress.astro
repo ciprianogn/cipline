@@ -1,0 +1,72 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Progress" currentPath="/components/progress">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Progress</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Barra de progreso para indicar avance en tareas o carga de archivos. Soporta valor fijo e indeterminado.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Estados de progreso",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 400px;">
+  <div>
+    <label style="font-size:0.875rem;color:var(--cp-label-secondary);display:block;margin-bottom:6px;">Cargando...</label>
+    <div style="height:4px;border-radius:2px;background-color:var(--cp-bg-surface-secondary);overflow:hidden;">
+      <div style="height:100%;width:40%;background-color:var(--cp-tint-primary);border-radius:2px;animation:cp-progress-indeterminate 1.5s ease-in-out infinite;"></div>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+      <label style="font-size:0.875rem;color:var(--cp-label-secondary);">Subiendo archivo</label>
+      <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">65%</span>
+    </div>
+    <div style="height:6px;border-radius:3px;background-color:var(--cp-bg-surface-secondary);overflow:hidden;">
+      <div style="height:100%;width:65%;background-color:var(--cp-tint-primary);border-radius:3px;transition:width 300ms ease;"></div>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+      <label style="font-size:0.875rem;color:var(--cp-label-secondary);">Completado</label>
+      <span style="font-size:0.875rem;font-weight:500;color:var(--cp-status-success);">100%</span>
+    </div>
+    <div style="height:6px;border-radius:3px;background-color:var(--cp-bg-surface-secondary);overflow:hidden;">
+      <div style="height:100%;width:100%;background-color:var(--cp-status-success);border-radius:3px;"></div>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes cp-progress-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+</style>`
+    },
+    {
+      label: "Multi-paso",
+      html: `<div style="padding: 24px; max-width: 400px;">
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+    <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Paso 2 de 4</span>
+    <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">50%</span>
+  </div>
+  <div style="height:8px;border-radius:4px;background-color:var(--cp-bg-surface-secondary);overflow:hidden;">
+    <div style="height:100%;width:50%;background:linear-gradient(90deg,var(--cp-tint-primary),var(--cp-tint-primary-hover,var(--cp-tint-primary)));border-radius:4px;transition:width 300ms ease;"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px;">
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Datos personales</span>
+    <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">Confirmación</span>
+  </div>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'cp-progress', type: 'class', description: 'Barra de progreso base (contenedor)', values: '—' },
+    { name: 'cp-progress__bar', type: 'class', description: 'Relleno de la barra (width en %)', values: '0% – 100%' },
+    { name: 'width', type: 'css property', description: 'Porcentaje de avance del progreso', values: '0% – 100%' },
+    { name: 'animation: cp-progress-indeterminate', type: 'css', description: 'Animación de barrido para estado indeterminado', values: '1.5s ease-in-out infinite' },
+    { name: 'transition: width', type: 'css', description: 'Transición suave al actualizar el porcentaje', values: '300ms ease' },
+    { name: 'var(--cp-status-success)', type: 'token', description: 'Color de barra en estado completado (100%)', values: 'token semántico' },
+  ]} />
+</DocsLayout>

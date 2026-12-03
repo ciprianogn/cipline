@@ -1,0 +1,71 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Checkbox" currentPath="/components/checkbox">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Checkbox</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Casilla de verificación para selección múltiple. Usa accent-color para adoptar el token de acento del tema.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Estados del checkbox",
+      html: `<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+    <input type="checkbox" id="cb1" checked
+      style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;border-radius:4px;" />
+    <span style="font-size:0.875rem;color:var(--cp-label-primary);">Términos y condiciones (marcado)</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+    <input type="checkbox" id="cb2"
+      style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;border-radius:4px;" />
+    <span style="font-size:0.875rem;color:var(--cp-label-primary);">Recibir newsletter</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer;opacity:0.5;">
+    <input type="checkbox" id="cb3" disabled
+      style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:not-allowed;border-radius:4px;" />
+    <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Opción deshabilitada</span>
+  </label>
+</div>`
+    },
+    {
+      label: "Lista de opciones",
+      html: `<div style="padding: 24px;">
+  <fieldset style="border:1px solid var(--cp-separator-default);border-radius:var(--cp-radius-card);padding:16px;margin:0;">
+    <legend style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);padding:0 8px;">Notificaciones</legend>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <div>
+          <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);display:block;">Email</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Avisos por correo electrónico</span>
+        </div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <div>
+          <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);display:block;">Push</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Notificaciones en el navegador</span>
+        </div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--cp-tint-primary);cursor:pointer;" />
+        <div>
+          <span style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);display:block;">SMS</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Mensajes de texto al celular</span>
+        </div>
+      </label>
+    </div>
+  </fieldset>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'accent-color', type: 'css property', description: 'Color del checkmark usando el token de acento del tema', values: 'var(--cp-tint-primary)' },
+    { name: 'checked', type: 'attribute', description: 'Estado inicial marcado del checkbox', values: 'boolean' },
+    { name: 'disabled', type: 'attribute', description: 'Checkbox no interactivo', values: 'boolean' },
+    { name: 'cp-checkbox', type: 'class', description: 'Clase base del componente checkbox', values: '—' },
+    { name: 'for / id', type: 'attribute', description: 'Vincula label con input para área de click ampliada', values: 'string coincidente' },
+  ]} />
+</DocsLayout>

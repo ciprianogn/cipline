@@ -1,0 +1,68 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import ApiTable from '../../components/ApiTable.astro';
+---
+<DocsLayout title="Breadcrumbs" currentPath="/components/breadcrumbs">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Breadcrumbs</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Navegación de migas de pan. Muestra la jerarquía de páginas y permite volver a niveles anteriores.</p>
+
+  <ComponentPreview title="Variantes" variants={[
+    {
+      label: "Breadcrumb simple",
+      html: `<div style="padding: 24px;">
+  <nav aria-label="Breadcrumb">
+    <ol style="display:flex;align-items:center;gap:4px;list-style:none;padding:0;margin:0;font-size:0.875rem;">
+      <li>
+        <a href="#" style="color:var(--cp-label-secondary);text-decoration:none;">Inicio</a>
+      </li>
+      <li style="color:var(--cp-label-tertiary);" aria-hidden="true">/</li>
+      <li>
+        <a href="#" style="color:var(--cp-label-secondary);text-decoration:none;">Componentes</a>
+      </li>
+      <li style="color:var(--cp-label-tertiary);" aria-hidden="true">/</li>
+      <li aria-current="page">
+        <span style="color:var(--cp-label-primary);font-weight:500;">Breadcrumbs</span>
+      </li>
+    </ol>
+  </nav>
+</div>`
+    },
+    {
+      label: "Con icono home",
+      html: `<div style="padding: 24px;">
+  <nav aria-label="Breadcrumb">
+    <ol style="display:flex;align-items:center;gap:4px;list-style:none;padding:0;margin:0;font-size:0.875rem;">
+      <li>
+        <a href="#" style="color:var(--cp-label-secondary);text-decoration:none;display:flex;align-items:center;gap:4px;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l6-5 6 5v7H9V9H5v4H1V6z"/></svg>
+          Inicio
+        </a>
+      </li>
+      <li style="color:var(--cp-label-tertiary);" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2l4 4-4 4"/></svg>
+      </li>
+      <li>
+        <a href="#" style="color:var(--cp-label-secondary);text-decoration:none;">Componentes</a>
+      </li>
+      <li style="color:var(--cp-label-tertiary);" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2l4 4-4 4"/></svg>
+      </li>
+      <li aria-current="page">
+        <span style="color:var(--cp-label-primary);font-weight:500;">Navegación</span>
+      </li>
+    </ol>
+  </nav>
+</div>`
+    }
+  ]} />
+
+  <ApiTable rows={[
+    { name: 'aria-label="Breadcrumb"', type: 'attribute', description: 'Identifica la navegación de breadcrumb para screen readers', values: 'string' },
+    { name: 'aria-current="page"', type: 'attribute', description: 'Marca el ítem actual activo', values: 'page' },
+    { name: 'aria-hidden="true"', type: 'attribute', description: 'Oculta los separadores de los lectores de pantalla', values: 'true' },
+    { name: 'cp-breadcrumbs', type: 'class', description: 'Contenedor del breadcrumb con flex horizontal', values: '—' },
+    { name: 'cp-breadcrumbs__item', type: 'class', description: 'Ítem individual del breadcrumb', values: '—' },
+    { name: 'cp-breadcrumbs__separator', type: 'class', description: 'Separador entre ítems (/ o chevron)', values: '—' },
+  ]} />
+</DocsLayout>
