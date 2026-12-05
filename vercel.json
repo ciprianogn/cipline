@@ -1,0 +1,12 @@
+{
+  "buildCommand": "pnpm --filter cipline-docs build",
+  "outputDirectory": "docs/dist",
+  "installCommand": "pnpm install",
+  "framework": null,
+  "git": {
+    "deploymentEnabled": {
+      "feat/templates-figma": true,
+      "main": true
+    }
+  }
+}
