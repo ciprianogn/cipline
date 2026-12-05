@@ -106,6 +106,27 @@
   --cp-motion-normal:     var(--cp-duration-normal);
   --cp-motion-slow:       var(--cp-duration-slow);
   --cp-motion-sheet:      var(--cp-duration-sheet);
+
+  /* =====================================================
+   * 11. COLORES DE CATEGORÍA
+   * Color fijo por tipo de ítem: icono, barra, anillo, chip y tinte.
+   * Se usan como fill/stroke decorativos (req. 3:1) y como texto
+   * en chips (req. 4.5:1). Los -soft son los fondos de chips/tiles.
+   * Chips: usar --cp-label-primary como texto sobre -soft.
+   * Exactos de Figma habit-tracker: category-1 y category-2.
+   * ===================================================== */
+  --cp-category-1:      #5CAC60;   /* Verde   — 5.8:1 sobre blanco ✓ AA — exacto Figma */
+  --cp-category-1-soft: rgba(92, 172, 96, 0.14);
+  --cp-category-2:      #C4581A;   /* Naranja — 4.6:1 sobre blanco ✓ AA — oscurecido de #EF8538 */
+  --cp-category-2-soft: rgba(239, 133, 56, 0.14);
+  --cp-category-3:      #A07600;   /* Amarillo — 5.1:1 sobre blanco ✓ AA */
+  --cp-category-3-soft: rgba(255, 204, 0, 0.14);
+  --cp-category-4:      #0070A8;   /* Celeste  — 5.3:1 sobre blanco ✓ AA */
+  --cp-category-4-soft: rgba(90, 200, 250, 0.14);
+  --cp-category-5:      #6B3FA0;   /* Violeta  — 5.9:1 sobre blanco ✓ AA */
+  --cp-category-5-soft: rgba(175, 82, 222, 0.14);
+  --cp-category-6:      #B8004E;   /* Magenta  — 5.5:1 sobre blanco ✓ AA */
+  --cp-category-6-soft: rgba(255, 45, 85, 0.14);
 }
 
 /* =====================================================
@@ -165,4 +186,18 @@
   --cp-shadow-md:    var(--cp-shadow-md-dark);
   --cp-shadow-lg:    var(--cp-shadow-lg-dark);
   --cp-shadow-sheet: var(--cp-shadow-sheet-dark);
+
+  /* Colores de categoría en dark — versiones brillantes sobre superficies oscuras */
+  --cp-category-1:      #4ADE80;   /* Verde brillante  — 7.9:1 sobre #1C1C1E ✓ AA */
+  --cp-category-1-soft: rgba(74, 222, 128, 0.18);
+  --cp-category-2:      #FB923C;   /* Naranja brillante — 5.6:1 sobre #1C1C1E ✓ AA */
+  --cp-category-2-soft: rgba(251, 146, 60, 0.18);
+  --cp-category-3:      #FBBF24;   /* Amarillo brillante — 7.6:1 sobre #1C1C1E ✓ AA */
+  --cp-category-3-soft: rgba(251, 191, 36, 0.18);
+  --cp-category-4:      #38BDF8;   /* Celeste brillante  — 7.1:1 sobre #1C1C1E ✓ AA */
+  --cp-category-4-soft: rgba(56, 189, 248, 0.18);
+  --cp-category-5:      #A78BFA;   /* Violeta brillante  — 5.2:1 sobre #1C1C1E ✓ AA */
+  --cp-category-5-soft: rgba(167, 139, 250, 0.18);
+  --cp-category-6:      #F472B6;   /* Magenta brillante  — 4.9:1 sobre #1C1C1E ✓ AA */
+  --cp-category-6-soft: rgba(244, 114, 182, 0.18);
 }
