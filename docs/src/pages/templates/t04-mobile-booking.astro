@@ -1,0 +1,79 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T4 · Mobile Booking" currentPath="/templates/t04-mobile-booking">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T4 · Mobile Booking</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Flujo de reserva con selector de fecha, horarios y resumen del pedido.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 8px;">
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">← Volver</button>
+    <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0;flex:1;text-align:center;">Elegí tu horario</h2>
+    <div style="width:60px;"></div>
+  </div>
+  <div style="padding:8px 16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">‹</button>
+      <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Diciembre 2026</span>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+    </div>
+    <div class="cp-date-strip">
+      <div class="cp-date-strip__scroll">
+        <div class="cp-date-strip__day"><span>L</span><span>3</span></div>
+        <div class="cp-date-strip__day cp-date-strip__day--today"><span>M</span><span>4</span></div>
+        <div class="cp-date-strip__day cp-date-strip__day--selected"><span>X</span><span>5</span></div>
+        <div class="cp-date-strip__day"><span>J</span><span>6</span></div>
+        <div class="cp-date-strip__day"><span>V</span><span>7</span></div>
+        <div class="cp-date-strip__day"><span>S</span><span>8</span></div>
+        <div class="cp-date-strip__day"><span>D</span><span>9</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:12px 16px;flex:1;overflow-y:auto;">
+    <p style="font-size:0.8rem;font-weight:600;color:var(--cp-label-secondary);margin:0 0 8px;">Mañana</p>
+    <div class="cp-slot-picker" style="margin-bottom:16px;">
+      <div class="cp-slot-picker__grid">
+        <div class="cp-slot-picker__slot cp-slot-picker__slot--selected">08:00</div>
+        <div class="cp-slot-picker__slot">09:00</div>
+        <div class="cp-slot-picker__slot">10:00</div>
+        <div class="cp-slot-picker__slot">11:00</div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;font-weight:600;color:var(--cp-label-secondary);margin:0 0 8px;">Tarde</p>
+    <div class="cp-slot-picker" style="margin-bottom:20px;">
+      <div class="cp-slot-picker__grid">
+        <div class="cp-slot-picker__slot">14:00</div>
+        <div class="cp-slot-picker__slot">15:30</div>
+        <div class="cp-slot-picker__slot">17:00</div>
+        <div class="cp-slot-picker__slot">18:30</div>
+      </div>
+    </div>
+    <div class="cp-card cp-card--elevated" style="padding:16px;">
+      <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Resumen</p>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.85rem;color:var(--cp-label-secondary);">Clase</span>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Yoga matutino</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.85rem;color:var(--cp-label-secondary);">Fecha</span>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Mié 5 dic</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.85rem;color:var(--cp-label-secondary);">Horario</span>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">08:00 hs</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--cp-separator-default);">
+        <span style="font-size:0.9rem;font-weight:700;color:var(--cp-label-primary);">Total</span>
+        <span style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);">$2.500</span>
+      </div>
+    </div>
+  </div>
+  <div style="padding:12px 16px;border-top:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);">
+    <button class="cp-btn cp-btn--primary" style="width:100%;">Confirmar reserva</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

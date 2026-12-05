@@ -1,0 +1,64 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T1 · Mobile Home" currentPath="/templates/t01-mobile-home">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T1 · Mobile Home</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Pantalla principal móvil con anillos de actividad, stats del día y listado de hábitos.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 0;background:var(--cp-bg-canvas);text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:16px 20px 8px;">
+    <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin:0;">Viernes 5 dic</p>
+    <h2 style="font-size:1.25rem;font-weight:700;color:var(--cp-label-primary);margin:2px 0 0;">Buenos días, Nahuel</h2>
+  </div>
+  <div style="display:flex;justify-content:center;padding:8px 20px 16px;">
+    <div class="cp-activity-rings" style="--ring1-pct:75;--ring2-pct:50;--ring3-pct:90;">
+      <div class="cp-activity-rings__ring cp-activity-rings__ring--1"></div>
+      <div class="cp-activity-rings__ring cp-activity-rings__ring--2"></div>
+      <div class="cp-activity-rings__ring cp-activity-rings__ring--3"></div>
+      <div class="cp-activity-rings__label">
+        <span style="font-size:1.25rem;font-weight:700;color:var(--cp-label-primary);">72%</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">general</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;padding:0 16px 16px;">
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-1);flex:1;">
+      <span class="cp-stat__value">420</span>
+      <span class="cp-stat__unit">kcal</span>
+      <span class="cp-stat__label">Movido</span>
+    </div>
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-2);flex:1;">
+      <span class="cp-stat__value">15</span>
+      <span class="cp-stat__unit">min</span>
+      <span class="cp-stat__label">Ejercicio</span>
+    </div>
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-3);flex:1;">
+      <span class="cp-stat__value">11</span>
+      <span class="cp-stat__unit">h</span>
+      <span class="cp-stat__label">De pie</span>
+    </div>
+  </div>
+  <div style="padding:0 16px;flex:1;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:8px;">Hábitos de hoy</p>
+    <div class="cp-category-row" style="--cat:var(--cp-category-1);margin-bottom:6px;"><span>🏃 Correr 30 min</span></div>
+    <div class="cp-category-row" style="--cat:var(--cp-category-2);margin-bottom:6px;"><span>💧 Tomar 2L de agua</span></div>
+    <div class="cp-category-row" style="--cat:var(--cp-category-3);margin-bottom:6px;"><span>📚 Leer 20 páginas</span></div>
+    <div class="cp-category-row" style="--cat:var(--cp-category-4);margin-bottom:6px;"><span>🧘 Meditar 10 min</span></div>
+    <div class="cp-category-row" style="--cat:var(--cp-category-5);"><span>🥗 Comer saludable</span></div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item" href="#"><span>📅</span><span>Agenda</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

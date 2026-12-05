@@ -1,0 +1,98 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T10 · Mobile Settings" currentPath="/templates/t10-mobile-settings">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T10 · Mobile Settings</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Pantalla de configuración agrupada por secciones con navegación de regreso.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="display:flex;align-items:center;padding:8px 16px 12px;border-bottom:1px solid var(--cp-separator-default);">
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">← Volver</button>
+    <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0;flex:1;text-align:center;">Ajustes</h2>
+    <div style="width:60px;"></div>
+  </div>
+  <div style="padding:16px;display:flex;align-items:center;gap:12px;background:var(--cp-bg-surface);">
+    <div class="cp-avatar" style="width:50px;height:50px;font-size:1.2rem;">N</div>
+    <div style="flex:1;">
+      <p style="font-size:0.95rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Nahuel Gorosito</p>
+      <p style="font-size:0.75rem;color:var(--cp-label-secondary);margin:0;">nahuel@email.com</p>
+    </div>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Editar</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 8px;">Cuenta</p>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>👤</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Información personal</span>
+        </div>
+        <span style="color:var(--cp-label-tertiary);">›</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>💳</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Métodos de pago</span>
+        </div>
+        <span style="color:var(--cp-label-tertiary);">›</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>🔒</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Contraseña</span>
+        </div>
+        <span style="color:var(--cp-label-tertiary);">›</span>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 8px;">Preferencias</p>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>🌙</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Modo oscuro</span>
+        </div>
+        <div style="width:36px;height:20px;background:var(--cp-tint-primary);border-radius:10px;position:relative;"><div style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--cp-bg-canvas);"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>🌐</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Idioma</span>
+        </div>
+        <span style="font-size:0.8rem;color:var(--cp-label-tertiary);">Español ›</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>📍</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Ubicación</span>
+        </div>
+        <div style="width:36px;height:20px;background:var(--cp-bg-surface-secondary);border-radius:10px;position:relative;"><div style="position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--cp-bg-canvas);"></div></div>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 8px;">Privacidad</p>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>👁</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Perfil público</span>
+        </div>
+        <div style="width:36px;height:20px;background:var(--cp-tint-primary);border-radius:10px;position:relative;"><div style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--cp-bg-canvas);"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>📊</span>
+          <span style="font-size:0.85rem;color:var(--cp-label-primary);">Compartir estadísticas</span>
+        </div>
+        <div style="width:36px;height:20px;background:var(--cp-bg-surface-secondary);border-radius:10px;position:relative;"><div style="position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--cp-bg-canvas);"></div></div>
+      </div>
+    </div>
+    <button class="cp-btn" style="width:100%;background:transparent;border:1px solid var(--cp-status-danger);color:var(--cp-status-danger);border-radius:var(--cp-radius-btn);padding:10px;">Cerrar sesión</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

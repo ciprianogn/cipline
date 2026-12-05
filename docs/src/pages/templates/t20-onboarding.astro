@@ -1,0 +1,53 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T20 · Onboarding Flow" currentPath="/templates/t20-onboarding">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T20 · Onboarding Flow</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Flujo de onboarding con progress bar, mood picker y selección de intereses.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 0;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:16px 20px 8px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Paso 2 de 4</span>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm" style="font-size:0.75rem;">Omitir</button>
+    </div>
+    <div class="cp-progress" style="margin-bottom:0;">
+      <div class="cp-progress__bar" style="width:50%;"></div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 24px 0;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--cp-tint-soft);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+      <span style="font-size:2.5rem;">🧘</span>
+    </div>
+    <h2 style="font-size:1.3rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 8px;">Contanos sobre vos</h2>
+    <p style="font-size:0.85rem;color:var(--cp-label-secondary);margin:0 0 28px;line-height:1.5;">¿Cómo te sentís con tu rutina de actividad física hoy?</p>
+    <div class="cp-mood-picker" style="margin-bottom:28px;width:100%;">
+      <div class="cp-mood-picker__option">😴<span style="font-size:0.65rem;margin-top:2px;display:block;">Sin energía</span></div>
+      <div class="cp-mood-picker__option">😕<span style="font-size:0.65rem;margin-top:2px;display:block;">Regular</span></div>
+      <div class="cp-mood-picker__option" style="outline:2px solid var(--cp-tint-primary);border-radius:12px;">😊<span style="font-size:0.65rem;margin-top:2px;display:block;color:var(--cp-tint-text);">Bien</span></div>
+      <div class="cp-mood-picker__option">😄<span style="font-size:0.65rem;margin-top:2px;display:block;">Muy bien</span></div>
+      <div class="cp-mood-picker__option">🔥<span style="font-size:0.65rem;margin-top:2px;display:block;">¡Excelente!</span></div>
+    </div>
+    <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 14px;align-self:flex-start;">¿Qué te interesa?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;width:100%;margin-bottom:28px;">
+      <button class="cp-btn cp-btn--primary cp-btn--sm">🧘 Yoga</button>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">🚴 Ciclismo</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">🏊 Natación</button>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">🥊 Box</button>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">🧗 Escalada</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">🏃 Running</button>
+    </div>
+  </div>
+  <div style="padding:16px 24px 32px;">
+    <button class="cp-btn cp-btn--primary" style="width:100%;margin-bottom:10px;">Continuar</button>
+    <button class="cp-btn cp-btn--ghost" style="width:100%;">← Anterior</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

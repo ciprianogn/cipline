@@ -1,0 +1,73 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T2 · Mobile Discover" currentPath="/templates/t02-mobile-discover">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T2 · Mobile Discover</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Pantalla de descubrimiento con búsqueda, filtros de categoría y cards recomendadas.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:12px 16px 8px;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 12px;">Descubrir</h2>
+    <div class="cp-search">
+      <input class="cp-search__input" type="text" placeholder="Buscar actividades, lugares…" />
+      <button class="cp-search__filter-btn">⚙</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;">
+    <button class="cp-btn cp-btn--primary cp-btn--sm">Todos</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Fitness</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Nutrición</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Bienestar</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Social</button>
+  </div>
+  <div style="padding:12px 16px;flex:1;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:10px;">Recomendados</p>
+    <div class="cp-card cp-card--media" style="margin-bottom:10px;">
+      <div style="height:100px;background:var(--cp-bg-surface-secondary);border-radius:var(--cp-radius-card) var(--cp-radius-card) 0 0;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:2rem;">🧘</span>
+      </div>
+      <div style="padding:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--success cp-badge--sm">Popular</span>
+        </div>
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Yoga matutino</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);margin:0;">con Ana García · 45 min</p>
+      </div>
+    </div>
+    <div class="cp-card cp-card--media" style="margin-bottom:16px;">
+      <div style="height:100px;background:var(--cp-bg-surface-secondary);border-radius:var(--cp-radius-card) var(--cp-radius-card) 0 0;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:2rem;">🚴</span>
+      </div>
+      <div style="padding:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--info cp-badge--sm">Nuevo</span>
+        </div>
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Ciclismo indoor</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);margin:0;">con Carlos Ruiz · 60 min</p>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:10px;">Cerca tuyo</p>
+    <div class="cp-card" style="padding:12px;display:flex;align-items:center;gap:12px;">
+      <span style="font-size:1.5rem;">📍</span>
+      <div>
+        <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Gimnasio Centro</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);margin:0;">350m · Abierto ahora</p>
+      </div>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item" href="#"><span>📅</span><span>Agenda</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

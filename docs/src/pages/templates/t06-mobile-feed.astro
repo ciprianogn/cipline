@@ -1,0 +1,79 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T6 · Mobile Feed" currentPath="/templates/t06-mobile-feed">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T6 · Mobile Feed / History</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Historial de actividad con filtros y timeline de eventos con badges de estado.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:12px 16px 8px;display:flex;align-items:center;justify-content:space-between;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0;">Historial</h2>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Filtrar</button>
+  </div>
+  <div style="display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none;">
+    <button class="cp-btn cp-btn--primary cp-btn--sm">Todas</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Completadas</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Canceladas</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Pendientes</button>
+  </div>
+  <div style="padding:0 16px;flex:1;overflow-y:auto;">
+    <p style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px;">Hoy</p>
+    <div style="position:relative;padding-left:24px;margin-bottom:16px;">
+      <div style="position:absolute;left:6px;top:0;bottom:-16px;width:2px;background:var(--cp-separator-opaque);"></div>
+      <div style="position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--cp-status-success);border:2px solid var(--cp-bg-canvas);"></div>
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Yoga matutino</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Completada</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Hoy · 08:00 hs · Ana García</p>
+      </div>
+      <div style="position:absolute;left:0;top:72px;width:14px;height:14px;border-radius:50%;background:var(--cp-status-warning);border:2px solid var(--cp-bg-canvas);"></div>
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Ciclismo indoor</span>
+          <span class="cp-badge cp-badge--warning cp-badge--sm">Pendiente</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Hoy · 18:30 hs · Carlos Ruiz</p>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px;">Ayer</p>
+    <div style="position:relative;padding-left:24px;margin-bottom:16px;">
+      <div style="position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--cp-status-success);border:2px solid var(--cp-bg-canvas);"></div>
+      <div style="position:absolute;left:6px;top:0;bottom:-16px;width:2px;background:var(--cp-separator-opaque);"></div>
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Pilates core</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Completada</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Ayer · 09:00 hs · Laura Méndez</p>
+      </div>
+      <div style="position:absolute;left:0;top:72px;width:14px;height:14px;border-radius:50%;background:var(--cp-status-danger);border:2px solid var(--cp-bg-canvas);"></div>
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Natación libre</span>
+          <span class="cp-badge cp-badge--danger cp-badge--sm">Cancelada</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Ayer · 17:00 hs · Club Náutico</p>
+      </div>
+    </div>
+    <div style="text-align:center;padding:8px 0 16px;">
+      <button class="cp-btn cp-btn--ghost" style="width:100%;">Ver más actividades</button>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>📋</span><span>Historial</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

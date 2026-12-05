@@ -1,0 +1,83 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T9 · Mobile Social" currentPath="/templates/t09-mobile-social">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T9 · Mobile Social / People</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Listado de anfitriones con búsqueda, ratings y botón de seguir.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:12px 16px 8px;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 12px;">Anfitriones</h2>
+    <div class="cp-search">
+      <input class="cp-search__input" type="text" placeholder="Buscar anfitriones…" />
+      <button class="cp-search__filter-btn">⚙</button>
+    </div>
+  </div>
+  <div style="padding:0 16px;flex:1;overflow-y:auto;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:8px 0 10px;">Top esta semana</p>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:8px;">
+      <div class="cp-avatar" style="width:44px;height:44px;">AG</div>
+      <div style="flex:1;">
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Ana García</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Yoga · Pilates</p>
+      </div>
+      <span class="cp-badge cp-badge--success cp-badge--sm">⭐ 4.9</span>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">Seguir</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:8px;">
+      <div class="cp-avatar" style="width:44px;height:44px;">CR</div>
+      <div style="flex:1;">
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Carlos Ruiz</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Ciclismo · HIIT</p>
+      </div>
+      <span class="cp-badge cp-badge--success cp-badge--sm">⭐ 4.8</span>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">Siguiendo</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:8px;">
+      <div class="cp-avatar" style="width:44px;height:44px;">LM</div>
+      <div style="flex:1;">
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Laura Méndez</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Pilates · Stretching</p>
+      </div>
+      <span class="cp-badge cp-badge--info cp-badge--sm">⭐ 4.7</span>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">Seguir</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:16px;">
+      <div class="cp-avatar" style="width:44px;height:44px;">MP</div>
+      <div style="flex:1;">
+        <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Marcos Pérez</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Natación · Acuático</p>
+      </div>
+      <span class="cp-badge cp-badge--info cp-badge--sm">⭐ 4.6</span>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">Seguir</button>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Sugeridos para vos</p>
+    <div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:80px;">
+        <div class="cp-avatar" style="width:52px;height:52px;">SL</div>
+        <p style="font-size:0.72rem;text-align:center;color:var(--cp-label-primary);margin:0;">Sofía L.</p>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">+</button>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:80px;">
+        <div class="cp-avatar" style="width:52px;height:52px;">JR</div>
+        <p style="font-size:0.72rem;text-align:center;color:var(--cp-label-primary);margin:0;">Jorge R.</p>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">+</button>
+      </div>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>👥</span><span>Gente</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

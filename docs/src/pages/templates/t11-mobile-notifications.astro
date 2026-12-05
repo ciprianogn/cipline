@@ -1,0 +1,84 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T11 · Mobile Notifications" currentPath="/templates/t11-mobile-notifications">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T11 · Mobile Notifications</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Listado de notificaciones agrupadas por fecha con avatares y badges.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 16px 12px;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0;">Notificaciones</h2>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Marcar todas</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 16px;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Hoy</p>
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--cp-tint-soft);border-radius:var(--cp-radius-card);margin-bottom:8px;position:relative;">
+      <div style="position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--cp-tint-primary);"></div>
+      <div class="cp-avatar" style="width:36px;height:36px;flex-shrink:0;">AG</div>
+      <div style="flex:1;">
+        <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0 0 2px;"><strong>Ana García</strong> confirmó tu reserva de Yoga matutino</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Hace 15 min</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Reserva</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--cp-tint-soft);border-radius:var(--cp-radius-card);margin-bottom:8px;position:relative;">
+      <div style="position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--cp-tint-primary);"></div>
+      <div class="cp-avatar" style="width:36px;height:36px;flex-shrink:0;">🔥</div>
+      <div style="flex:1;">
+        <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0 0 2px;">¡Completaste tu <strong>racha de 14 días</strong>! Seguí así.</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Hace 1 h</span>
+          <span class="cp-badge cp-badge--warning cp-badge--sm">Logro</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:16px;">
+      <div class="cp-avatar" style="width:36px;height:36px;flex-shrink:0;">CR</div>
+      <div style="flex:1;">
+        <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0 0 2px;"><strong>Carlos Ruiz</strong> agregó un nuevo horario para Ciclismo</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Hace 3 h</span>
+          <span class="cp-badge cp-badge--info cp-badge--sm">Novedad</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Ayer</p>
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:8px;">
+      <div class="cp-avatar" style="width:36px;height:36px;flex-shrink:0;">LM</div>
+      <div style="flex:1;">
+        <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0 0 2px;"><strong>Laura Méndez</strong> respondió tu reseña sobre Pilates</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Ayer · 18:30</span>
+          <span class="cp-badge cp-badge--sm">Reseña</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:16px;">
+      <div class="cp-avatar" style="width:36px;height:36px;flex-shrink:0;">💰</div>
+      <div style="flex:1;">
+        <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0 0 2px;">Se procesó tu pago de <strong>$2.500</strong> por Yoga matutino</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Ayer · 09:05</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Pago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>🔔</span><span>Notif.</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

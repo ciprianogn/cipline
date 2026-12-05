@@ -1,0 +1,103 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T14 · Desktop Analytics" currentPath="/templates/t14-desktop-analytics">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T14 · Desktop Analytics</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Dashboard analítico con KPIs, gráfico sparkline y métricas comparativas.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <header style="padding:14px 20px;border-bottom:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);display:flex;align-items:center;gap:12px;">
+    <span style="font-size:1rem;font-weight:800;color:var(--cp-tint-primary);">Cipline</span>
+    <span style="font-size:1rem;font-weight:600;color:var(--cp-label-primary);margin-left:8px;">Analytics</span>
+    <div style="display:flex;gap:8px;margin-left:auto;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">‹ Nov 2026</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">Dic 2026</button>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">Ene 2027 ›</button>
+    </div>
+  </header>
+  <main style="padding:20px;overflow-y:auto;flex:1;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-1);">
+        <span class="cp-stat__value">1.240</span>
+        <span class="cp-stat__label">Sesiones</span>
+        <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 18%</span>
+      </div>
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-2);">
+        <span class="cp-stat__value">$284k</span>
+        <span class="cp-stat__label">Ingresos</span>
+        <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 23%</span>
+      </div>
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-3);">
+        <span class="cp-stat__value">94%</span>
+        <span class="cp-stat__label">Satisfacción</span>
+        <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 2%</span>
+      </div>
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-4);">
+        <span class="cp-stat__value">342</span>
+        <span class="cp-stat__label">Nuevos usuarios</span>
+        <span class="cp-stat__delta" style="color:var(--cp-status-danger);">↓ 4%</span>
+      </div>
+    </div>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:20px;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Sesiones por día — Diciembre 2026</p>
+        <div style="display:flex;gap:6px;">
+          <button class="cp-btn cp-btn--ghost cp-btn--sm">Semana</button>
+          <button class="cp-btn cp-btn--primary cp-btn--sm">Mes</button>
+        </div>
+      </div>
+      <div style="height:280px;background:var(--cp-bg-surface-secondary);border-radius:8px;display:flex;align-items:flex-end;padding:16px 16px 0;gap:8px;overflow:hidden;">
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:60%;position:relative;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:75%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:50%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:90%;"></div>
+        <div style="flex:1;background:var(--cp-tint-primary);border-radius:4px 4px 0 0;height:100%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:70%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:55%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:80%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:45%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:65%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:72%;"></div>
+        <div style="flex:1;background:var(--cp-tint-soft);border-radius:4px 4px 0 0;height:88%;"></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:16px;">
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 12px;">Métricas clave</p>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--cp-separator-default);">
+          <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Tasa de retención</span>
+          <span style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);">78%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--cp-separator-default);">
+          <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Ticket promedio</span>
+          <span style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);">$2.290</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--cp-separator-default);">
+          <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Tiempo prom. sesión</span>
+          <span style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);">48 min</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;">
+          <span style="font-size:0.82rem;color:var(--cp-label-secondary);">NPS</span>
+          <span style="font-size:0.82rem;font-weight:600;color:var(--cp-status-success);">+72</span>
+        </div>
+      </div>
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 16px;align-self:flex-start;">Anillos del mes</p>
+        <div class="cp-activity-rings" style="--ring1-pct:94;--ring2-pct:78;--ring3-pct:85;">
+          <div class="cp-activity-rings__ring cp-activity-rings__ring--1"></div>
+          <div class="cp-activity-rings__ring cp-activity-rings__ring--2"></div>
+          <div class="cp-activity-rings__ring cp-activity-rings__ring--3"></div>
+          <div class="cp-activity-rings__label">
+            <span style="font-size:1.2rem;font-weight:700;color:var(--cp-label-primary);">86%</span>
+            <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">general</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>`
+  }]} />
+</DocsLayout>

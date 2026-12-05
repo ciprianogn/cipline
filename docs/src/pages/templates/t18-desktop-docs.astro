@@ -1,0 +1,62 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T18 · Desktop Docs" currentPath="/templates/t18-desktop-docs">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T18 · Desktop Docs / Content</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Layout de documentación con nav lateral, contenido central y tabla de contenidos.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;">
+  <aside style="width:200px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:16px 0;flex-shrink:0;overflow-y:auto;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 16px;margin:0 0 10px;">Documentación</p>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 16px;margin:12px 0 6px;">Primeros pasos</p>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Introducción</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;background:var(--cp-tint-soft);color:var(--cp-tint-text);font-weight:600;text-decoration:none;">Instalación</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Configuración</a>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 16px;margin:12px 0 6px;">Componentes</p>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Botones</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Cards</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Formularios</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Navegación</a>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 16px;margin:12px 0 6px;">Tokens</p>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Colores</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Tipografía</a>
+    <a style="display:block;padding:6px 16px;font-size:0.82rem;color:var(--cp-label-secondary);text-decoration:none;">Espaciado</a>
+  </aside>
+  <main style="flex:1;padding:28px 32px;overflow-y:auto;min-width:0;">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px;">
+      <span style="font-size:0.78rem;color:var(--cp-label-tertiary);">Docs</span>
+      <span style="font-size:0.78rem;color:var(--cp-label-tertiary);">›</span>
+      <span style="font-size:0.78rem;color:var(--cp-label-tertiary);">Primeros pasos</span>
+      <span style="font-size:0.78rem;color:var(--cp-label-tertiary);">›</span>
+      <span style="font-size:0.78rem;font-weight:600;color:var(--cp-label-primary);">Instalación</span>
+    </div>
+    <h1 style="font-size:1.5rem;font-weight:800;color:var(--cp-label-primary);margin:0 0 8px;">Instalación</h1>
+    <p style="font-size:0.85rem;color:var(--cp-label-secondary);margin:0 0 20px;">Guía completa para instalar y configurar Cipline Design System en tu proyecto.</p>
+    <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 10px;">Requisitos</h2>
+    <p style="font-size:0.85rem;color:var(--cp-label-secondary);line-height:1.6;margin:0 0 16px;">Cipline requiere Node.js 18 o superior y un proyecto moderno con soporte para CSS custom properties.</p>
+    <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 10px;">Instalación via npm</h2>
+    <div style="background:var(--cp-bg-surface-secondary);border-radius:8px;padding:14px 16px;margin-bottom:16px;font-family:monospace;font-size:0.82rem;color:var(--cp-label-primary);border:1px solid var(--cp-separator-opaque);">
+      <span style="color:var(--cp-label-tertiary);">$ </span>npm install @cipline/core
+    </div>
+    <p style="font-size:0.85rem;color:var(--cp-label-secondary);line-height:1.6;margin:0 0 16px;">Luego importá el CSS en tu archivo principal:</p>
+    <div style="background:var(--cp-bg-surface-secondary);border-radius:8px;padding:14px 16px;margin-bottom:20px;font-family:monospace;font-size:0.82rem;color:var(--cp-label-primary);border:1px solid var(--cp-separator-opaque);">
+      import '@cipline/core/styles.css';
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cp-tint-soft);border-radius:8px;border-left:4px solid var(--cp-tint-primary);">
+      <span style="font-size:1.2rem;">💡</span>
+      <p style="font-size:0.82rem;color:var(--cp-label-primary);margin:0;">Los tokens CSS se inyectan automáticamente en <code style="background:var(--cp-bg-surface);padding:1px 5px;border-radius:4px;font-size:0.78rem;">:root</code>.</p>
+    </div>
+  </main>
+  <aside style="width:160px;border-left:1px solid var(--cp-separator-default);padding:20px 14px;flex-shrink:0;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">En esta página</p>
+    <a style="display:block;font-size:0.78rem;color:var(--cp-tint-text);font-weight:600;text-decoration:none;margin-bottom:6px;">Requisitos</a>
+    <a style="display:block;font-size:0.78rem;color:var(--cp-label-secondary);text-decoration:none;margin-bottom:6px;">Instalación npm</a>
+    <a style="display:block;font-size:0.78rem;color:var(--cp-label-secondary);text-decoration:none;margin-bottom:6px;">Configuración</a>
+    <a style="display:block;font-size:0.78rem;color:var(--cp-label-secondary);text-decoration:none;">Próximos pasos</a>
+  </aside>
+</div>`
+  }]} />
+</DocsLayout>

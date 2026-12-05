@@ -1,0 +1,77 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T5 · Mobile Profile" currentPath="/templates/t05-mobile-profile">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T5 · Mobile Profile</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Perfil de usuario con stats, reservas recientes y ajustes rápidos.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;padding:16px 20px 20px;">
+    <div class="cp-avatar" style="width:80px;height:80px;margin-bottom:10px;font-size:2rem;">N</div>
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 2px;">Nahuel Gorosito</h2>
+    <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin:0;">Miembro desde 2024 · Buenos Aires</p>
+  </div>
+  <div style="display:flex;gap:8px;padding:0 16px 20px;">
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-1);flex:1;text-align:center;">
+      <span class="cp-stat__value">24</span>
+      <span class="cp-stat__label">Reservas</span>
+    </div>
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-2);flex:1;text-align:center;">
+      <span class="cp-stat__value">12</span>
+      <span class="cp-stat__label">Favoritos</span>
+    </div>
+    <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-3);flex:1;text-align:center;">
+      <span class="cp-stat__value">8</span>
+      <span class="cp-stat__label">Reseñas</span>
+    </div>
+  </div>
+  <div style="padding:0 16px;flex:1;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:8px;">Mis reservas</p>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:6px;">
+      <span style="font-size:1.2rem;">🧘</span>
+      <div style="flex:1;">
+        <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Yoga matutino</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Mié 5 dic · 08:00 hs</p>
+      </div>
+      <span class="cp-badge cp-badge--success cp-badge--sm">Confirmada</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:16px;">
+      <span style="font-size:1.2rem;">🚴</span>
+      <div style="flex:1;">
+        <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Ciclismo indoor</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Jue 6 dic · 18:30 hs</p>
+      </div>
+      <span class="cp-badge cp-badge--warning cp-badge--sm">Pendiente</span>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:8px;">Ajustes</p>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <span style="font-size:0.85rem;color:var(--cp-label-primary);">Notificaciones</span>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--cp-separator-default);">
+        <span style="font-size:0.85rem;color:var(--cp-label-primary);">Privacidad</span>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+        <span style="font-size:0.85rem;color:var(--cp-label-primary);">Ayuda</span>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+      </div>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item" href="#"><span>📅</span><span>Agenda</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

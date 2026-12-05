@@ -1,0 +1,108 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T13 · Desktop Listing" currentPath="/templates/t13-desktop-listing">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T13 · Desktop Listing / Catalog</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Catálogo desktop con barra de búsqueda, sidebar de filtros y grilla de cards.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <header style="padding:14px 20px;border-bottom:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);display:flex;align-items:center;gap:12px;">
+    <span style="font-size:1rem;font-weight:800;color:var(--cp-tint-primary);margin-right:8px;">Cipline</span>
+    <div class="cp-search" style="flex:1;max-width:400px;">
+      <input class="cp-search__input" type="text" placeholder="Buscar clases, instructores…" />
+      <button class="cp-search__filter-btn">⚙</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-left:auto;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">Ordenar ↕</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm">+ Publicar</button>
+    </div>
+  </header>
+  <div style="display:flex;flex:1;min-height:0;">
+    <aside style="width:160px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:16px;flex-shrink:0;">
+      <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Categorías</p>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="checkbox" checked /> Todas</label>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="checkbox" /> Yoga</label>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="checkbox" /> Ciclismo</label>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="checkbox" /> Pilates</label>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="checkbox" /> Natación</label>
+      <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Precio</p>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input class="cp-input" type="text" placeholder="Min" style="width:60px;font-size:0.75rem;padding:4px 8px;" />
+        <input class="cp-input" type="text" placeholder="Max" style="width:60px;font-size:0.75rem;padding:4px 8px;" />
+      </div>
+      <div class="cp-progress cp-progress--sm" style="margin-bottom:16px;"><div class="cp-progress__bar" style="width:60%;"></div></div>
+      <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Rating</p>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="radio" name="rating" /> ⭐ 4.5+</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--cp-label-primary);cursor:pointer;"><input type="radio" name="rating" /> ⭐ 4.0+</label>
+    </aside>
+    <main style="flex:1;padding:16px;overflow-y:auto;">
+      <p style="font-size:0.8rem;color:var(--cp-label-secondary);margin:0 0 12px;">48 resultados encontrados</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧘</div>
+          <div style="padding:10px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span class="cp-badge cp-badge--success cp-badge--sm">Popular</span></div>
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Yoga matutino</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Ana García · 45 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$2.500</p>
+          </div>
+        </div>
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🚴</div>
+          <div style="padding:10px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span class="cp-badge cp-badge--info cp-badge--sm">Nuevo</span></div>
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Ciclismo indoor</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Carlos Ruiz · 60 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$1.800</p>
+          </div>
+        </div>
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🏊</div>
+          <div style="padding:10px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span class="cp-badge cp-badge--sm">Clásico</span></div>
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Natación libre</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Club Náutico · 60 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$3.000</p>
+          </div>
+        </div>
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧗</div>
+          <div style="padding:10px;">
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Escalada urbana</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Jorge Ramírez · 90 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$3.500</p>
+          </div>
+        </div>
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🥊</div>
+          <div style="padding:10px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span class="cp-badge cp-badge--warning cp-badge--sm">Pocos lugares</span></div>
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Box funcional</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Marcos Pérez · 50 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$2.200</p>
+          </div>
+        </div>
+        <div class="cp-card cp-card--media">
+          <div style="height:80px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🧘</div>
+          <div style="padding:10px;">
+            <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Meditación guiada</p>
+            <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">Sofía López · 30 min</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--cp-tint-primary);margin:0;">$1.200</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">‹ Anterior</button>
+        <button class="cp-btn cp-btn--primary cp-btn--sm">1</button>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">2</button>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">3</button>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">Siguiente ›</button>
+      </div>
+    </main>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

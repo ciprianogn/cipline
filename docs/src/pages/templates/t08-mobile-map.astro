@@ -1,0 +1,66 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T8 · Mobile Map" currentPath="/templates/t08-mobile-map">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T8 · Mobile Map</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Búsqueda en mapa con pins y scroll horizontal de resultados cercanos.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 4px;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="padding:8px 16px;">
+    <div class="cp-search">
+      <input class="cp-search__input" type="text" placeholder="Buscar en el mapa…" />
+      <button class="cp-search__filter-btn">⚙</button>
+    </div>
+  </div>
+  <div style="margin:8px 16px;position:relative;height:220px;background:var(--cp-bg-surface-secondary);border-radius:var(--cp-radius-card);overflow:hidden;">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+      <span style="font-size:0.8rem;color:var(--cp-label-tertiary);">Mapa interactivo</span>
+    </div>
+    <div class="cp-map-pin" style="position:absolute;top:60px;left:100px;">
+      <div class="cp-map-pin__bubble" style="background:var(--cp-tint-primary);color:var(--cp-bg-canvas);font-size:0.7rem;font-weight:700;padding:4px 8px;white-space:nowrap;">$2.500</div>
+      <div class="cp-map-pin__tail"></div>
+    </div>
+    <div class="cp-map-pin" style="position:absolute;top:120px;left:200px;">
+      <div class="cp-map-pin__bubble" style="background:var(--cp-category-2);color:var(--cp-bg-canvas);font-size:0.7rem;font-weight:700;padding:4px 8px;white-space:nowrap;">$1.800</div>
+      <div class="cp-map-pin__tail"></div>
+    </div>
+  </div>
+  <div style="padding:12px 16px 8px;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:10px;">Cercanos a vos</p>
+    <div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;">
+      <div class="cp-card" style="min-width:160px;padding:12px;flex-shrink:0;">
+        <div style="height:70px;background:var(--cp-bg-surface-secondary);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🧘</div>
+        <p style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Yoga Palermo</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">350m · Abierto</p>
+        <span class="cp-badge cp-badge--success cp-badge--sm">$2.500</span>
+      </div>
+      <div class="cp-card" style="min-width:160px;padding:12px;flex-shrink:0;">
+        <div style="height:70px;background:var(--cp-bg-surface-secondary);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🚴</div>
+        <p style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Cycling Soho</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">600m · Cierra 20hs</p>
+        <span class="cp-badge cp-badge--info cp-badge--sm">$1.800</span>
+      </div>
+      <div class="cp-card" style="min-width:160px;padding:12px;flex-shrink:0;">
+        <div style="height:70px;background:var(--cp-bg-surface-secondary);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏊</div>
+        <p style="font-size:0.82rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Club Náutico</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0 0 6px;">1.2km · Abierto</p>
+        <span class="cp-badge cp-badge--success cp-badge--sm">$3.000</span>
+      </div>
+    </div>
+  </div>
+  <nav class="cp-tabbar" style="margin-top:auto;">
+    <a class="cp-tabbar__item" href="#"><span>🏠</span><span>Inicio</span></a>
+    <a class="cp-tabbar__item" href="#"><span>🔍</span><span>Descubrir</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--fab" href="#"><span class="cp-tabbar__fab-btn">＋</span></a>
+    <a class="cp-tabbar__item cp-tabbar__item--active" href="#"><span>🗺</span><span>Mapa</span></a>
+    <a class="cp-tabbar__item" href="#"><span>👤</span><span>Perfil</span></a>
+  </nav>
+</div>`
+  }]} />
+</DocsLayout>

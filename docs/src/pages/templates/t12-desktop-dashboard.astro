@@ -1,0 +1,124 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T12 · Desktop Dashboard" currentPath="/templates/t12-desktop-dashboard">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T12 · Desktop Dashboard</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Dashboard principal desktop con sidebar, stats, tabla de actividad reciente y progreso semanal.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;">
+  <aside style="width:200px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:20px 0;flex-shrink:0;display:flex;flex-direction:column;gap:4px;">
+    <div style="padding:0 16px 16px;border-bottom:1px solid var(--cp-separator-default);margin-bottom:8px;">
+      <span style="font-size:1rem;font-weight:800;color:var(--cp-tint-primary);">Cipline</span>
+    </div>
+    <a style="display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--cp-tint-soft);border-radius:0;color:var(--cp-tint-text);font-size:0.82rem;font-weight:600;text-decoration:none;">🏠 Inicio</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:8px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">📊 Estadísticas</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:8px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">📅 Agenda</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:8px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">👥 Anfitriones</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:8px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">⚙ Ajustes</a>
+  </aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <header style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);">
+      <div class="cp-search" style="flex:1;max-width:360px;">
+        <input class="cp-search__input" type="text" placeholder="Buscar…" />
+        <button class="cp-search__filter-btn">⚙</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-left:auto;">
+        <span class="cp-badge cp-badge--warning cp-badge--sm">3 nuevas</span>
+        <div class="cp-avatar" style="width:32px;height:32px;">N</div>
+      </div>
+    </header>
+    <main style="padding:20px;overflow-y:auto;flex:1;">
+      <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 16px;">Buenos días, Nahuel</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+        <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-1);">
+          <span class="cp-stat__value">24</span>
+          <span class="cp-stat__label">Clases totales</span>
+          <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 12%</span>
+        </div>
+        <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-2);">
+          <span class="cp-stat__value">3.2h</span>
+          <span class="cp-stat__label">Esta semana</span>
+          <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 8%</span>
+        </div>
+        <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-3);">
+          <span class="cp-stat__value">$47k</span>
+          <span class="cp-stat__label">Gastado</span>
+          <span class="cp-stat__delta" style="color:var(--cp-status-danger);">↑ 5%</span>
+        </div>
+        <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-4);">
+          <span class="cp-stat__value">4.8</span>
+          <span class="cp-stat__label">Rating prom.</span>
+          <span class="cp-stat__delta" style="color:var(--cp-status-success);">↑ 0.2</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;">
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Actividad reciente</p>
+          <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;">
+            <div style="display:grid;grid-template-columns:1fr 120px 100px 80px;gap:8px;padding:8px 14px;border-bottom:1px solid var(--cp-separator-default);">
+              <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ACTIVIDAD</span>
+              <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ANFITRIÓN</span>
+              <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">FECHA</span>
+              <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ESTADO</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 120px 100px 80px;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+              <span style="font-size:0.82rem;color:var(--cp-label-primary);">🧘 Yoga matutino</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Ana García</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">5 dic · 08:00</span>
+              <span class="cp-badge cp-badge--success cp-badge--sm">OK</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 120px 100px 80px;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+              <span style="font-size:0.82rem;color:var(--cp-label-primary);">🚴 Ciclismo indoor</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Carlos Ruiz</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">5 dic · 18:30</span>
+              <span class="cp-badge cp-badge--warning cp-badge--sm">Pend.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 120px 100px 80px;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+              <span style="font-size:0.82rem;color:var(--cp-label-primary);">🏊 Natación</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Club Náutico</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">4 dic · 17:00</span>
+              <span class="cp-badge cp-badge--danger cp-badge--sm">Cancel.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 120px 100px 80px;gap:8px;padding:10px 14px;align-items:center;">
+              <span style="font-size:0.82rem;color:var(--cp-label-primary);">🧘 Pilates core</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Laura Méndez</span>
+              <span style="font-size:0.8rem;color:var(--cp-label-secondary);">4 dic · 09:00</span>
+              <span class="cp-badge cp-badge--success cp-badge--sm">OK</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Progreso semanal</p>
+          <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:16px;display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span style="font-size:0.8rem;color:var(--cp-label-primary);">Clases completadas</span>
+                <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">5/7</span>
+              </div>
+              <div class="cp-compare-bar" style="--pct:71;"></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span style="font-size:0.8rem;color:var(--cp-label-primary);">Meta de calorías</span>
+                <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">1820/2000</span>
+              </div>
+              <div class="cp-compare-bar" style="--pct:91;"></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span style="font-size:0.8rem;color:var(--cp-label-primary);">Tiempo activo</span>
+                <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">3.2/5h</span>
+              </div>
+              <div class="cp-compare-bar" style="--pct:64;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

@@ -1,0 +1,97 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T22 · Checkout" currentPath="/templates/t22-checkout">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T22 · Checkout</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Pantalla de checkout con resumen de pedido, método de pago y dirección.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="padding:12px 20px 0;text-align:center;">
+    <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">9:41</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:12px 16px 8px;">
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">← Volver</button>
+    <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0;flex:1;text-align:center;">Revisar pedido</h2>
+    <div style="width:60px;"></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:8px 16px;">
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:14px;margin-bottom:14px;">
+      <p style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Items</p>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--cp-separator-default);">
+        <span style="font-size:1.3rem;">🧘</span>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Yoga matutino</p>
+          <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Mié 5 dic · 08:00 · x1</p>
+        </div>
+        <span style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);">$2.500</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--cp-separator-default);">
+        <span style="font-size:1.3rem;">🚴</span>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Ciclismo indoor</p>
+          <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Jue 6 dic · 18:30 · x1</p>
+        </div>
+        <span style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);">$1.800</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0 0;">
+        <span style="font-size:1.3rem;">🏊</span>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Natación libre</p>
+          <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Vie 7 dic · 17:00 · x1</p>
+        </div>
+        <span style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);">$3.000</span>
+      </div>
+    </div>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);padding:14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Subtotal</span>
+        <span style="font-size:0.82rem;color:var(--cp-label-primary);">$7.300</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Cargo de servicio</span>
+        <span style="font-size:0.82rem;color:var(--cp-label-primary);">$365</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid var(--cp-separator-default);margin-top:6px;">
+        <span style="font-size:0.95rem;font-weight:700;color:var(--cp-label-primary);">Total</span>
+        <span style="font-size:0.95rem;font-weight:700;color:var(--cp-tint-primary);">$7.665</span>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 8px;">Método de pago</p>
+    <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;margin-bottom:14px;">
+      <label style="display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--cp-separator-default);cursor:pointer;">
+        <input type="radio" name="payment" checked style="accent-color:var(--cp-tint-primary);" />
+        <span style="font-size:1.1rem;">💳</span>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Visa •••• 4242</p>
+          <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Vence 12/27</p>
+        </div>
+        <span class="cp-badge cp-badge--success cp-badge--sm">Predeterminada</span>
+      </label>
+      <label style="display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;">
+        <input type="radio" name="payment" style="accent-color:var(--cp-tint-primary);" />
+        <span style="font-size:1.1rem;">🏦</span>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Transferencia bancaria</p>
+          <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Caja de ahorro en pesos</p>
+        </div>
+      </label>
+    </div>
+    <p style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 8px;">Dirección</p>
+    <div style="display:flex;align-items:center;gap:12px;padding:14px;background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);margin-bottom:16px;">
+      <span style="font-size:1.1rem;">📍</span>
+      <div style="flex:1;">
+        <p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Palermo, Buenos Aires</p>
+        <p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">Av. Santa Fe 3242, CP 1425</p>
+      </div>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">Cambiar</button>
+    </div>
+  </div>
+  <div style="padding:12px 16px 24px;border-top:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);">
+    <button class="cp-btn cp-btn--primary" style="width:100%;">Confirmar y pagar $7.665</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

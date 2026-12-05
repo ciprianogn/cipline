@@ -1,0 +1,69 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T3 · Mobile Detail" currentPath="/templates/t03-mobile-detail">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T3 · Mobile Detail</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Pantalla de detalle de item con hero, info del host, stats y selector de disponibilidad.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:375px;background:var(--cp-bg-canvas);min-height:812px;overflow:hidden;border-radius:16px;position:relative;display:flex;flex-direction:column;">
+  <div style="height:200px;background:var(--cp-bg-surface-secondary);position:relative;display:flex;align-items:center;justify-content:center;">
+    <span style="font-size:3rem;">🏋️</span>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="position:absolute;top:12px;left:12px;">← Volver</button>
+  </div>
+  <div style="padding:16px;flex:1;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div class="cp-avatar" style="width:36px;height:36px;"></div>
+      <div style="flex:1;">
+        <p style="font-size:0.8rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Ana García</p>
+        <p style="font-size:0.7rem;color:var(--cp-label-secondary);margin:0;">Instructor certificada</p>
+      </div>
+      <span class="cp-badge cp-badge--success cp-badge--sm">⭐ 4.9</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0;flex:1;">Yoga matutino premium</h2>
+      <span class="cp-badge cp-badge--info cp-badge--sm">Bienestar</span>
+    </div>
+    <p style="font-size:0.82rem;color:var(--cp-label-secondary);margin:0 0 16px;line-height:1.5;">Clase de yoga enfocada en flexibilidad y respiración. Apta para todos los niveles. Incluye mat y agua.</p>
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-1);flex:1;">
+        <span class="cp-stat__value">45</span>
+        <span class="cp-stat__unit">min</span>
+        <span class="cp-stat__label">Duración</span>
+      </div>
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-2);flex:1;">
+        <span class="cp-stat__value">8</span>
+        <span class="cp-stat__unit">pers</span>
+        <span class="cp-stat__label">Máx.</span>
+      </div>
+      <div class="cp-stat cp-stat--category" style="--stat-cat:var(--cp-category-3);flex:1;">
+        <span class="cp-stat__value">3</span>
+        <span class="cp-stat__unit">km</span>
+        <span class="cp-stat__label">Distancia</span>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:8px;">Disponibilidad</p>
+    <div class="cp-date-strip">
+      <div class="cp-date-strip__scroll">
+        <div class="cp-date-strip__day"><span>L</span><span>3</span></div>
+        <div class="cp-date-strip__day cp-date-strip__day--today"><span>M</span><span>4</span></div>
+        <div class="cp-date-strip__day cp-date-strip__day--selected"><span>X</span><span>5</span></div>
+        <div class="cp-date-strip__day"><span>J</span><span>6</span></div>
+        <div class="cp-date-strip__day"><span>V</span><span>7</span></div>
+        <div class="cp-date-strip__day"><span>S</span><span>8</span></div>
+        <div class="cp-date-strip__day"><span>D</span><span>9</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:12px 16px;border-top:1px solid var(--cp-separator-default);display:flex;align-items:center;gap:12px;background:var(--cp-bg-surface);">
+    <div>
+      <p style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0;">$2.500</p>
+      <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">por clase</p>
+    </div>
+    <button class="cp-btn cp-btn--primary" style="flex:1;">Reservar</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

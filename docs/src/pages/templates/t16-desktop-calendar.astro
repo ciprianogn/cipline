@@ -1,0 +1,116 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T16 · Desktop Calendar" currentPath="/templates/t16-desktop-calendar">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T16 · Desktop Calendar</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Calendario desktop con mini mes lateral, próximos eventos y vista semanal con bloques.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;">
+  <aside style="width:200px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:16px;flex-shrink:0;overflow-y:auto;">
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);">Dic 2026</span>
+        <div style="display:flex;gap:2px;">
+          <button class="cp-btn cp-btn--ghost cp-btn--sm">‹</button>
+          <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;">
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">L</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">M</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">X</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">J</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">V</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">S</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">D</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);"></span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">1</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">2</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">3</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">4</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">5</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">6</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">7</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">8</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">9</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">10</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">11</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">12</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">13</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">14</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">15</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">16</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">17</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">18</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">19</span>
+        <span style="font-size:0.65rem;color:var(--cp-label-tertiary);">20</span>
+        <span style="font-size:0.65rem;color:var(--cp-bg-canvas);background:var(--cp-tint-primary);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;margin:auto;font-size:0.6rem;">5</span>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin:0 0 10px;">Próximos eventos</p>
+    <div style="border-left:3px solid var(--cp-category-1);padding:6px 10px;margin-bottom:8px;background:var(--cp-bg-surface-secondary);border-radius:0 6px 6px 0;">
+      <p style="font-size:0.78rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Yoga matutino</p>
+      <p style="font-size:0.68rem;color:var(--cp-label-tertiary);margin:0;">Hoy · 08:00</p>
+    </div>
+    <div style="border-left:3px solid var(--cp-category-2);padding:6px 10px;margin-bottom:8px;background:var(--cp-bg-surface-secondary);border-radius:0 6px 6px 0;">
+      <p style="font-size:0.78rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Ciclismo indoor</p>
+      <p style="font-size:0.68rem;color:var(--cp-label-tertiary);margin:0;">Hoy · 18:30</p>
+    </div>
+    <div style="border-left:3px solid var(--cp-category-3);padding:6px 10px;background:var(--cp-bg-surface-secondary);border-radius:0 6px 6px 0;">
+      <p style="font-size:0.78rem;font-weight:600;color:var(--cp-label-primary);margin:0 0 2px;">Pilates core</p>
+      <p style="font-size:0.68rem;color:var(--cp-label-tertiary);margin:0;">Mañana · 09:00</p>
+    </div>
+  </aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <header style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">‹</button>
+      <span style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);">Semana del 1 al 7 de diciembre</span>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+      <button class="cp-btn cp-btn--primary cp-btn--sm" style="margin-left:auto;">+ Evento</button>
+    </header>
+    <div style="flex:1;overflow:auto;">
+      <div style="display:grid;grid-template-columns:50px repeat(7,1fr);min-width:600px;">
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);padding:8px;"></div>
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">LUN</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">1</p></div>
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">MAR</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">2</p></div>
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">MIÉ</p><p style="font-size:0.85rem;font-weight:700;color:var(--cp-tint-primary);margin:0;background:var(--cp-tint-soft);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin:0 auto;">3</p></div>
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">JUE</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">4</p></div>
+        <div style="background:var(--cp-bg-surface);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">VIE</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">5</p></div>
+        <div style="background:var(--cp-bg-surface-secondary);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">SÁB</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-secondary);margin:0;">6</p></div>
+        <div style="background:var(--cp-bg-surface-secondary);border-bottom:1px solid var(--cp-separator-default);border-left:1px solid var(--cp-separator-default);padding:8px;text-align:center;"><p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin:0;">DOM</p><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-secondary);margin:0;">7</p></div>
+        <div style="padding:4px 2px;border-right:1px solid var(--cp-separator-default);display:flex;flex-direction:column;gap:4px;">
+          <span style="font-size:0.65rem;color:var(--cp-label-tertiary);text-align:right;padding-right:4px;">08:00</span>
+          <span style="font-size:0.65rem;color:var(--cp-label-tertiary);text-align:right;padding:16px 4px 0;">10:00</span>
+          <span style="font-size:0.65rem;color:var(--cp-label-tertiary);text-align:right;padding:16px 4px 0;">12:00</span>
+        </div>
+        <div style="border-left:1px solid var(--cp-separator-default);padding:4px;position:relative;min-height:160px;">
+          <div style="background:var(--cp-category-1-soft,var(--cp-tint-soft));border-left:3px solid var(--cp-category-1);border-radius:4px;padding:4px 6px;margin-bottom:4px;">
+            <p style="font-size:0.72rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Yoga</p>
+            <p style="font-size:0.65rem;color:var(--cp-label-secondary);margin:0;">08:00–08:45</p>
+          </div>
+        </div>
+        <div style="border-left:1px solid var(--cp-separator-default);padding:4px;min-height:160px;"></div>
+        <div style="border-left:1px solid var(--cp-separator-default);padding:4px;min-height:160px;">
+          <div style="background:var(--cp-tint-soft);border-left:3px solid var(--cp-category-2);border-radius:4px;padding:4px 6px;margin-top:40px;">
+            <p style="font-size:0.72rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Ciclismo</p>
+            <p style="font-size:0.65rem;color:var(--cp-label-secondary);margin:0;">10:00–11:00</p>
+          </div>
+        </div>
+        <div style="border-left:1px solid var(--cp-separator-default);padding:4px;min-height:160px;"></div>
+        <div style="border-left:1px solid var(--cp-separator-default);padding:4px;min-height:160px;">
+          <div style="background:var(--cp-tint-soft);border-left:3px solid var(--cp-category-3);border-radius:4px;padding:4px 6px;margin-top:80px;">
+            <p style="font-size:0.72rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Pilates</p>
+            <p style="font-size:0.65rem;color:var(--cp-label-secondary);margin:0;">12:00–13:00</p>
+          </div>
+        </div>
+        <div style="border-left:1px solid var(--cp-separator-default);background:var(--cp-bg-surface-secondary);min-height:160px;"></div>
+        <div style="border-left:1px solid var(--cp-separator-default);background:var(--cp-bg-surface-secondary);min-height:160px;"></div>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

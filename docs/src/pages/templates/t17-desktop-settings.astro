@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T17 · Desktop Settings" currentPath="/templates/t17-desktop-settings">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T17 · Desktop Settings</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Configuración desktop con nav lateral por secciones y formulario de perfil.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;">
+  <aside style="width:200px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:16px 0;flex-shrink:0;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 16px;margin:0 0 8px;">Ajustes</p>
+    <a style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--cp-tint-soft);color:var(--cp-tint-text);font-size:0.82rem;font-weight:600;text-decoration:none;">👤 Perfil</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">🔒 Cuenta</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">🔔 Notificaciones</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">🛡 Seguridad</a>
+    <a style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--cp-label-secondary);font-size:0.82rem;text-decoration:none;">👁 Privacidad</a>
+  </aside>
+  <main style="flex:1;padding:28px 32px;overflow-y:auto;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);margin:0 0 24px;">Perfil público</h2>
+    <div style="display:flex;align-items:flex-start;gap:24px;margin-bottom:28px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="cp-avatar" style="width:72px;height:72px;font-size:1.8rem;">N</div>
+        <button class="cp-btn cp-btn--ghost cp-btn--sm">Cambiar foto</button>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);display:block;margin-bottom:4px;">Nombre</label>
+            <input class="cp-input" type="text" value="Nahuel" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);display:block;margin-bottom:4px;">Apellido</label>
+            <input class="cp-input" type="text" value="Gorosito" style="width:100%;" />
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);display:block;margin-bottom:4px;">Email</label>
+          <input class="cp-input" type="email" value="nahuel@email.com" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);display:block;margin-bottom:4px;">Bio</label>
+          <textarea class="cp-input" rows="3" style="width:100%;resize:vertical;">Apasionado del fitness y el bienestar. Instructor de yoga certificado en Buenos Aires.</textarea>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);display:block;margin-bottom:4px;">Ubicación</label>
+          <input class="cp-input" type="text" value="Buenos Aires, Argentina" style="width:100%;" />
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding-top:20px;border-top:1px solid var(--cp-separator-default);">
+      <button class="cp-btn cp-btn--primary">Guardar cambios</button>
+      <button class="cp-btn cp-btn--ghost">Cancelar</button>
+      <span style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-left:auto;">Última actualización: hace 3 días</span>
+    </div>
+  </main>
+</div>`
+  }]} />
+</DocsLayout>

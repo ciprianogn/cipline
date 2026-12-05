@@ -1,0 +1,98 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+---
+<DocsLayout title="T15 · Desktop CRM" currentPath="/templates/t15-desktop-crm">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">T15 · Desktop CRM / People</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">CRM desktop con pipeline lateral, tabla de contactos con avatares y acciones.</p>
+
+  <ComponentPreview title="Vista completa" variants={[{
+    label: "Vista completa",
+    html: `<div style="max-width:1200px;background:var(--cp-bg-canvas);min-height:600px;overflow:hidden;border-radius:16px;position:relative;display:flex;">
+  <aside style="width:180px;background:var(--cp-bg-surface);border-right:1px solid var(--cp-separator-default);padding:16px 0;flex-shrink:0;">
+    <p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);padding:0 14px;margin:0 0 10px;">Pipeline</p>
+    <div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--cp-tint-soft);">
+      <span style="font-size:0.82rem;font-weight:600;color:var(--cp-tint-text);">Todos</span>
+      <span class="cp-badge cp-badge--sm" style="background:var(--cp-tint-primary);color:var(--cp-bg-canvas);">48</span>
+    </div>
+    <div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+      <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Leads</span>
+      <span class="cp-badge cp-badge--info cp-badge--sm">12</span>
+    </div>
+    <div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+      <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Activos</span>
+      <span class="cp-badge cp-badge--success cp-badge--sm">28</span>
+    </div>
+    <div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+      <span style="font-size:0.82rem;color:var(--cp-label-secondary);">En riesgo</span>
+      <span class="cp-badge cp-badge--warning cp-badge--sm">5</span>
+    </div>
+    <div style="padding:8px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+      <span style="font-size:0.82rem;color:var(--cp-label-secondary);">Inactivos</span>
+      <span class="cp-badge cp-badge--danger cp-badge--sm">3</span>
+    </div>
+  </aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <header style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--cp-separator-default);background:var(--cp-bg-surface);">
+      <h2 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin:0;">Contactos</h2>
+      <div class="cp-search" style="flex:1;max-width:360px;margin-left:16px;">
+        <input class="cp-search__input" type="text" placeholder="Buscar contactos…" />
+        <button class="cp-search__filter-btn">⚙</button>
+      </div>
+      <button class="cp-btn cp-btn--primary cp-btn--sm" style="margin-left:auto;">+ Nuevo contacto</button>
+    </header>
+    <main style="padding:16px 20px;overflow-y:auto;flex:1;">
+      <div style="background:var(--cp-bg-surface);border-radius:var(--cp-radius-card);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 100px 120px;gap:8px;padding:8px 16px;border-bottom:1px solid var(--cp-separator-default);">
+          <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">NOMBRE</span>
+          <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ACTIVIDAD</span>
+          <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">CLASES</span>
+          <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ESTADO</span>
+          <span style="font-size:0.72rem;font-weight:600;color:var(--cp-label-tertiary);">ACCIONES</span>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 100px 120px;gap:8px;padding:12px 16px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="cp-avatar" style="width:32px;height:32px;font-size:0.75rem;">AG</div>
+            <div><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Ana García</p><p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">ana@email.com</p></div>
+          </div>
+          <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Yoga · Pilates</span>
+          <span style="font-size:0.8rem;color:var(--cp-label-primary);">24</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Activa</span>
+          <div style="display:flex;gap:4px;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Ver</button><button class="cp-btn cp-btn--ghost cp-btn--sm">✏</button></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 100px 120px;gap:8px;padding:12px 16px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="cp-avatar" style="width:32px;height:32px;font-size:0.75rem;">CR</div>
+            <div><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Carlos Ruiz</p><p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">carlos@email.com</p></div>
+          </div>
+          <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Ciclismo · HIIT</span>
+          <span style="font-size:0.8rem;color:var(--cp-label-primary);">18</span>
+          <span class="cp-badge cp-badge--success cp-badge--sm">Activo</span>
+          <div style="display:flex;gap:4px;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Ver</button><button class="cp-btn cp-btn--ghost cp-btn--sm">✏</button></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 100px 120px;gap:8px;padding:12px 16px;border-bottom:1px solid var(--cp-separator-default);align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="cp-avatar" style="width:32px;height:32px;font-size:0.75rem;">LM</div>
+            <div><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Laura Méndez</p><p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">laura@email.com</p></div>
+          </div>
+          <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Pilates · Stretch</span>
+          <span style="font-size:0.8rem;color:var(--cp-label-primary);">9</span>
+          <span class="cp-badge cp-badge--warning cp-badge--sm">En riesgo</span>
+          <div style="display:flex;gap:4px;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Ver</button><button class="cp-btn cp-btn--ghost cp-btn--sm">✏</button></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 100px 120px;gap:8px;padding:12px 16px;align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="cp-avatar" style="width:32px;height:32px;font-size:0.75rem;">MP</div>
+            <div><p style="font-size:0.85rem;font-weight:600;color:var(--cp-label-primary);margin:0;">Marcos Pérez</p><p style="font-size:0.72rem;color:var(--cp-label-secondary);margin:0;">marcos@email.com</p></div>
+          </div>
+          <span style="font-size:0.8rem;color:var(--cp-label-secondary);">Natación · Acuático</span>
+          <span style="font-size:0.8rem;color:var(--cp-label-primary);">2</span>
+          <span class="cp-badge cp-badge--danger cp-badge--sm">Inactivo</span>
+          <div style="display:flex;gap:4px;"><button class="cp-btn cp-btn--ghost cp-btn--sm">Ver</button><button class="cp-btn cp-btn--ghost cp-btn--sm">✏</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

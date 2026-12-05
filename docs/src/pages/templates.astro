@@ -1,62 +1,98 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
 
-const templates = [
-  {
-    name: 'Dashboard Admin',
-    desc: 'Panel de administración completo con sidebar, métricas, tablas y gráficos.',
-    tags: ['Admin', 'Dark Mode', 'Responsive'],
-    href: '#',
-  },
-  {
-    name: 'Landing SaaS',
-    desc: 'Landing page con hero, features, pricing, testimonials y footer.',
-    tags: ['Marketing', 'Animaciones', 'CTA'],
-    href: '#',
-  },
-  {
-    name: 'App Móvil',
-    desc: 'Shell de aplicación móvil con bottom nav, cards y sheets.',
-    tags: ['Mobile First', 'Touch', 'Sheets'],
-    href: '#',
-  },
-  {
-    name: 'Portal Interno',
-    desc: 'Portal de empresa con autenticación, perfil y gestión de equipo.',
-    tags: ['Auth', 'Forms', 'Multi-proyecto'],
-    href: '#',
-  },
+const mobile = [
+  { slug: 't01-mobile-home',          name: 'T1 · Home',           desc: 'Dashboard con anillos de actividad, hábitos y métricas.',   tags: ['Mobile', 'Habits', 'Dark Mode'] },
+  { slug: 't02-mobile-discover',      name: 'T2 · Discover',       desc: 'Browse de marketplace con búsqueda y filtros por categoría.', tags: ['Mobile', 'Marketplace'] },
+  { slug: 't03-mobile-detail',        name: 'T3 · Detail',         desc: 'Detalle de ítem con hero, stats y CTA sticky.',              tags: ['Mobile', 'Detail', 'CTA'] },
+  { slug: 't04-mobile-booking',       name: 'T4 · Booking',        desc: 'Flujo de reserva con date strip y slot picker agrupado.',    tags: ['Mobile', 'Booking', 'Forms'] },
+  { slug: 't05-mobile-profile',       name: 'T5 · Profile',        desc: 'Perfil de usuario con stats, reservas y ajustes.',           tags: ['Mobile', 'Profile'] },
+  { slug: 't06-mobile-feed',          name: 'T6 · Feed',           desc: 'Historial de actividad con timeline y filtros.',             tags: ['Mobile', 'Feed', 'Timeline'] },
+  { slug: 't07-mobile-stats',         name: 'T7 · Stats',          desc: 'Resumen semanal con compare bars y streak counter.',         tags: ['Mobile', 'Analytics'] },
+  { slug: 't08-mobile-map',           name: 'T8 · Map',            desc: 'Búsqueda en mapa con pins y resultados cercanos.',           tags: ['Mobile', 'Map', 'Search'] },
+  { slug: 't09-mobile-social',        name: 'T9 · Social',         desc: 'Listado de anfitriones con búsqueda y seguimiento.',         tags: ['Mobile', 'Social'] },
+  { slug: 't10-mobile-settings',      name: 'T10 · Settings',      desc: 'Pantalla de configuración con grupos y toggles.',            tags: ['Mobile', 'Settings'] },
+  { slug: 't11-mobile-notifications', name: 'T11 · Notifications', desc: 'Lista de notificaciones agrupadas por fecha.',               tags: ['Mobile', 'Notifications'] },
+];
+
+const desktop = [
+  { slug: 't12-desktop-dashboard', name: 'T12 · Dashboard',  desc: 'Panel admin con sidebar, KPIs, tabla de actividad y progreso.', tags: ['Desktop', 'Admin', 'Dark Mode'] },
+  { slug: 't13-desktop-listing',   name: 'T13 · Listing',    desc: 'Catálogo con filtros laterales y grid de tarjetas.',            tags: ['Desktop', 'Catalog'] },
+  { slug: 't14-desktop-analytics', name: 'T14 · Analytics',  desc: 'Dashboard analítico con KPIs, gráficos y comparativos.',       tags: ['Desktop', 'Analytics'] },
+  { slug: 't15-desktop-crm',       name: 'T15 · CRM',        desc: 'Gestión de contactos con pipeline y tabla filtrable.',          tags: ['Desktop', 'CRM'] },
+  { slug: 't16-desktop-calendar',  name: 'T16 · Calendar',   desc: 'Vista de semana con mini calendario y lista de eventos.',       tags: ['Desktop', 'Calendar'] },
+  { slug: 't17-desktop-settings',  name: 'T17 · Settings',   desc: 'Ajustes con navegación lateral y formulario de perfil.',       tags: ['Desktop', 'Settings'] },
+  { slug: 't18-desktop-docs',      name: 'T18 · Docs',       desc: 'Layout de documentación con sidebar, contenido y TOC.',        tags: ['Desktop', 'Docs'] },
+  { slug: 't19-desktop-landing',   name: 'T19 · Landing',    desc: 'Landing marketing con hero, features, testimonios y CTA.',     tags: ['Desktop', 'Marketing'] },
+];
+
+const special = [
+  { slug: 't20-onboarding', name: 'T20 · Onboarding', desc: 'Flujo de onboarding con progress bar, mood picker e intereses.', tags: ['Onboarding', 'Mobile'] },
+  { slug: 't21-auth',       name: 'T21 · Auth',       desc: 'Pantalla de login con inputs, CTA y opciones sociales.',          tags: ['Auth', 'Mobile'] },
+  { slug: 't22-checkout',   name: 'T22 · Checkout',   desc: 'Checkout con resumen de pedido, pago y confirmación.',            tags: ['Checkout', 'Mobile'] },
 ];
 ---
 <DocsLayout title="Plantillas" currentPath="/templates">
   <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Plantillas</h1>
-  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">Layouts completos multipágina listos para personalizar.</p>
+  <p class="text-[var(--cp-label-secondary)] mb-8 text-lg">22 layouts completos listos para personalizar — 11 mobile, 8 desktop, 3 especiales.</p>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {templates.map(t => (
-      <div class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] overflow-hidden hover:shadow-[var(--cp-shadow-md)] transition-all">
-        <!-- Preview placeholder -->
-        <div class="h-40 bg-[var(--cp-bg-surface-secondary)] flex items-center justify-center border-b border-[var(--cp-separator-default)]">
-          <span class="text-3xl">◱</span>
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4 mt-8">Mobile (T1–T11)</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+    {mobile.map(t => (
+      <a href={`/templates/${t.slug}`} class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] overflow-hidden hover:shadow-[var(--cp-shadow-md)] hover:border-[var(--cp-tint-primary)] active:scale-[0.98] transition-all block">
+        <div class="h-32 bg-[var(--cp-bg-surface-secondary)] flex items-center justify-center border-b border-[var(--cp-separator-default)]">
+          <span class="text-3xl">📱</span>
         </div>
-        <div class="p-5">
-          <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1">{t.name}</h3>
-          <p class="text-sm text-[var(--cp-label-secondary)] mb-3">{t.desc}</p>
-          <div class="flex flex-wrap gap-1.5 mb-4">
+        <div class="p-4">
+          <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1 text-sm">{t.name}</h3>
+          <p class="text-xs text-[var(--cp-label-secondary)] mb-3 leading-relaxed">{t.desc}</p>
+          <div class="flex flex-wrap gap-1">
             {t.tags.map(tag => (
-              <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--cp-tint-soft)] text-[var(--cp-tint-primary)] font-medium">{tag}</span>
+              <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--cp-tint-soft)] text-[var(--cp-tint-text)] font-medium">{tag}</span>
             ))}
           </div>
-          <a
-            href={t.href}
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--cp-radius-btn)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface-secondary)] text-[var(--cp-label-primary)] text-sm font-medium hover:bg-[var(--cp-tint-soft)] hover:text-[var(--cp-tint-primary)] hover:border-[var(--cp-tint-primary)] active:scale-[0.98] transition-all"
-            style="min-height: 36px;"
-          >
-            Ver plantilla
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
-          </a>
         </div>
-      </div>
+      </a>
+    ))}
+  </div>
+
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4 mt-8">Desktop (T12–T19)</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+    {desktop.map(t => (
+      <a href={`/templates/${t.slug}`} class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] overflow-hidden hover:shadow-[var(--cp-shadow-md)] hover:border-[var(--cp-tint-primary)] active:scale-[0.98] transition-all block">
+        <div class="h-32 bg-[var(--cp-bg-surface-secondary)] flex items-center justify-center border-b border-[var(--cp-separator-default)]">
+          <span class="text-3xl">🖥️</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1 text-sm">{t.name}</h3>
+          <p class="text-xs text-[var(--cp-label-secondary)] mb-3 leading-relaxed">{t.desc}</p>
+          <div class="flex flex-wrap gap-1">
+            {t.tags.map(tag => (
+              <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--cp-tint-soft)] text-[var(--cp-tint-text)] font-medium">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <h2 class="text-xl font-semibold text-[var(--cp-label-primary)] mb-4 mt-8">Especiales (T20–T22)</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {special.map(t => (
+      <a href={`/templates/${t.slug}`} class="rounded-[var(--cp-radius-card)] border border-[var(--cp-separator-default)] bg-[var(--cp-bg-surface)] overflow-hidden hover:shadow-[var(--cp-shadow-md)] hover:border-[var(--cp-tint-primary)] active:scale-[0.98] transition-all block">
+        <div class="h-32 bg-[var(--cp-bg-surface-secondary)] flex items-center justify-center border-b border-[var(--cp-separator-default)]">
+          <span class="text-3xl">✨</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-[var(--cp-label-primary)] mb-1 text-sm">{t.name}</h3>
+          <p class="text-xs text-[var(--cp-label-secondary)] mb-3 leading-relaxed">{t.desc}</p>
+          <div class="flex flex-wrap gap-1">
+            {t.tags.map(tag => (
+              <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--cp-tint-soft)] text-[var(--cp-tint-text)] font-medium">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </a>
     ))}
   </div>
 </DocsLayout>
