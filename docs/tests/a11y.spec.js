@@ -201,7 +201,7 @@ test.describe('Component rendering', () => {
   });
 
   test('accordion panels show/hide on click', async ({ page }) => {
-    await goToLight(page);
+    await goToLight(page, '/components/accordion');
 
     const trigger = page.locator('[data-cp-accordion-trigger]').first();
     const panelId = await trigger.getAttribute('aria-controls');
@@ -216,7 +216,7 @@ test.describe('Component rendering', () => {
   });
 
   test('dark mode toggle adds/removes .dark class', async ({ page }) => {
-    await goToLight(page);
+    await goToLight(page, '/components/button');
     const toggle = page.locator('#dark-toggle');
     const before = await page.evaluate(() => document.documentElement.classList.contains('dark'));
     await toggle.click();
@@ -225,7 +225,7 @@ test.describe('Component rendering', () => {
   });
 
   test('theme switcher changes data-theme attribute', async ({ page }) => {
-    await goToLight(page);
+    await goToLight(page, '/components/button');
     const select = page.locator('#theme-select');
     await select.selectOption('prichelco');
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));

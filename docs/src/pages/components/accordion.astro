@@ -44,6 +44,21 @@ import ApiTable from '../../components/ApiTable.astro';
     }
   ]} />
 
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-cp-accordion]').forEach(container => {
+      container.querySelectorAll<HTMLElement>('[data-cp-accordion-trigger]').forEach(trigger => {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          panel.toggleAttribute('hidden', isOpen);
+        });
+      });
+    });
+  </script>
+
   <ApiTable rows={[
     { name: 'data-cp-accordion', type: 'attribute', description: 'Inicializa el comportamiento JS en el contenedor. Gestiona el estado expandido/colapsado de los ítems', values: '—' },
     { name: 'data-cp-accordion-trigger', type: 'attribute', description: 'Marca el botón como trigger del ítem. Al hacer click alterna aria-expanded y muestra/oculta el panel', values: '—' },

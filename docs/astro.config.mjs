@@ -16,7 +16,7 @@ export default defineConfig({
       alias: {
         '@cipline/tokens': path.resolve(__dirname, '../packages/tokens/src/index.css'),
         '@cipline/ui': path.resolve(__dirname, '../packages/ui/src/index.css'),
-        '@cipline/core': path.resolve(__dirname, '../packages/core/dist/index.js'),
+        '@cipline/core': path.resolve(__dirname, '../packages/core/src/index.ts'),
       },
     },
   },
