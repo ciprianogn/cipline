@@ -1,0 +1,62 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Item Card Media Carousel" currentPath="/blocks/app/item-card-media-carousel">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Item Card Media Carousel</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Carrusel horizontal de tarjetas de actividades recomendadas.</p>
+
+  <ComponentPreview title="Recomendados" variants={[{
+    label: "Scroll horizontal de 3 tarjetas",
+    html: `<div style="padding:24px;max-width:600px;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:var(--cp-label-primary);">Recomendados</h2>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm">Ver todos</button>
+  </div>
+  <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;">
+    <div class="cp-card cp-card--media" style="border-radius:16px;overflow:hidden;min-width:200px;flex-shrink:0;">
+      <div class="cp-card__media" style="height:120px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;position:relative;">
+        <span style="font-size:2.5rem;">🏃</span>
+        <button class="cp-card__badge-favorite" aria-label="Guardar" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--cp-bg-elevated);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:var(--cp-label-secondary);font-size:0.9rem;">♡</button>
+      </div>
+      <div style="padding:12px;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">Trail Running</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:8px;">Córdoba · 15 km</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.875rem;font-weight:700;color:var(--cp-label-primary);">$2,400</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">★ 4.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="cp-card cp-card--media" style="border-radius:16px;overflow:hidden;min-width:200px;flex-shrink:0;">
+      <div class="cp-card__media" style="height:120px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;position:relative;">
+        <span style="font-size:2.5rem;">🧘</span>
+        <button class="cp-card__badge-favorite" aria-label="Guardar" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--cp-bg-elevated);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:var(--cp-category-1);font-size:0.9rem;">♥</button>
+      </div>
+      <div style="padding:12px;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">Yoga al amanecer</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:8px;">Buenos Aires · 90 min</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.875rem;font-weight:700;color:var(--cp-label-primary);">$1,200</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">★ 4.9</span>
+        </div>
+      </div>
+    </div>
+    <div class="cp-card cp-card--media" style="border-radius:16px;overflow:hidden;min-width:200px;flex-shrink:0;">
+      <div class="cp-card__media" style="height:120px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;position:relative;">
+        <span style="font-size:2.5rem;">🚴</span>
+        <button class="cp-card__badge-favorite" aria-label="Guardar" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--cp-bg-elevated);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:var(--cp-label-secondary);font-size:0.9rem;">♡</button>
+      </div>
+      <div style="padding:12px;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">Ciclismo en ruta</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-bottom:8px;">Mendoza · 50 km</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.875rem;font-weight:700;color:var(--cp-label-primary);">$3,600</span>
+          <span style="font-size:0.75rem;color:var(--cp-label-secondary);">★ 4.7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

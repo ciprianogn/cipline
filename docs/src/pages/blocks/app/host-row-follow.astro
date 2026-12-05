@@ -1,0 +1,41 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Host Row Follow" currentPath="/blocks/app/host-row-follow">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Host Row Follow</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Fila de host con avatar, nombre, subtítulo, botón de seguir y acciones.</p>
+
+  <ComponentPreview title="Lista de guías / hosts" variants={[{
+    label: "3 hosts con botón Seguir",
+    html: `<div style="padding:24px;max-width:480px;display:flex;flex-direction:column;gap:4px;">
+  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--cp-separator-default);">
+    <div class="cp-avatar" style="width:48px;height:48px;border-radius:50%;background:var(--cp-category-1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1rem;flex-shrink:0;">MP</div>
+    <div style="flex:1;min-width:0;">
+      <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">María Paz Rodríguez</p>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Guía de trekking · Córdoba · ★ 4.9</p>
+    </div>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="flex-shrink:0;">Seguir</button>
+    <button aria-label="Más opciones" style="width:32px;height:32px;border:none;background:none;cursor:pointer;color:var(--cp-label-tertiary);font-size:1.2rem;flex-shrink:0;">⋯</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--cp-separator-default);">
+    <div class="cp-avatar" style="width:48px;height:48px;border-radius:50%;background:var(--cp-category-2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1rem;flex-shrink:0;">JG</div>
+    <div style="flex:1;min-width:0;">
+      <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">Juan García</p>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Instructor de yoga · Buenos Aires · ★ 4.8</p>
+    </div>
+    <button class="cp-btn cp-btn--primary cp-btn--sm" style="flex-shrink:0;">Siguiendo</button>
+    <button aria-label="Más opciones" style="width:32px;height:32px;border:none;background:none;cursor:pointer;color:var(--cp-label-tertiary);font-size:1.2rem;flex-shrink:0;">⋯</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;">
+    <div class="cp-avatar" style="width:48px;height:48px;border-radius:50%;background:var(--cp-category-3);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1rem;flex-shrink:0;">AL</div>
+    <div style="flex:1;min-width:0;">
+      <p style="font-size:0.9rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:2px;">Ana López</p>
+      <p style="font-size:0.75rem;color:var(--cp-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Coach de ciclismo · Mendoza · ★ 4.7</p>
+    </div>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="flex-shrink:0;">Seguir</button>
+    <button aria-label="Más opciones" style="width:32px;height:32px;border:none;background:none;cursor:pointer;color:var(--cp-label-tertiary);font-size:1.2rem;flex-shrink:0;">⋯</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

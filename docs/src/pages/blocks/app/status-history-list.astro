@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Status History List" currentPath="/blocks/app/status-history-list">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Status History List</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Timeline de historial de estados de una orden o reserva con badges de estado.</p>
+
+  <ComponentPreview title="Historial de reserva #RES-4821" variants={[{
+    label: "4 pasos con cp-timeline y cp-badge",
+    html: `<div style="padding:24px;max-width:420px;">
+  <div style="margin-bottom:20px;">
+    <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Reserva</p>
+    <p style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);">#RES-4821 · Trail Running Avanzado</p>
+  </div>
+  <div class="cp-timeline">
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__dot" style="background:var(--cp-status-success);width:12px;height:12px;border-radius:50%;flex-shrink:0;"></div>
+      <div class="cp-timeline__content" style="padding-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--success cp-badge--sm">Solicitado</span>
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Hoy, 09:14</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--cp-label-secondary);">Tu solicitud fue enviada al guía.</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__dot" style="background:var(--cp-status-success);width:12px;height:12px;border-radius:50%;flex-shrink:0;"></div>
+      <div class="cp-timeline__content" style="padding-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--success cp-badge--sm">Confirmado</span>
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Hoy, 09:32</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--cp-label-secondary);">María Paz aceptó tu reserva.</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__dot" style="background:var(--cp-status-warning);width:12px;height:12px;border-radius:50%;flex-shrink:0;"></div>
+      <div class="cp-timeline__content" style="padding-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--warning cp-badge--sm">En camino</span>
+          <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Dic 15, 06:45</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--cp-label-secondary);">El guía está en camino al punto de encuentro.</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__dot" style="background:var(--cp-bg-surface);width:12px;height:12px;border-radius:50%;flex-shrink:0;border:2px dashed var(--cp-separator-default);box-sizing:border-box;"></div>
+      <div class="cp-timeline__content">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span class="cp-badge cp-badge--sm" style="background:var(--cp-bg-surface-secondary);color:var(--cp-label-tertiary);">Completado</span>
+          <span style="font-size:0.7rem;color:var(--cp-label-quaternary);">Pendiente</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--cp-label-quaternary);">La actividad finalizará aquí.</p>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

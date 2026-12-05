@@ -1,0 +1,67 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Order Summary" currentPath="/blocks/app/order-summary">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Order Summary</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Resumen de pedido con ítems, desglose de precios y botón de confirmación.</p>
+
+  <ComponentPreview title="Resumen de pedido" variants={[{
+    label: "Ítems + subtotal + fees + total",
+    html: `<div style="padding:24px;max-width:400px;">
+  <div class="cp-card cp-card--elevated" style="border-radius:20px;overflow:hidden;">
+    <div style="padding:20px;border-bottom:1px solid var(--cp-separator-default);">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin-bottom:16px;">Tu pedido</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🏃</div>
+          <div style="flex:1;">
+            <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Trail Running Avanzado</p>
+            <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Dic 15 · 07:00 · 2 personas</p>
+          </div>
+          <span style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">$6,400</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🎒</div>
+          <div style="flex:1;">
+            <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Kit de equipamiento</p>
+            <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Alquiler · 1 unidad</p>
+          </div>
+          <span style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">$800</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--cp-bg-surface-secondary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📸</div>
+          <div style="flex:1;">
+            <p style="font-size:0.875rem;font-weight:500;color:var(--cp-label-primary);">Paquete de fotos</p>
+            <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Digital · entrega inmediata</p>
+          </div>
+          <span style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">$1,200</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding:20px;border-bottom:1px solid var(--cp-separator-default);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Subtotal</span>
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">$8,400</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Tarifa de servicio</span>
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">$420</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span style="font-size:0.875rem;color:var(--cp-label-secondary);">Seguro de actividad</span>
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">$200</span>
+      </div>
+    </div>
+    <div style="padding:16px 20px;border-bottom:1px solid var(--cp-separator-default);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);">Total</span>
+      <span style="font-size:1.25rem;font-weight:700;color:var(--cp-label-primary);">$9,020</span>
+    </div>
+    <div style="padding:16px 20px;">
+      <button class="cp-btn cp-btn--primary" style="width:100%;min-height:48px;font-size:1rem;">Confirmar pedido</button>
+      <p style="font-size:0.7rem;color:var(--cp-label-tertiary);text-align:center;margin-top:8px;">Podrás cancelar sin cargo hasta 48 h antes</p>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

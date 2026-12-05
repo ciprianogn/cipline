@@ -1,0 +1,52 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Slot Picker Grouped" currentPath="/blocks/app/slot-picker-grouped">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Slot Picker Grouped</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Selector de turnos agrupados por franja horaria con estados disponible, seleccionado y ocupado.</p>
+
+  <ComponentPreview title="Selección de turno" variants={[{
+    label: "Mañana y tarde con cp-slot-picker",
+    html: `<div style="padding:24px;max-width:400px;">
+  <div class="cp-slot-picker">
+    <p class="cp-slot-picker__group-label">Mañana</p>
+    <div class="cp-slot-picker__grid">
+      <button class="cp-slot-picker__slot">08:00</button>
+      <button class="cp-slot-picker__slot">08:30</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--taken" disabled>09:00</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--taken" disabled>09:30</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--selected">10:00</button>
+      <button class="cp-slot-picker__slot">10:30</button>
+      <button class="cp-slot-picker__slot">11:00</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--taken" disabled>11:30</button>
+    </div>
+    <p class="cp-slot-picker__group-label" style="margin-top:16px;">Tarde</p>
+    <div class="cp-slot-picker__grid">
+      <button class="cp-slot-picker__slot">14:00</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--taken" disabled>14:30</button>
+      <button class="cp-slot-picker__slot">15:00</button>
+      <button class="cp-slot-picker__slot">15:30</button>
+      <button class="cp-slot-picker__slot cp-slot-picker__slot--taken" disabled>16:00</button>
+      <button class="cp-slot-picker__slot">16:30</button>
+      <button class="cp-slot-picker__slot">17:00</button>
+      <button class="cp-slot-picker__slot">17:30</button>
+    </div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:12px;align-items:center;">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="width:12px;height:12px;border-radius:3px;background:var(--cp-bg-surface-secondary);border:1px solid var(--cp-separator-default);display:inline-block;"></span>
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Disponible</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="width:12px;height:12px;border-radius:3px;background:var(--cp-category-1);display:inline-block;"></span>
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Seleccionado</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="width:12px;height:12px;border-radius:3px;background:var(--cp-bg-surface);display:inline-block;opacity:0.5;"></span>
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Ocupado</span>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

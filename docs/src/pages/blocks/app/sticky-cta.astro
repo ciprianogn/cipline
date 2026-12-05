@@ -1,0 +1,39 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Sticky CTA" currentPath="/blocks/app/sticky-cta">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Sticky CTA</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Barra inferior fija con precio y botón de acción principal.</p>
+
+  <ComponentPreview title="Barra de acción sticky" variants={[{
+    label: "Precio + Reservar en contexto",
+    html: `<div style="max-width:400px;">
+  <div style="padding:24px;background:var(--cp-bg-canvas);border-radius:16px 16px 0 0;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin-bottom:8px;">Trail Running Avanzado</h3>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);line-height:1.6;margin-bottom:12px;">
+      Una experiencia única de 20 km por senderos técnicos en las Sierras de Córdoba. Incluye equipamiento, hidratación y guía certificado.
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span class="cp-badge cp-badge--info cp-badge--sm">Avanzado</span>
+      <span class="cp-badge cp-badge--success cp-badge--sm">Incluye equipamiento</span>
+      <span class="cp-badge cp-badge--warning cp-badge--sm">Cupos limitados</span>
+    </div>
+    <div class="cp-progress cp-progress--sm" style="margin-top:12px;">
+      <div class="cp-progress__bar" style="width:72%;background:var(--cp-status-warning);"></div>
+    </div>
+    <p style="font-size:0.75rem;color:var(--cp-label-tertiary);margin-top:4px;">7 de 10 cupos ocupados</p>
+  </div>
+  <div style="padding:16px 24px;background:var(--cp-bg-elevated);border-top:1px solid var(--cp-separator-default);display:flex;align-items:center;justify-content:space-between;border-radius:0 0 16px 16px;">
+    <div>
+      <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin-bottom:2px;">Precio por persona</p>
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-size:1.5rem;font-weight:700;color:var(--cp-label-primary);">$3,200</span>
+        <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">ARS</span>
+      </div>
+    </div>
+    <button class="cp-btn cp-btn--primary cp-btn--lg" style="min-width:140px;min-height:44px;">Reservar ahora</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

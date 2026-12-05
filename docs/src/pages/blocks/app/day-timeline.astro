@@ -1,0 +1,52 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Day Timeline" currentPath="/blocks/app/day-timeline">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Day Timeline</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Línea de tiempo horaria del día con eventos e íconos.</p>
+
+  <ComponentPreview title="Agenda del día" variants={[{
+    label: "4 eventos con timeline por horas",
+    html: `<div style="padding:24px;max-width:420px;">
+  <div class="cp-timeline cp-timeline--hours">
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__event-icon" style="background:var(--cp-category-1);color:#fff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🏃</div>
+      <div class="cp-timeline__dot"></div>
+      <div class="cp-timeline__content">
+        <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin-bottom:2px;">07:00</p>
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Salida a correr</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);">Parque Central · 45 min</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__event-icon" style="background:var(--cp-category-2);color:#fff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🧘</div>
+      <div class="cp-timeline__dot"></div>
+      <div class="cp-timeline__content">
+        <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin-bottom:2px;">09:30</p>
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Sesión de yoga</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);">En casa · 30 min</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__event-icon" style="background:var(--cp-category-3);color:#fff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🍎</div>
+      <div class="cp-timeline__dot"></div>
+      <div class="cp-timeline__content">
+        <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin-bottom:2px;">13:00</p>
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Almuerzo saludable</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);">640 kcal registradas</p>
+      </div>
+    </div>
+    <div class="cp-timeline__item">
+      <div class="cp-timeline__event-icon" style="background:var(--cp-category-4);color:#fff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">💪</div>
+      <div class="cp-timeline__dot"></div>
+      <div class="cp-timeline__content">
+        <p style="font-size:0.7rem;color:var(--cp-label-tertiary);margin-bottom:2px;">18:00</p>
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Entrenamiento de fuerza</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-secondary);">Gimnasio · 60 min</p>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

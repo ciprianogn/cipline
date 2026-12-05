@@ -1,0 +1,43 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Trend Chart Card" currentPath="/blocks/app/trend-chart-card">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Trend Chart Card</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Tarjeta con sparkline SVG, métrica principal y delta semanal.</p>
+
+  <ComponentPreview title="Tendencia semanal de pasos" variants={[{
+    label: "Sparkline + stat",
+    html: `<div style="padding:24px;max-width:360px;">
+  <div class="cp-card cp-card--elevated" style="padding:20px;border-radius:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+      <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Pasos · esta semana</p>
+      <span class="cp-badge cp-badge--success cp-badge--sm">↑ 9%</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px;">
+      <span style="font-size:2rem;font-weight:700;color:var(--cp-label-primary);">58,940</span>
+      <span style="font-size:0.875rem;color:var(--cp-label-secondary);">pasos</span>
+    </div>
+    <svg viewBox="0 0 280 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:60px;">
+      <defs>
+        <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--cp-category-1)" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="var(--cp-category-1)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 50 L40 42 L80 35 L120 28 L160 32 L200 18 L240 10 L280 14" stroke="var(--cp-category-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M0 50 L40 42 L80 35 L120 28 L160 32 L200 18 L240 10 L280 14 L280 60 L0 60Z" fill="url(#sparkGrad)"/>
+    </svg>
+    <div style="display:flex;justify-content:space-between;margin-top:8px;">
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Lun</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Mar</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Mié</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Jue</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Vie</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Sáb</span>
+      <span style="font-size:0.7rem;color:var(--cp-label-tertiary);">Dom</span>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

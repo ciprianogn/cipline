@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Compare Bars" currentPath="/blocks/app/compare-bars">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Compare Bars</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Barras comparativas A vs B para métricas semanales.</p>
+
+  <ComponentPreview title="Esta semana vs semana anterior" variants={[{
+    label: "3 métricas con cp-compare-bar",
+    html: `<div style="padding:24px;max-width:480px;">
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="width:10px;height:10px;border-radius:2px;background:var(--cp-category-1);display:inline-block;"></span>
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Esta semana</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="width:10px;height:10px;border-radius:2px;background:var(--cp-bg-surface);display:inline-block;"></span>
+      <span style="font-size:0.75rem;color:var(--cp-label-secondary);">Semana anterior</span>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div>
+      <div class="cp-compare-bar__label" style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Pasos</span>
+        <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">58,940 vs 54,100</span>
+      </div>
+      <div class="cp-compare-bar" style="--pct:78;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--a"></div>
+        </div>
+      </div>
+      <div class="cp-compare-bar" style="--pct:65;margin-top:4px;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--b"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cp-compare-bar__label" style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Calorías</span>
+        <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">12,880 vs 13,500 kcal</span>
+      </div>
+      <div class="cp-compare-bar" style="--pct:62;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--a"></div>
+        </div>
+      </div>
+      <div class="cp-compare-bar" style="--pct:70;margin-top:4px;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--b"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cp-compare-bar__label" style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:0.875rem;color:var(--cp-label-primary);">Distancia</span>
+        <span style="font-size:0.75rem;color:var(--cp-label-tertiary);">42.1 vs 38.6 km</span>
+      </div>
+      <div class="cp-compare-bar" style="--pct:85;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--a"></div>
+        </div>
+      </div>
+      <div class="cp-compare-bar" style="--pct:72;margin-top:4px;">
+        <div class="cp-compare-bar__track">
+          <div class="cp-compare-bar__fill cp-compare-bar__fill--b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

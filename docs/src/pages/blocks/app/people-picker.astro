@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="People Picker" currentPath="/blocks/app/people-picker">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">People Picker</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Selector de personas con grupo de avatares, búsqueda y lista con checkboxes.</p>
+
+  <ComponentPreview title="Invitar personas" variants={[{
+    label: "Avatar group + search + lista",
+    html: `<div style="padding:24px;max-width:420px;">
+  <p style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);margin-bottom:16px;">Invitar al grupo</p>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <div class="cp-avatar-group" style="display:flex;">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--cp-category-1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;border:2px solid var(--cp-bg-canvas);margin-left:-8px;first:margin-left:0;">MP</div>
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--cp-category-2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;border:2px solid var(--cp-bg-canvas);margin-left:-8px;">JG</div>
+      <div class="cp-avatar-group__overflow" style="width:40px;height:40px;border-radius:50%;background:var(--cp-bg-surface);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:var(--cp-label-secondary);border:2px solid var(--cp-bg-canvas);margin-left:-8px;">+2</div>
+    </div>
+    <button class="cp-avatar-group__add" aria-label="Agregar persona" style="width:40px;height:40px;border-radius:50%;border:2px dashed var(--cp-separator-default);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--cp-label-tertiary);font-size:1.2rem;margin-left:-8px;">+</button>
+    <span style="font-size:0.8rem;color:var(--cp-label-secondary);">4 seleccionados</span>
+  </div>
+  <input class="cp-input" type="search" placeholder="Buscar por nombre…" style="width:100%;margin-bottom:16px;box-sizing:border-box;" />
+  <div style="display:flex;flex-direction:column;gap:4px;">
+    <label style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;background:var(--cp-bg-surface-secondary);">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--cp-category-1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;flex-shrink:0;">MP</div>
+      <div style="flex:1;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:1px;">María Paz Rodríguez</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Guía de trekking</p>
+      </div>
+      <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--cp-category-1);" />
+    </label>
+    <label style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--cp-category-2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;flex-shrink:0;">JG</div>
+      <div style="flex:1;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:1px;">Juan García</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Instructor de yoga</p>
+      </div>
+      <input type="checkbox" style="width:18px;height:18px;accent-color:var(--cp-category-1);" />
+    </label>
+    <label style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--cp-category-3);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;flex-shrink:0;">AL</div>
+      <div style="flex:1;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:1px;">Ana López</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Coach de ciclismo</p>
+      </div>
+      <input type="checkbox" style="width:18px;height:18px;accent-color:var(--cp-category-1);" />
+    </label>
+    <label style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--cp-category-4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.8rem;flex-shrink:0;">CR</div>
+      <div style="flex:1;">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);margin-bottom:1px;">Carlos Ruiz</p>
+        <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Fotógrafo de aventura</p>
+      </div>
+      <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--cp-category-1);" />
+    </label>
+  </div>
+  <button class="cp-btn cp-btn--primary" style="width:100%;margin-top:16px;min-height:44px;">Confirmar invitación</button>
+</div>`
+  }]} />
+</DocsLayout>

@@ -1,0 +1,94 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Month Calendar List" currentPath="/blocks/app/month-calendar-list">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Month Calendar List</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Grilla de calendario mensual compacta con lista de próximos eventos.</p>
+
+  <ComponentPreview title="Diciembre 2026" variants={[{
+    label: "Grilla 7col + próximos eventos",
+    html: `<div style="padding:24px;max-width:400px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <span style="font-size:1rem;font-weight:700;color:var(--cp-label-primary);">Diciembre 2026</span>
+    <div style="display:flex;gap:4px;">
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">‹</button>
+      <button class="cp-btn cp-btn--ghost cp-btn--sm">›</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:4px;">
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">L</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">M</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">X</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">J</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">V</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">S</span>
+    <span style="font-size:0.65rem;font-weight:600;color:var(--cp-label-tertiary);text-transform:uppercase;">D</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;">
+    <span style="color:var(--cp-label-quaternary);font-size:0.8rem;padding:6px 0;"></span>
+    <span style="color:var(--cp-label-quaternary);font-size:0.8rem;padding:6px 0;"></span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">1</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">2</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">3</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">4</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">5</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">6</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">7</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">8</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">9</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">10</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">11</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">12</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">13</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">14</span>
+    <span style="background:var(--cp-category-1);color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;margin:0 auto;">15</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">16</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">17</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">18</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">19</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">20</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">21</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">22</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">23</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">24</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">25</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">26</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">27</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">28</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">29</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">30</span>
+    <span style="color:var(--cp-label-secondary);font-size:0.8rem;padding:6px 0;">31</span>
+  </div>
+  <div style="margin-top:20px;border-top:1px solid var(--cp-separator-default);padding-top:16px;">
+    <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);margin-bottom:12px;">Próximos eventos</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <span style="width:4px;height:40px;border-radius:2px;background:var(--cp-category-1);flex-shrink:0;"></span>
+        <div>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Carrera 10K</p>
+          <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Dic 15 · 07:00</p>
+        </div>
+        <span class="cp-badge cp-badge--success cp-badge--sm" style="margin-left:auto;">Deporte</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <span style="width:4px;height:40px;border-radius:2px;background:var(--cp-category-3);flex-shrink:0;"></span>
+        <div>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Chequeo médico</p>
+          <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Dic 20 · 10:00</p>
+        </div>
+        <span class="cp-badge cp-badge--info cp-badge--sm" style="margin-left:auto;">Salud</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <span style="width:4px;height:40px;border-radius:2px;background:var(--cp-category-2);flex-shrink:0;"></span>
+        <div>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--cp-label-primary);">Clase de natación</p>
+          <p style="font-size:0.75rem;color:var(--cp-label-tertiary);">Dic 22 · 18:30</p>
+        </div>
+        <span class="cp-badge cp-badge--warning cp-badge--sm" style="margin-left:auto;">Deporte</span>
+      </div>
+    </div>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

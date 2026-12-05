@@ -1,0 +1,31 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Discover Header" currentPath="/blocks/app/discover-header">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Discover Header</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Cabecera de exploración con barra de búsqueda y chips de categorías en scroll horizontal.</p>
+
+  <ComponentPreview title="Explorar" variants={[{
+    label: "Search + filtros de categoría",
+    html: `<div style="padding:24px;max-width:480px;">
+  <div style="margin-bottom:16px;">
+    <p style="font-size:1.5rem;font-weight:700;color:var(--cp-label-primary);margin-bottom:4px;">Explorar</p>
+    <p style="font-size:0.875rem;color:var(--cp-label-secondary);">Encuentra actividades cerca de ti</p>
+  </div>
+  <div class="cp-search cp-search--with-filter" style="margin-bottom:16px;">
+    <input class="cp-search__input cp-input" type="search" placeholder="Buscar actividades, lugares…" />
+    <button class="cp-search__filter-btn" aria-label="Filtros">⚙</button>
+  </div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;">
+    <button class="cp-btn cp-btn--primary cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">Todos</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">🏃 Running</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">🧘 Yoga</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">🚴 Ciclismo</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">🏊 Natación</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">💪 Gym</button>
+    <button class="cp-btn cp-btn--ghost cp-btn--sm" style="border-radius:9999px;white-space:nowrap;flex-shrink:0;">🥾 Senderismo</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>

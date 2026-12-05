@@ -1,0 +1,48 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+---
+<DocsLayout title="Week Date Strip" currentPath="/blocks/app/week-date-strip">
+  <h1 class="text-3xl font-bold text-[var(--cp-label-primary)] mb-2">Week Date Strip</h1>
+  <p class="text-[var(--cp-label-secondary)] mb-8">Selector de día semanal con flechas de navegación, día actual y día seleccionado.</p>
+
+  <ComponentPreview title="Strip semanal Lun–Dom" variants={[{
+    label: "Con flechas y estados today/selected",
+    html: `<div style="padding:24px;max-width:480px;">
+  <div class="cp-date-strip cp-date-strip--with-arrows">
+    <button class="cp-date-strip__arrow" aria-label="Semana anterior">‹</button>
+    <div class="cp-date-strip__scroll">
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Lun</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">2</span>
+      </div>
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Mar</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">3</span>
+      </div>
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Mié</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">4</span>
+      </div>
+      <div class="cp-date-strip__day cp-date-strip__day--today cp-date-strip__day--selected">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;">Jue</span>
+        <span style="font-size:1rem;font-weight:700;">5</span>
+      </div>
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Vie</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">6</span>
+      </div>
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Sáb</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">7</span>
+      </div>
+      <div class="cp-date-strip__day">
+        <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--cp-label-tertiary);">Dom</span>
+        <span style="font-size:1rem;font-weight:500;color:var(--cp-label-secondary);">8</span>
+      </div>
+    </div>
+    <button class="cp-date-strip__arrow" aria-label="Semana siguiente">›</button>
+  </div>
+</div>`
+  }]} />
+</DocsLayout>
