@@ -12,7 +12,7 @@ import ApiTable from '../../components/ApiTable.astro';
     variants={[
       {
         label: 'Primary',
-        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-tint-primary)] text-white text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Acción Principal</button>`,
+        html: `<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-btn-primary-bg)] text-white text-sm font-medium transition-all duration-[var(--cp-duration-fast)] ease-[var(--cp-ease-spring)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cp-tint-primary)] focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none">Acción Principal</button>`,
       },
       {
         label: 'Secondary',
@@ -28,14 +28,14 @@ import ApiTable from '../../components/ApiTable.astro';
       },
       {
         label: 'Disabled',
-        html: `<button disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-tint-primary)] text-white text-sm font-medium opacity-40 pointer-events-none">Deshabilitado</button>`,
+        html: `<button disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[var(--cp-radius-btn)] bg-[var(--cp-btn-primary-bg)] text-white text-sm font-medium opacity-40 pointer-events-none">Deshabilitado</button>`,
       },
     ]}
   />
 
   <ApiTable
     rows={[
-      { name: 'bg-[var(--cp-tint-primary)]', type: 'class', description: 'Fondo primario de acento', values: 'token CSS' },
+      { name: 'bg-[var(--cp-btn-primary-bg)]', type: 'class', description: 'Fondo primario de acento (WCAG AA en light y dark)', values: 'token CSS' },
       { name: 'rounded-[var(--cp-radius-btn)]', type: 'class', description: 'Radio del botón', values: 'token CSS' },
       { name: 'min-h-[44px]', type: 'class', description: 'Altura mínima táctil (HIG)', values: '44px' },
       { name: 'active:scale-[0.98]', type: 'modifier', description: 'Escala al presionar', values: '0.98' },
