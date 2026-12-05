@@ -1,0 +1,107 @@
+/* Map Pin — pin de mapa estilo iOS */
+/* Variante categoría: style="--cat: var(--cp-category-N)" */
+
+@layer components {
+  .cp-map-pin {
+    --pin-size:    40px;
+    --pin-radius:  calc(var(--pin-size) / 2);  /* R_externo */
+    --pin-padding: 8px;
+    /* R_interno = R_externo − padding → icono concéntrico */
+
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Círculo principal del pin */
+  .cp-map-pin__bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pin-size);
+    height: var(--pin-size);
+    border-radius: var(--pin-radius);
+    background-color: var(--cp-tint-primary);
+    color: var(--cp-label-inverse);
+    padding: var(--pin-padding);
+    box-shadow: var(--cp-shadow-md);
+    transition:
+      transform var(--cp-motion-fast) var(--cp-ease-spring),
+      box-shadow var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  /* Punta triangular abajo */
+  .cp-map-pin__tail {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--cp-tint-primary);
+    margin-top: -1px;
+    transition: border-top-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  /* Sombra del pin sobre el mapa */
+  .cp-map-pin__shadow {
+    width: 12px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 50%;
+    margin-top: 2px;
+    filter: blur(2px);
+  }
+
+  /* Estados interactivos */
+  .cp-map-pin:hover .cp-map-pin__bubble {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--cp-shadow-lg);
+  }
+
+  .cp-map-pin:active .cp-map-pin__bubble {
+    transform: translateY(0) scale(0.97);
+    box-shadow: var(--cp-shadow-sm);
+  }
+
+  .cp-map-pin:focus-visible {
+    outline: none;
+  }
+
+  .cp-map-pin:focus-visible .cp-map-pin__bubble {
+    box-shadow: var(--cp-shadow-md), 0 0 0 3px var(--cp-bg-surface), 0 0 0 5px var(--cp-ring-focus);
+  }
+
+  /* Variante: color de categoría */
+  .cp-map-pin--category .cp-map-pin__bubble {
+    background-color: var(--cat, var(--cp-tint-primary));
+  }
+
+  .cp-map-pin--category .cp-map-pin__tail {
+    border-top-color: var(--cat, var(--cp-tint-primary));
+  }
+
+  /* Variante: seleccionado — más grande y sombra pronunciada */
+  .cp-map-pin--selected {
+    --pin-size: 52px;
+    z-index: 10;
+  }
+
+  .cp-map-pin--selected .cp-map-pin__bubble {
+    box-shadow: var(--cp-shadow-lg), 0 0 0 3px var(--cp-bg-surface);
+    transform: translateY(-4px);
+  }
+
+  .cp-map-pin--selected .cp-map-pin__tail {
+    border-left-width: 8px;
+    border-right-width: 8px;
+    border-top-width: 10px;
+  }
+
+  .cp-map-pin--selected .cp-map-pin__shadow {
+    width: 20px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.24);
+  }
+}

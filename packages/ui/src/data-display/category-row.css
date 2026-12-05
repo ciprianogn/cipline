@@ -1,0 +1,87 @@
+/* Category Row — fila horizontal de chips de categoría con icono */
+/* Uso: style="--cat: var(--cp-category-N)" en cada item */
+
+@layer components {
+  .cp-category-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .cp-category-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Chip individual */
+  .cp-category-row__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--cp-separator-opaque);
+    border-radius: var(--cp-radius-pill);
+    background: transparent;
+    color: var(--cp-label-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition:
+      background-color var(--cp-motion-fast) var(--cp-ease-spring),
+      border-color var(--cp-motion-fast) var(--cp-ease-spring),
+      color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  /* El icono dentro del chip hereda --cat para su color */
+  .cp-category-row__item .cp-category-row__icon {
+    color: var(--cat, var(--cp-tint-primary));
+    flex-shrink: 0;
+  }
+
+  .cp-category-row__item:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    border-color: var(--cat, var(--cp-tint-primary));
+  }
+
+  .cp-category-row__item:active {
+    background-color: var(--cp-bg-surface-secondary);
+    filter: brightness(0.97);
+  }
+
+  .cp-category-row__item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-category-row__item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Item activo — fondo soft de categoría + borde en color de categoría */
+  .cp-category-row__item--active {
+    background-color: var(--cp-category-bg, var(--cp-tint-soft));
+    border-color: var(--cat, var(--cp-tint-primary));
+    color: var(--cp-label-primary);
+
+    /* El consumidor debe setear --cp-category-bg con la soft del token correcto.
+       Fallback al tint-soft si no se pasa. Ejemplo de uso:
+       style="--cat: var(--cp-category-2); --cp-category-bg: var(--cp-category-2-soft)" */
+  }
+
+  .cp-category-row__item--active .cp-category-row__icon {
+    color: var(--cat, var(--cp-tint-primary));
+  }
+
+  .cp-category-row__item--active:hover {
+    filter: brightness(0.97);
+    background-color: var(--cp-category-bg, var(--cp-tint-soft));
+  }
+}

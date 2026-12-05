@@ -1,0 +1,85 @@
+/* Compare Bar — barras A vs B comparativas */
+/* Uso: style="--pct: 72%" en cada .cp-compare-bar__fill */
+
+@layer components {
+  .cp-compare-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Fila individual (etiqueta + barra + valor) */
+  .cp-compare-bar__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Etiqueta lateral */
+  .cp-compare-bar__label {
+    flex-shrink: 0;
+    min-width: 48px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cp-label-secondary);
+    text-align: right;
+  }
+
+  /* Riel de la barra */
+  .cp-compare-bar__track {
+    flex: 1;
+    height: 8px;
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-bg-surface-secondary);
+    overflow: hidden;
+  }
+
+  /* Relleno de la barra — ancho controlado por --pct */
+  .cp-compare-bar__fill {
+    height: 100%;
+    width: var(--pct, 0%);
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-tint-primary);
+    transition: width var(--cp-motion-normal) var(--cp-ease-spring);
+  }
+
+  /* Variante A — celeste (category-4) */
+  .cp-compare-bar__fill--a {
+    background-color: var(--cp-category-4);
+  }
+
+  /* Variante B — verde (category-1) */
+  .cp-compare-bar__fill--b {
+    background-color: var(--cp-category-1);
+  }
+
+  /* Valor numérico al final */
+  .cp-compare-bar__value {
+    flex-shrink: 0;
+    min-width: 40px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cp-label-primary);
+    text-align: left;
+  }
+
+  /* Layout apilado con título de cada lado */
+  .cp-compare-bar__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cp-label-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .cp-compare-bar__header-a {
+    color: var(--cp-category-4);
+  }
+
+  .cp-compare-bar__header-b {
+    color: var(--cp-category-1);
+  }
+}

@@ -1,0 +1,96 @@
+/* Mood Picker — fila de emojis/iconos de ánimo seleccionable */
+
+@layer components {
+  .cp-mood-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Botón individual de estado de ánimo */
+  .cp-mood-picker__option {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 4px;
+    border: 1.5px solid transparent;
+    border-radius: var(--cp-radius-btn);
+    background: transparent;
+    color: var(--cp-label-primary);
+    font-size: 1.5rem;       /* tamaño del emoji/icono */
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--cp-motion-fast) var(--cp-ease-spring),
+      border-color var(--cp-motion-fast) var(--cp-ease-spring),
+      transform var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  /* Etiqueta de texto bajo el emoji (opcional) */
+  .cp-mood-picker__option-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--cp-label-secondary);
+    white-space: nowrap;
+  }
+
+  .cp-mood-picker__option:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    transform: scale(1.08);
+  }
+
+  .cp-mood-picker__option:active {
+    background-color: var(--cp-tint-soft);
+    border-color: var(--cp-tint-primary);
+    transform: scale(0.96);
+  }
+
+  .cp-mood-picker__option:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-mood-picker__option:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Opción seleccionada — fondo tint soft + borde tint primary */
+  .cp-mood-picker__option--selected {
+    background-color: var(--cp-tint-soft);
+    border-color: var(--cp-tint-primary);
+    transform: scale(1.1);
+  }
+
+  .cp-mood-picker__option--selected .cp-mood-picker__option-label {
+    color: var(--cp-tint-text);
+    font-weight: 600;
+  }
+
+  .cp-mood-picker__option--selected:hover {
+    background-color: var(--cp-tint-soft);
+    border-color: var(--cp-tint-primary);
+    transform: scale(1.1);
+  }
+
+  /* Layout variante: en columna (para sliders de mood verticales) */
+  .cp-mood-picker--vertical {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  .cp-mood-picker--vertical .cp-mood-picker__option {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 8px 16px;
+  }
+}

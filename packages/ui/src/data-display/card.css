@@ -66,4 +66,80 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
+
+  /* Media (hero photo) card variant */
+  .cp-card--media {
+    position: relative;
+  }
+
+  .cp-card--media .cp-card__media {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    /* Concentric radii: match top of container, square off on the bottom */
+    border-radius: var(--cp-radius-card) var(--cp-radius-card) 0 0;
+  }
+
+  /* Chip row at the bottom edge of the hero image */
+  .cp-card--media .cp-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 12px 12px;
+  }
+
+  /* Individual small chip / badge */
+  .cp-card__chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--cp-radius-pill);
+    background-color: var(--cp-bg-surface);
+    border: 1px solid var(--cp-separator-default);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--cp-label-secondary);
+    white-space: nowrap;
+  }
+
+  /* Floating favourite (heart) button — top-right corner */
+  .cp-card__badge-favorite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--cp-label-primary);
+    transition: transform var(--cp-motion-fast) var(--cp-ease-spring),
+                background-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-card__badge-favorite:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    transform: scale(1.08);
+  }
+
+  .cp-card__badge-favorite:active {
+    transform: scale(0.94);
+  }
+
+  .cp-card__badge-favorite:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+
+  .cp-card__badge-favorite:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 }

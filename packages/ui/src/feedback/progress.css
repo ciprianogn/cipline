@@ -77,4 +77,50 @@
     fill: none;
     stroke: var(--cp-bg-surface-secondary);
   }
+
+  /* Size variants */
+  .cp-progress-ring--sm {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cp-progress-ring--sm svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cp-progress-ring--lg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .cp-progress-ring--lg svg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .cp-progress-ring--hero {
+    width: 160px;
+    height: 160px;
+  }
+
+  .cp-progress-ring--hero svg {
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Segmented variant — multiple arcs, each <circle> receives --seg-color via inline style */
+  .cp-progress-ring--segmented {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cp-progress-ring--segmented .cp-progress-ring__segment {
+    fill: none;
+    stroke: var(--seg-color, var(--cp-tint-primary));
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--cp-motion-normal) var(--cp-ease-spring);
+  }
 }

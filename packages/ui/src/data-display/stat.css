@@ -53,4 +53,24 @@
     align-self: flex-start;
     flex-shrink: 0;
   }
+
+  /* Unit element displayed beside the main value */
+  .cp-stat__unit {
+    font-size: 0.875rem;
+    color: var(--cp-label-tertiary);
+    font-weight: 400;
+    vertical-align: top;
+    margin-top: 6px;
+    display: inline-block;
+  }
+
+  /* Category variant — icon and value adopt --cat color (passed via style attribute) */
+  .cp-stat--category .cp-stat__icon {
+    background-color: color-mix(in srgb, var(--cat, var(--cp-tint-primary)) 15%, transparent);
+    color: var(--cat, var(--cp-tint-primary));
+  }
+
+  .cp-stat--category .cp-stat__value {
+    color: var(--cat, var(--cp-label-primary));
+  }
 }

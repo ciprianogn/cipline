@@ -1,0 +1,109 @@
+/* Activity Rings — tres anillos concéntricos SVG estilo Apple Fitness */
+/* Los colores se pasan como custom props en el elemento raíz:
+   style="--ring-1: #FF2D55; --ring-2: #30D158; --ring-3: #5AC8FA"
+   Si no se pasan, se usan los valores por defecto (Apple Fitness palette). */
+
+@layer components {
+  .cp-activity-rings {
+    --ring-1: #FF2D55;   /* Move   — magenta */
+    --ring-2: #30D158;   /* Exercise — verde */
+    --ring-3: #5AC8FA;   /* Stand  — celeste */
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Contenedor SVG cuadrado — el tamaño se controla desde el exterior
+     (width/height en el elemento <svg> o con una clase de utilidad) */
+  .cp-activity-rings__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Track de fondo de cada anillo (el surco gris) */
+  .cp-activity-rings__ring-track {
+    fill: none;
+    stroke: var(--cp-bg-surface-secondary);
+    stroke-linecap: round;
+  }
+
+  /* Anillo de progreso — stroke-dasharray y stroke-dashoffset
+     se aplican vía atributos en el SVG desde el JS/HTML */
+  .cp-activity-rings__ring {
+    fill: none;
+    stroke-linecap: round;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    transition:
+      stroke-dashoffset var(--cp-motion-normal) var(--cp-ease-spring),
+      stroke var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  /* Anillo 1 (exterior) — Move */
+  .cp-activity-rings__ring--1 {
+    stroke: var(--ring-1);
+  }
+
+  /* Anillo 2 (medio) — Exercise */
+  .cp-activity-rings__ring--2 {
+    stroke: var(--ring-2);
+  }
+
+  /* Anillo 3 (interior) — Stand */
+  .cp-activity-rings__ring--3 {
+    stroke: var(--ring-3);
+  }
+
+  /* Estado: completado (valor ≥ 100%) — brillo con glow */
+  .cp-activity-rings__ring--complete {
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+
+  /* Leyenda opcional debajo de los anillos */
+  .cp-activity-rings__legend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  .cp-activity-rings__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--cp-label-primary);
+  }
+
+  .cp-activity-rings__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cp-activity-rings__legend-dot--1 {
+    background-color: var(--ring-1);
+  }
+
+  .cp-activity-rings__legend-dot--2 {
+    background-color: var(--ring-2);
+  }
+
+  .cp-activity-rings__legend-dot--3 {
+    background-color: var(--ring-3);
+  }
+
+  .cp-activity-rings__legend-label {
+    color: var(--cp-label-secondary);
+    font-size: 0.75rem;
+  }
+
+  .cp-activity-rings__legend-value {
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--cp-label-primary);
+  }
+}

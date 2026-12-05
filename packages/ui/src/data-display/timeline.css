@@ -75,4 +75,60 @@
     margin-top: 8px;
     line-height: 1.5;
   }
+
+  /* Hour-by-hour mode */
+  .cp-timeline--hours {
+    position: relative;
+  }
+
+  .cp-timeline__hour-label {
+    font-size: 0.75rem;
+    color: var(--cp-label-secondary);
+    line-height: 1;
+    padding: 4px 0;
+    flex-shrink: 0;
+  }
+
+  .cp-timeline__hour-line {
+    height: 1px;
+    background-color: var(--cp-separator-default);
+    flex: 1;
+    align-self: center;
+  }
+
+  /* "Now" indicator — positioned via style="top: var(--now-pct)" on the element */
+  .cp-timeline__now-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--cp-status-danger);
+    pointer-events: none;
+    top: var(--now-pct, 0%);
+  }
+
+  .cp-timeline__now-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cp-status-danger);
+  }
+
+  /* Event icon — circular 32px inside a timeline event */
+  .cp-timeline__event-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--cp-bg-surface-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
 }

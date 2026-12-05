@@ -48,4 +48,55 @@
     font-size: 0.625rem;
     font-weight: 500;
   }
+
+  /* FAB variant — central item floats above the bar */
+  .cp-tabbar--fab {
+    overflow: visible; /* allow FAB to bleed upward */
+  }
+
+  .cp-tabbar__item--fab {
+    margin-top: -16px;
+    flex: none;
+    padding: 0;
+  }
+
+  .cp-tabbar__item--fab .cp-tabbar__fab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--cp-radius-modal);
+    background-color: var(--cp-btn-primary-bg);
+    color: var(--cp-btn-primary-label);
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--cp-shadow-md);
+    transition: transform var(--cp-motion-fast) var(--cp-ease-spring),
+                box-shadow var(--cp-motion-fast) var(--cp-ease-spring),
+                background-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-tabbar__item--fab .cp-tabbar__fab-btn:hover {
+    background-color: var(--cp-btn-primary-bg-hover, var(--cp-btn-primary-bg));
+    box-shadow: var(--cp-shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .cp-tabbar__item--fab .cp-tabbar__fab-btn:active {
+    transform: scale(0.94) translateY(0);
+    box-shadow: var(--cp-shadow-sm);
+  }
+
+  .cp-tabbar__item--fab .cp-tabbar__fab-btn:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: 2px;
+  }
+
+  .cp-tabbar__item--fab .cp-tabbar__fab-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
 }

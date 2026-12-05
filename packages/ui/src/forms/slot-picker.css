@@ -1,0 +1,96 @@
+/* Slot Picker — grilla de horarios agrupados (Mañana / Día / Noche) */
+
+@layer components {
+  .cp-slot-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Sección de grupo (ej. Mañana) */
+  .cp-slot-picker__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Título del grupo */
+  .cp-slot-picker__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cp-label-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0 4px;
+  }
+
+  /* Grilla 3 columnas */
+  .cp-slot-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  /* Botón de horario individual */
+  .cp-slot-picker__slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--cp-separator-opaque);
+    border-radius: var(--cp-radius-btn);
+    background: var(--cp-bg-surface);
+    color: var(--cp-label-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--cp-motion-fast) var(--cp-ease-spring),
+      border-color var(--cp-motion-fast) var(--cp-ease-spring),
+      color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-slot-picker__slot:hover {
+    background-color: var(--cp-bg-surface-secondary);
+    border-color: var(--cp-tint-primary);
+  }
+
+  .cp-slot-picker__slot:active {
+    background-color: var(--cp-tint-soft);
+    border-color: var(--cp-tint-primary);
+    color: var(--cp-tint-text);
+  }
+
+  .cp-slot-picker__slot:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  /* Horario seleccionado — fondo tint primary */
+  .cp-slot-picker__slot--selected {
+    background-color: var(--cp-tint-primary);
+    border-color: var(--cp-tint-primary);
+    color: var(--cp-label-inverse);
+  }
+
+  .cp-slot-picker__slot--selected:hover {
+    background-color: var(--cp-tint-primary-hover);
+    border-color: var(--cp-tint-primary-hover);
+    color: var(--cp-label-inverse);
+  }
+
+  .cp-slot-picker__slot--selected:active {
+    background-color: var(--cp-tint-primary-active);
+    border-color: var(--cp-tint-primary-active);
+    color: var(--cp-label-inverse);
+  }
+
+  /* Horario no disponible */
+  .cp-slot-picker__slot--disabled,
+  .cp-slot-picker__slot:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

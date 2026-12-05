@@ -72,4 +72,53 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
+
+  /* Filter button — appears at the right edge of the search field */
+  .cp-search__filter-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-left: 1px solid var(--cp-separator-default);
+    background: transparent;
+    color: var(--cp-label-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-right: -12px; /* counteract wrapper padding */
+    border-radius: 0 var(--cp-radius-pill) var(--cp-radius-pill) 0;
+    transition: color var(--cp-motion-fast) var(--cp-ease-spring),
+                background-color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-search__filter-btn:hover {
+    color: var(--cp-label-primary);
+    background-color: var(--cp-bg-surface-tertiary, var(--cp-bg-surface-secondary));
+  }
+
+  .cp-search__filter-btn:active {
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-search__filter-btn:focus-visible {
+    outline: 2px solid var(--cp-ring-focus);
+    outline-offset: -2px;
+  }
+
+  .cp-search__filter-btn[aria-pressed="true"] {
+    color: var(--cp-tint-primary);
+  }
+
+  .cp-search__filter-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Modifier on the wrapper to reveal the filter button */
+  .cp-search--with-filter .cp-search__filter-btn {
+    display: flex;
+  }
 }

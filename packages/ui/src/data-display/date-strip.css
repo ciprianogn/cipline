@@ -1,0 +1,139 @@
+/* Date Strip — tira horizontal de días */
+
+@layer components {
+  .cp-date-strip {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background-color: var(--cp-bg-surface);
+  }
+
+  /* Variante con flechas de mes */
+  .cp-date-strip--with-arrows .cp-date-strip__scroll {
+    flex: 1;
+  }
+
+  /* Botones flecha ‹ / › */
+  .cp-date-strip__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--cp-tint-primary);
+    border-radius: var(--cp-radius-btn);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--cp-motion-fast) var(--cp-ease-spring),
+      color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-date-strip__arrow:hover {
+    background-color: var(--cp-tint-soft);
+  }
+
+  .cp-date-strip__arrow:active {
+    background-color: var(--cp-bg-surface-secondary);
+    color: var(--cp-tint-primary-active);
+  }
+
+  .cp-date-strip__arrow:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-date-strip__arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Contenedor con scroll horizontal sin scrollbar visible */
+  .cp-date-strip__scroll {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px 0;
+    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none;     /* IE/Edge */
+  }
+
+  .cp-date-strip__scroll::-webkit-scrollbar {
+    display: none;                /* Chrome/Safari */
+  }
+
+  /* Cada celda de día */
+  .cp-date-strip__day {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: none;
+    border-radius: var(--cp-radius-btn);
+    background: transparent;
+    color: var(--cp-label-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--cp-motion-fast) var(--cp-ease-spring),
+      color var(--cp-motion-fast) var(--cp-ease-spring);
+  }
+
+  .cp-date-strip__day:hover {
+    background-color: var(--cp-bg-surface-secondary);
+  }
+
+  .cp-date-strip__day:active {
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-text);
+  }
+
+  .cp-date-strip__day:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cp-bg-surface), 0 0 0 4px var(--cp-ring-focus);
+  }
+
+  .cp-date-strip__day:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Hoy — tinte suave */
+  .cp-date-strip__day--today {
+    background-color: var(--cp-tint-soft);
+    color: var(--cp-tint-text);
+  }
+
+  .cp-date-strip__day--today:hover {
+    background-color: var(--cp-tint-soft);
+    filter: brightness(0.95);
+  }
+
+  /* Día seleccionado — fondo tint primary con texto inverso */
+  .cp-date-strip__day--selected {
+    background-color: var(--cp-tint-primary);
+    color: var(--cp-label-inverse);
+  }
+
+  .cp-date-strip__day--selected:hover {
+    background-color: var(--cp-tint-primary-hover);
+    color: var(--cp-label-inverse);
+  }
+
+  .cp-date-strip__day--selected:active {
+    background-color: var(--cp-tint-primary-active);
+    color: var(--cp-label-inverse);
+  }
+}
