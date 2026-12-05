@@ -1,1 +1,1063 @@
-var _={"data-hs-overlay":"data-cp-modal","data-hs-collapse":"data-cp-accordion","data-hs-dropdown":"data-cp-dropdown","data-hs-tab":"data-cp-tab","data-hs-tooltip":"data-cp-tooltip","data-hs-remove-element":"data-cp-modal-close","data-hs-overlay-close":"data-cp-modal-close","data-hs-accordion":"data-cp-accordion","data-hs-select":"data-cp-select"},A=class{plugins=new Map;instances=new WeakMap;observer=null;aliases=new Map(Object.entries(_));register(n){this.plugins.set(n.name,n);}registerAlias(n,t){this.aliases.set(n,t);}applyAliases(n=document){this.aliases.forEach((t,o)=>{let a=`[${o}]`;n.querySelectorAll(a).forEach(s=>{s.hasAttribute(t)||s.setAttribute(t,s.getAttribute(o)??"");});});}autoInit(n=document){this.applyAliases(n);for(let t of this.plugins.values())t.init(n);}observeMutations(){if(this.observer||typeof MutationObserver>"u")return;let n=0;this.observer=new MutationObserver(t=>{let o=false;for(let a of t)if(a.addedNodes.length){o=true;break}o&&(cancelAnimationFrame(n),n=requestAnimationFrame(()=>this.autoInit(document)));}),this.observer.observe(document.body,{childList:true,subtree:true});}getInstance(n){let t=typeof n=="string"?document.querySelector(n):n;return t?this.instances.get(t)??null:null}setInstance(n,t){this.instances.set(n,t);}open(n){this._dispatch(n,"open");}close(n){this._dispatch(n,"close");}_dispatch(n,t){let o=document.querySelector(n);if(!o)return;let a=this.instances.get(o);a?.[t]&&a[t]();}destroy(){this.observer?.disconnect(),this.observer=null;}},c=new A;var K=["a[href]","button:not([disabled])","input:not([disabled])","select:not([disabled])","textarea:not([disabled])",'[tabindex]:not([tabindex="-1"])',"details > summary"].join(",");function h(e){let n=document.activeElement,t=()=>Array.from(e.querySelectorAll(K)).filter(a=>!a.closest("[hidden]")&&!a.closest("[inert]")),o=a=>{if(a.key!=="Tab")return;let s=t();if(!s.length){a.preventDefault();return}let i=s[0],r=s[s.length-1];a.shiftKey?document.activeElement===i&&(a.preventDefault(),r.focus()):document.activeElement===r&&(a.preventDefault(),i.focus());};return e.addEventListener("keydown",o),t()[0]?.focus(),()=>{e.removeEventListener("keydown",o),n?.focus();}}function b(e,n){let{onDismiss:t,escapeOnly:o=false,trigger:a}=n,s=r=>{r.key==="Escape"&&(r.stopPropagation(),t());},i=r=>{let l=r.target;e.contains(l)||a?.contains(l)||t();};return document.addEventListener("keydown",s,{capture:true}),o||requestAnimationFrame(()=>document.addEventListener("mousedown",i,{capture:true})),()=>{document.removeEventListener("keydown",s,{capture:true}),document.removeEventListener("mousedown",i,{capture:true});}}function y(e,n){let{itemSelector:t,orientation:o="vertical",loop:a=true,onSelect:s,onMove:i}=n,r=()=>Array.from(e.querySelectorAll(t)).filter(d=>!d.hasAttribute("disabled")&&!d.closest("[hidden]")),l=d=>{let u=document.activeElement,f=d.indexOf(u);return f>=0?f:d.findIndex(v=>v.getAttribute("aria-selected")==="true")},m=d=>{let u=r();if(!u.length)return;let v=l(u)+d;a?v=(v%u.length+u.length)%u.length:v=Math.max(0,Math.min(u.length-1,v)),u[v]?.focus(),i?.(u[v],v);},p=d=>{let u=r();if(!u.length)return;let f=o==="vertical"||o==="both",v=o==="horizontal"||o==="both";switch(d.key){case "ArrowDown":f&&(d.preventDefault(),m(1));break;case "ArrowUp":f&&(d.preventDefault(),m(-1));break;case "ArrowRight":v&&(d.preventDefault(),m(1));break;case "ArrowLeft":v&&(d.preventDefault(),m(-1));break;case "Home":{d.preventDefault(),u[0]?.focus(),i?.(u[0],0);break}case "End":{d.preventDefault();let E=u[u.length-1];E.focus(),i?.(E,u.length-1);break}case "Enter":case " ":{let E=l(u);E>=0&&u[E]&&(d.preventDefault(),s?.(u[E],E));break}}};return e.addEventListener("keydown",p),()=>e.removeEventListener("keydown",p)}function g(e,n){let{onDismiss:t,threshold:o=.4,velocityThreshold:a=500}=n,s=0,i=0,r=0,l=0,m=false,p=f=>{s=f.touches[0].clientY,i=s,r=Date.now(),l=0,m=true,e.style.transition="none";},d=f=>{if(!m)return;let v=f.touches[0].clientY,E=v-s;if(E<0)return;let q=Date.now(),N=q-r;N>0&&(l=(v-i)/(N/1e3)),i=v,r=q,e.style.transform=`translateY(${E}px)`;},u=()=>{if(!m)return;m=false;let f=i-s,v=e.offsetHeight,E=f>v*o||l>a;e.style.transition="",E?(e.style.transform=`translateY(${v}px)`,e.addEventListener("transitionend",t,{once:true})):e.style.transform="";};return e.addEventListener("touchstart",p,{passive:true}),e.addEventListener("touchmove",d,{passive:true}),e.addEventListener("touchend",u),e.addEventListener("touchcancel",u),()=>{e.removeEventListener("touchstart",p),e.removeEventListener("touchmove",d),e.removeEventListener("touchend",u),e.removeEventListener("touchcancel",u),e.style.transform="",e.style.transition="";}}function R(e){let n=e.getAttribute("data-cp-modal");if(!n)return;let t=document.querySelector(n);if(!t||c.getInstance(t))return;let o=null,a=null,s=()=>{t.removeAttribute("hidden"),t.setAttribute("aria-hidden","false"),document.body.style.overflow="hidden",e.setAttribute("aria-expanded","true"),o=h(t),a=b(t,{onDismiss:i,trigger:e}),t.dispatchEvent(new CustomEvent("cp:open",{bubbles:true}));},i=()=>{t.setAttribute("hidden",""),t.setAttribute("aria-hidden","true"),document.body.style.overflow="",e.setAttribute("aria-expanded","false"),o?.(),o=null,a?.(),a=null,t.dispatchEvent(new CustomEvent("cp:close",{bubbles:true}));};e.addEventListener("click",s),t.querySelectorAll("[data-cp-modal-close]").forEach(r=>r.addEventListener("click",i)),c.setInstance(t,{open:s,close:i}),c.setInstance(e,{open:s,close:i});}var L={name:"modal",selector:"[data-cp-modal]",init(e=document){e.querySelectorAll("[data-cp-modal]").forEach(R);},destroy(e){e.removeAttribute("aria-expanded");}};function F(e){let n=e.getAttribute("data-cp-sheet");if(!n)return;let t=document.querySelector(n);if(!t||c.getInstance(t))return;let o=t.closest("[data-cp-sheet-backdrop]")??null,a=[],s=()=>{t.removeAttribute("hidden"),t.setAttribute("aria-hidden","false"),o?.removeAttribute("hidden"),document.body.style.overflow="hidden",e.setAttribute("aria-expanded","true"),a=[h(t),b(t,{onDismiss:i,trigger:e}),g(t,{onDismiss:i})],t.dispatchEvent(new CustomEvent("cp:open",{bubbles:true}));},i=()=>{t.setAttribute("hidden",""),t.setAttribute("aria-hidden","true"),o?.setAttribute("hidden",""),document.body.style.overflow="",e.setAttribute("aria-expanded","false"),a.forEach(r=>r()),a=[],t.dispatchEvent(new CustomEvent("cp:close",{bubbles:true}));};e.addEventListener("click",s),t.querySelectorAll("[data-cp-sheet-close]").forEach(r=>r.addEventListener("click",i)),c.setInstance(t,{open:s,close:i}),c.setInstance(e,{open:s,close:i});}var w={name:"bottom-sheet",selector:"[data-cp-sheet]",init(e=document){e.querySelectorAll("[data-cp-sheet]").forEach(F);},destroy(e){e.removeAttribute("aria-expanded");}};function B(e){let n=e.getAttribute("data-cp-drawer");if(!n)return;let t=document.querySelector(n);if(!t||c.getInstance(t))return;let o=null,a=null,s=()=>{t.removeAttribute("hidden"),t.setAttribute("aria-hidden","false"),document.body.style.overflow="hidden",e.setAttribute("aria-expanded","true"),o=h(t),a=b(t,{onDismiss:i,trigger:e}),t.dispatchEvent(new CustomEvent("cp:open",{bubbles:true}));},i=()=>{t.setAttribute("hidden",""),t.setAttribute("aria-hidden","true"),document.body.style.overflow="",e.setAttribute("aria-expanded","false"),o?.(),o=null,a?.(),a=null,t.dispatchEvent(new CustomEvent("cp:close",{bubbles:true}));};e.addEventListener("click",s),t.querySelectorAll("[data-cp-drawer-close]").forEach(r=>r.addEventListener("click",i)),c.setInstance(t,{open:s,close:i}),c.setInstance(e,{open:s,close:i});}var T={name:"drawer",selector:"[data-cp-drawer]",init(e=document){e.querySelectorAll("[data-cp-drawer]").forEach(B);},destroy(e){e.removeAttribute("aria-expanded");}};function $(e){let n=e.getAttribute("data-cp-dropdown");if(!n)return;let t=document.querySelector(n);if(!t||c.getInstance(e))return;let o=false,a=null,s=null,i=()=>{o||(o=true,t.removeAttribute("hidden"),e.setAttribute("aria-expanded","true"),t.setAttribute("aria-hidden","false"),a=b(t,{onDismiss:r,trigger:e}),s=y(t,{itemSelector:'[role="menuitem"]:not([disabled])',orientation:"vertical",onSelect:l=>{l.click(),r();}}),t.querySelector('[role="menuitem"]')?.focus(),e.dispatchEvent(new CustomEvent("cp:open",{bubbles:true})));},r=()=>{o&&(o=false,t.setAttribute("hidden",""),e.setAttribute("aria-expanded","false"),t.setAttribute("aria-hidden","true"),a?.(),a=null,s?.(),s=null,e.focus(),e.dispatchEvent(new CustomEvent("cp:close",{bubbles:true})));};e.addEventListener("click",()=>o?r():i()),e.addEventListener("keydown",l=>{(l.key==="ArrowDown"||l.key==="Enter")&&!o&&(l.preventDefault(),i());}),c.setInstance(e,{open:i,close:r}),c.setInstance(t,{open:i,close:r});}var x={name:"dropdown",selector:"[data-cp-dropdown]",init(e=document){e.querySelectorAll("[data-cp-dropdown]").forEach($);},destroy(e){e.removeAttribute("aria-expanded");}};function Y(e){if(c.getInstance(e))return;let n=Array.from(e.querySelectorAll("[data-cp-tab]"));if(!n.length)return;let t=s=>{let i=s.getAttribute("data-cp-tab");return i?document.querySelector(i):null},o=s=>{n.forEach(i=>{let r=i===s;i.setAttribute("aria-selected",String(r)),i.setAttribute("tabindex",r?"0":"-1"),t(i)?.toggleAttribute("hidden",!r);}),s.focus(),e.dispatchEvent(new CustomEvent("cp:tab-change",{bubbles:true,detail:{tab:s}}));};n.forEach((s,i)=>{s.setAttribute("role","tab"),s.setAttribute("aria-selected",i===0?"true":"false"),s.setAttribute("tabindex",i===0?"0":"-1");let r=t(s);r&&(r.setAttribute("role","tabpanel"),r.toggleAttribute("hidden",i!==0)),s.addEventListener("click",()=>o(s));});let a=y(e,{itemSelector:"[data-cp-tab]",orientation:"horizontal",onSelect:s=>o(s),onMove:s=>o(s)});c.setInstance(e,{activate:o,cleanup:a});}var C={name:"tabs",selector:"[data-cp-tabs]",init(e=document){e.querySelectorAll("[data-cp-tabs]").forEach(Y);},destroy(){}};function j(e){if(c.getInstance(e))return;let n=Array.from(e.querySelectorAll("[data-cp-segment]"));if(!n.length)return;let t=e.querySelector(".cp-segment-indicator"),o=r=>{if(!t)return;let l=e.getBoundingClientRect(),m=r.getBoundingClientRect();t.style.transform=`translateX(${m.left-l.left}px)`,t.style.width=`${m.width}px`;},a=r=>{n.forEach(l=>{let m=l===r;l.setAttribute("aria-selected",String(m)),l.setAttribute("tabindex",m?"0":"-1"),l.classList.toggle("cp-segment--active",m);}),o(r),e.dispatchEvent(new CustomEvent("cp:segment-change",{bubbles:true,detail:{value:r.dataset.cpSegment??r.textContent?.trim()}}));};n.forEach((r,l)=>{r.setAttribute("role","radio"),r.setAttribute("aria-selected",l===0?"true":"false"),r.setAttribute("tabindex",l===0?"0":"-1"),r.addEventListener("click",()=>a(r));});let s=n[0];s&&a(s);let i=y(e,{itemSelector:"[data-cp-segment]",orientation:"horizontal",onSelect:r=>a(r),onMove:r=>a(r)});c.setInstance(e,{select:a,cleanup:i});}var P={name:"segmented-control",selector:"[data-cp-segmented]",init(e=document){e.querySelectorAll("[data-cp-segmented]").forEach(j);},destroy(){}};function z(e){if(c.getInstance(e))return;let n=e.hasAttribute("data-cp-accordion-single"),t=Array.from(e.querySelectorAll("[data-cp-accordion-trigger]"));t.forEach(o=>{let a=o.getAttribute("aria-controls"),s=a?document.getElementById(a):null;s&&(o.setAttribute("aria-expanded",o.getAttribute("aria-expanded")??"false"),o.addEventListener("click",()=>{let i=o.getAttribute("aria-expanded")==="true";n&&!i&&t.forEach(r=>{if(r!==o){r.setAttribute("aria-expanded","false");let l=document.getElementById(r.getAttribute("aria-controls")??"");l&&l.setAttribute("hidden","");}}),o.setAttribute("aria-expanded",String(!i)),s.toggleAttribute("hidden",i);}));}),c.setInstance(e,{triggers:t});}var M={name:"accordion",selector:"[data-cp-accordion]",init(e=document){e.querySelectorAll("[data-cp-accordion]").forEach(z);},destroy(){}};var W=0;function X(e){if(c.getInstance(e))return;let n=e.getAttribute("data-cp-tooltip");if(!n)return;let t=`cp-tooltip-${++W}`,o=document.createElement("div");o.id=t,o.setAttribute("role","tooltip"),o.className="cp-tooltip",o.textContent=n,o.setAttribute("hidden",""),document.body.appendChild(o),e.setAttribute("aria-describedby",t);let a=0,s=()=>{clearTimeout(a),a=window.setTimeout(()=>{o.removeAttribute("hidden");let r=e.getBoundingClientRect(),l=o.getBoundingClientRect(),m=r.top+window.scrollY-l.height-8,p=r.left+window.scrollX+r.width/2-l.width/2;o.style.top=`${Math.max(8,m)}px`,o.style.left=`${Math.max(8,p)}px`;},100);},i=()=>{clearTimeout(a),o.setAttribute("hidden","");};e.addEventListener("mouseenter",s),e.addEventListener("mouseleave",i),e.addEventListener("focus",s),e.addEventListener("blur",i),c.setInstance(e,{show:s,hide:i,tip:o});}var S={name:"tooltip",selector:"[data-cp-tooltip]",init(e=document){e.querySelectorAll("[data-cp-tooltip]").forEach(X);},destroy(e){c.getInstance(e)?.tip.remove();}};function U(e){let n=e.getAttribute("data-cp-popover");if(!n)return;let t=document.querySelector(n);if(!t||c.getInstance(e))return;let o=false,a=null,s=null,i=()=>{let m=e.getBoundingClientRect();t.style.top=`${m.bottom+window.scrollY+8}px`;let p=m.left+window.scrollX,d=p+(t.offsetWidth||240);t.style.left=`${d>window.innerWidth-16?window.innerWidth-(t.offsetWidth||240)-16:p}px`;},r=()=>{o||(o=true,t.removeAttribute("hidden"),t.setAttribute("aria-hidden","false"),e.setAttribute("aria-expanded","true"),i(),s=h(t),a=b(t,{onDismiss:l,trigger:e}),e.dispatchEvent(new CustomEvent("cp:open",{bubbles:true})));},l=()=>{o&&(o=false,t.setAttribute("hidden",""),t.setAttribute("aria-hidden","true"),e.setAttribute("aria-expanded","false"),s?.(),s=null,a?.(),a=null,e.focus(),e.dispatchEvent(new CustomEvent("cp:close",{bubbles:true})));};e.addEventListener("click",()=>o?l():r()),t.querySelectorAll("[data-cp-popover-close]").forEach(m=>m.addEventListener("click",l)),c.setInstance(e,{open:r,close:l}),c.setInstance(t,{open:r,close:l});}var H={name:"popover",selector:"[data-cp-popover]",init(e=document){e.querySelectorAll("[data-cp-popover]").forEach(U);},destroy(e){e.removeAttribute("aria-expanded");}};function V(){let e=document.getElementById("cp-toast-container");if(e)return e;let n=document.createElement("div");return n.id="cp-toast-container",n.className="cp-toast-container",n.setAttribute("aria-live","polite"),n.setAttribute("aria-atomic","false"),document.body.appendChild(n),n}function O(e){let{message:n,type:t="info",duration:o=4e3,action:a}=e,s=V(),i=document.createElement("div");i.className=`cp-toast cp-toast--${t}`,i.setAttribute("role","status");let r=document.createElement("span");if(r.className="cp-toast__message",r.textContent=n,i.appendChild(r),a){let f=document.createElement("button");f.className="cp-toast__action",f.textContent=a.label,f.addEventListener("click",()=>{a.onClick(),u();}),i.appendChild(f);}let l=document.createElement("button");l.className="cp-toast__close",l.setAttribute("aria-label","Cerrar notificaci\xF3n"),l.textContent="\xD7",l.addEventListener("click",u),i.appendChild(l),s.appendChild(i);let m=0,p=()=>{m=window.setTimeout(u,o);},d=()=>clearTimeout(m);i.addEventListener("mouseenter",d),i.addEventListener("mouseleave",p);function u(){clearTimeout(m),i.classList.add("cp-toast--leaving"),i.addEventListener("animationend",()=>i.remove(),{once:true}),setTimeout(()=>i.isConnected&&i.remove(),400);}return p(),u}var k={name:"toast",selector:"[data-cp-toast-trigger]",init(e=document){e.querySelectorAll("[data-cp-toast-trigger]").forEach(n=>{n.dataset.cpToastInitialized||(n.dataset.cpToastInitialized="1",n.addEventListener("click",()=>{O({message:n.getAttribute("data-cp-toast-message")??"Notificaci\xF3n",type:n.getAttribute("data-cp-toast-type")??"info"});}));}),c.toast=O;},destroy(){}};function G(e){if(c.getInstance(e))return;e.style.display="none";let n=Array.from(e.options),t=document.createElement("div");t.className="cp-select",t.setAttribute("role","combobox"),t.setAttribute("aria-haspopup","listbox"),t.setAttribute("aria-expanded","false"),t.setAttribute("tabindex","0");let o=document.createElement("div");o.className="cp-select__trigger",o.setAttribute("aria-live","polite"),o.textContent=n.find(d=>d.selected)?.text??n[0]?.text??"";let a=document.createElement("ul");a.className="cp-select__list",a.setAttribute("role","listbox"),a.setAttribute("hidden",""),n.forEach((d,u)=>{let f=document.createElement("li");f.className="cp-select__option",f.setAttribute("role","option"),f.setAttribute("tabindex","-1"),f.setAttribute("aria-selected",d.selected?"true":"false"),f.dataset.value=d.value,f.textContent=d.text,d.disabled&&(f.setAttribute("aria-disabled","true"),f.setAttribute("disabled","")),f.addEventListener("click",()=>l(u)),a.appendChild(f);}),t.appendChild(o),t.appendChild(a),e.parentNode?.insertBefore(t,e);let s=false,i=null,r=null,l=d=>{e.selectedIndex=d,o.textContent=n[d]?.text??"",a.querySelectorAll('[role="option"]').forEach((u,f)=>u.setAttribute("aria-selected",f===d?"true":"false")),e.dispatchEvent(new Event("change",{bubbles:true})),p();},m=()=>{if(s)return;s=true,a.removeAttribute("hidden"),t.setAttribute("aria-expanded","true"),i=b(t,{onDismiss:p}),r=y(a,{itemSelector:'[role="option"]:not([disabled])',orientation:"vertical",onSelect:(u,f)=>l(f)}),(a.querySelector('[aria-selected="true"]')??a.querySelector('[role="option"]'))?.focus();},p=()=>{s&&(s=false,a.setAttribute("hidden",""),t.setAttribute("aria-expanded","false"),i?.(),i=null,r?.(),r=null,t.focus());};t.addEventListener("click",()=>s?p():m()),t.addEventListener("keydown",d=>{(d.key==="Enter"||d.key===" "||d.key==="ArrowDown")&&!s&&(d.preventDefault(),m());}),c.setInstance(e,{open:m,close:p});}var D={name:"select",selector:"select[data-cp-select]",init(e=document){e.querySelectorAll("select[data-cp-select]").forEach(G);},destroy(){}};function J(e){if(c.getInstance(e))return;let n=e.querySelector("[data-cp-command-input]"),t=e.querySelector("[data-cp-command-list]"),o=()=>Array.from(e.querySelectorAll("[data-cp-command-item]")),a=null,s=null,i=null,r=()=>{e.removeAttribute("hidden"),e.setAttribute("aria-hidden","false"),document.body.style.overflow="hidden",n?.focus(),n?.select(),a=h(e),s=b(e,{onDismiss:l}),t&&(i=y(t,{itemSelector:"[data-cp-command-item]:not([hidden])",orientation:"vertical",onSelect:p=>{p.click(),l();}})),e.dispatchEvent(new CustomEvent("cp:open",{bubbles:true}));},l=()=>{e.setAttribute("hidden",""),e.setAttribute("aria-hidden","true"),document.body.style.overflow="",n&&(n.value=""),o().forEach(p=>p.removeAttribute("hidden")),a?.(),a=null,s?.(),s=null,i?.(),i=null,e.dispatchEvent(new CustomEvent("cp:close",{bubbles:true}));};n?.addEventListener("input",()=>{let p=n.value.toLowerCase().trim();o().forEach(d=>{let u=(d.textContent??"").toLowerCase();d.toggleAttribute("hidden",!!p&&!u.includes(p));});}),document.addEventListener("keydown",p=>{(p.metaKey||p.ctrlKey)&&p.key==="k"&&(p.preventDefault(),e.hasAttribute("hidden")?r():l());}),document.querySelectorAll("[data-cp-command-trigger]").forEach(p=>p.addEventListener("click",r));let m={open:r,close:l};c.setInstance(e,m),c.command=m;}var I={name:"command-palette",selector:"[data-cp-command]",init(e=document){e.querySelectorAll("[data-cp-command]").forEach(J);},destroy(){}};var Q=[L,w,T,x,C,P,M,S,H,k,D,I];Q.forEach(e=>c.register(e));typeof document<"u"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>{c.autoInit(),c.observeMutations();}):(c.autoInit(),c.observeMutations()));typeof window<"u"&&(window.CP=c);var st={autoInit:e=>{c.autoInit();},getClassProperty:(e,n,t)=>getComputedStyle(e,t??null).getPropertyValue(n).trim(),on:(e,n,t)=>n.addEventListener(e,t),off:(e,n,t)=>n.removeEventListener(e,t)};export{c as CP,st as HSStaticMethods,M as accordionPlugin,w as bottomSheetPlugin,I as commandPalettePlugin,b as createDismissable,h as createFocusTrap,y as createKeyboardNav,g as createSwipeDismiss,T as drawerPlugin,x as dropdownPlugin,L as modalPlugin,H as popoverPlugin,P as segmentedControlPlugin,D as selectPlugin,C as tabsPlugin,k as toastPlugin,S as tooltipPlugin};
+// src/engine/runtime.ts
+var HS_ALIASES = {
+  "data-hs-overlay": "data-cp-modal",
+  "data-hs-collapse": "data-cp-accordion",
+  "data-hs-dropdown": "data-cp-dropdown",
+  "data-hs-tab": "data-cp-tab",
+  "data-hs-tooltip": "data-cp-tooltip",
+  "data-hs-remove-element": "data-cp-modal-close",
+  "data-hs-overlay-close": "data-cp-modal-close",
+  "data-hs-accordion": "data-cp-accordion",
+  "data-hs-select": "data-cp-select"
+};
+var CiplineRuntime = class {
+  plugins = /* @__PURE__ */ new Map();
+  instances = /* @__PURE__ */ new WeakMap();
+  observer = null;
+  aliases = new Map(Object.entries(HS_ALIASES));
+  register(plugin) {
+    this.plugins.set(plugin.name, plugin);
+  }
+  /**
+   * Registra un alias data-hs-* → data-cp-* para compatibilidad con HTML escrito para Preline.
+   * Llama antes de autoInit() si añadís aliases en tiempo de ejecución.
+   */
+  registerAlias(hsAttr, cpAttr) {
+    this.aliases.set(hsAttr, cpAttr);
+  }
+  /**
+   * Copia atributos data-hs-* como data-cp-* en los elementos que solo tienen el attr HS.
+   * Se ejecuta automáticamente antes de cada autoInit().
+   */
+  applyAliases(root = document) {
+    this.aliases.forEach((cpAttr, hsAttr) => {
+      const selector = `[${hsAttr}]`;
+      root.querySelectorAll(selector).forEach((el) => {
+        if (!el.hasAttribute(cpAttr)) {
+          el.setAttribute(cpAttr, el.getAttribute(hsAttr) ?? "");
+        }
+      });
+    });
+  }
+  autoInit(root = document) {
+    this.applyAliases(root);
+    for (const plugin of this.plugins.values()) {
+      plugin.init(root);
+    }
+  }
+  /**
+   * Observa el DOM y re-inicializa plugins en nodos dinámicos añadidos (SPA/SSR).
+   * Usa debounce interno para evitar múltiples llamadas en batch de nodos.
+   */
+  observeMutations() {
+    if (this.observer || typeof MutationObserver === "undefined") return;
+    let raf = 0;
+    this.observer = new MutationObserver((mutations) => {
+      let hasNewNodes = false;
+      for (const m of mutations) {
+        if (m.addedNodes.length) {
+          hasNewNodes = true;
+          break;
+        }
+      }
+      if (!hasNewNodes) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => this.autoInit(document));
+    });
+    this.observer.observe(document.body, { childList: true, subtree: true });
+  }
+  getInstance(element) {
+    const el = typeof element === "string" ? document.querySelector(element) : element;
+    return el ? this.instances.get(el) ?? null : null;
+  }
+  setInstance(element, data) {
+    this.instances.set(element, data);
+  }
+  open(target) {
+    this._dispatch(target, "open");
+  }
+  close(target) {
+    this._dispatch(target, "close");
+  }
+  _dispatch(selector, method) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const inst = this.instances.get(el);
+    if (inst?.[method]) inst[method]();
+  }
+  destroy() {
+    this.observer?.disconnect();
+    this.observer = null;
+  }
+};
+var CP = new CiplineRuntime();
+
+// src/engine/focus-trap.ts
+var FOCUSABLE = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  '[tabindex]:not([tabindex="-1"])',
+  "details > summary"
+].join(",");
+function createFocusTrap(container) {
+  const previous = document.activeElement;
+  const getFocusable = () => Array.from(container.querySelectorAll(FOCUSABLE)).filter((el) => !el.closest("[hidden]") && !el.closest("[inert]"));
+  const handler = (e) => {
+    if (e.key !== "Tab") return;
+    const nodes = getFocusable();
+    if (!nodes.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
+  container.addEventListener("keydown", handler);
+  getFocusable()[0]?.focus();
+  return () => {
+    container.removeEventListener("keydown", handler);
+    previous?.focus();
+  };
+}
+
+// src/engine/dismissable.ts
+function createDismissable(container, options) {
+  const { onDismiss, escapeOnly = false, trigger } = options;
+  const onKey = (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      onDismiss();
+    }
+  };
+  const onClick = (e) => {
+    const target = e.target;
+    if (container.contains(target) || trigger?.contains(target)) return;
+    onDismiss();
+  };
+  document.addEventListener("keydown", onKey, { capture: true });
+  if (!escapeOnly) {
+    requestAnimationFrame(
+      () => document.addEventListener("mousedown", onClick, { capture: true })
+    );
+  }
+  return () => {
+    document.removeEventListener("keydown", onKey, { capture: true });
+    document.removeEventListener("mousedown", onClick, { capture: true });
+  };
+}
+
+// src/engine/keyboard-nav.ts
+function createKeyboardNav(container, options) {
+  const { itemSelector, orientation = "vertical", loop = true, onSelect, onMove } = options;
+  const getItems = () => Array.from(container.querySelectorAll(itemSelector)).filter((el) => !el.hasAttribute("disabled") && !el.closest("[hidden]"));
+  const getActive = (items) => {
+    const focused = document.activeElement;
+    const idx = items.indexOf(focused);
+    return idx >= 0 ? idx : items.findIndex((el) => el.getAttribute("aria-selected") === "true");
+  };
+  const move = (delta) => {
+    const items = getItems();
+    if (!items.length) return;
+    const current = getActive(items);
+    let next = current + delta;
+    if (loop) {
+      next = (next % items.length + items.length) % items.length;
+    } else {
+      next = Math.max(0, Math.min(items.length - 1, next));
+    }
+    items[next]?.focus();
+    onMove?.(items[next], next);
+  };
+  const handler = (e) => {
+    const items = getItems();
+    if (!items.length) return;
+    const isV = orientation === "vertical" || orientation === "both";
+    const isH = orientation === "horizontal" || orientation === "both";
+    switch (e.key) {
+      case "ArrowDown":
+        if (isV) {
+          e.preventDefault();
+          move(1);
+        }
+        break;
+      case "ArrowUp":
+        if (isV) {
+          e.preventDefault();
+          move(-1);
+        }
+        break;
+      case "ArrowRight":
+        if (isH) {
+          e.preventDefault();
+          move(1);
+        }
+        break;
+      case "ArrowLeft":
+        if (isH) {
+          e.preventDefault();
+          move(-1);
+        }
+        break;
+      case "Home": {
+        e.preventDefault();
+        items[0]?.focus();
+        onMove?.(items[0], 0);
+        break;
+      }
+      case "End": {
+        e.preventDefault();
+        const last = items[items.length - 1];
+        last.focus();
+        onMove?.(last, items.length - 1);
+        break;
+      }
+      case "Enter":
+      case " ": {
+        const active = getActive(items);
+        if (active >= 0 && items[active]) {
+          e.preventDefault();
+          onSelect?.(items[active], active);
+        }
+        break;
+      }
+    }
+  };
+  container.addEventListener("keydown", handler);
+  return () => container.removeEventListener("keydown", handler);
+}
+
+// src/engine/swipe-dismiss.ts
+function createSwipeDismiss(container, options) {
+  const { onDismiss, threshold = 0.4, velocityThreshold = 500 } = options;
+  let startY = 0;
+  let lastY = 0;
+  let lastTime = 0;
+  let velocity = 0;
+  let dragging = false;
+  const onStart = (e) => {
+    startY = e.touches[0].clientY;
+    lastY = startY;
+    lastTime = Date.now();
+    velocity = 0;
+    dragging = true;
+    container.style.transition = "none";
+  };
+  const onMove = (e) => {
+    if (!dragging) return;
+    const y = e.touches[0].clientY;
+    const delta = y - startY;
+    if (delta < 0) return;
+    const now = Date.now();
+    const dt = now - lastTime;
+    if (dt > 0) velocity = (y - lastY) / (dt / 1e3);
+    lastY = y;
+    lastTime = now;
+    container.style.transform = `translateY(${delta}px)`;
+  };
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    const delta = lastY - startY;
+    const height = container.offsetHeight;
+    const shouldDismiss = delta > height * threshold || velocity > velocityThreshold;
+    container.style.transition = "";
+    if (shouldDismiss) {
+      container.style.transform = `translateY(${height}px)`;
+      container.addEventListener("transitionend", onDismiss, { once: true });
+    } else {
+      container.style.transform = "";
+    }
+  };
+  container.addEventListener("touchstart", onStart, { passive: true });
+  container.addEventListener("touchmove", onMove, { passive: true });
+  container.addEventListener("touchend", onEnd);
+  container.addEventListener("touchcancel", onEnd);
+  return () => {
+    container.removeEventListener("touchstart", onStart);
+    container.removeEventListener("touchmove", onMove);
+    container.removeEventListener("touchend", onEnd);
+    container.removeEventListener("touchcancel", onEnd);
+    container.style.transform = "";
+    container.style.transition = "";
+  };
+}
+
+// src/plugins/modal.ts
+function initModal(trigger) {
+  const targetId = trigger.getAttribute("data-cp-modal");
+  if (!targetId) return;
+  const dialog = document.querySelector(targetId);
+  if (!dialog || CP.getInstance(dialog)) return;
+  let cleanupTrap = null;
+  let cleanupDismiss = null;
+  const open = () => {
+    dialog.removeAttribute("hidden");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    trigger.setAttribute("aria-expanded", "true");
+    cleanupTrap = createFocusTrap(dialog);
+    cleanupDismiss = createDismissable(dialog, {
+      onDismiss: close,
+      trigger
+    });
+    dialog.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    dialog.setAttribute("hidden", "");
+    dialog.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    trigger.setAttribute("aria-expanded", "false");
+    cleanupTrap?.();
+    cleanupTrap = null;
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    dialog.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  trigger.addEventListener("click", open);
+  dialog.querySelectorAll("[data-cp-modal-close]").forEach(
+    (btn) => btn.addEventListener("click", close)
+  );
+  CP.setInstance(dialog, { open, close });
+  CP.setInstance(trigger, { open, close });
+}
+var modalPlugin = {
+  name: "modal",
+  selector: "[data-cp-modal]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-modal]").forEach(initModal);
+  },
+  destroy(el) {
+    el.removeAttribute("aria-expanded");
+  }
+};
+
+// src/plugins/bottom-sheet.ts
+function initSheet(trigger) {
+  const targetId = trigger.getAttribute("data-cp-sheet");
+  if (!targetId) return;
+  const sheet = document.querySelector(targetId);
+  if (!sheet || CP.getInstance(sheet)) return;
+  const backdrop = sheet.closest("[data-cp-sheet-backdrop]") ?? null;
+  let cleanups = [];
+  const open = () => {
+    sheet.removeAttribute("hidden");
+    sheet.setAttribute("aria-hidden", "false");
+    backdrop?.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+    trigger.setAttribute("aria-expanded", "true");
+    cleanups = [
+      createFocusTrap(sheet),
+      createDismissable(sheet, { onDismiss: close, trigger }),
+      createSwipeDismiss(sheet, { onDismiss: close })
+    ];
+    sheet.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    sheet.setAttribute("hidden", "");
+    sheet.setAttribute("aria-hidden", "true");
+    backdrop?.setAttribute("hidden", "");
+    document.body.style.overflow = "";
+    trigger.setAttribute("aria-expanded", "false");
+    cleanups.forEach((fn) => fn());
+    cleanups = [];
+    sheet.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  trigger.addEventListener("click", open);
+  sheet.querySelectorAll("[data-cp-sheet-close]").forEach(
+    (btn) => btn.addEventListener("click", close)
+  );
+  CP.setInstance(sheet, { open, close });
+  CP.setInstance(trigger, { open, close });
+}
+var bottomSheetPlugin = {
+  name: "bottom-sheet",
+  selector: "[data-cp-sheet]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-sheet]").forEach(initSheet);
+  },
+  destroy(el) {
+    el.removeAttribute("aria-expanded");
+  }
+};
+
+// src/plugins/drawer.ts
+function initDrawer(trigger) {
+  const targetId = trigger.getAttribute("data-cp-drawer");
+  if (!targetId) return;
+  const drawer = document.querySelector(targetId);
+  if (!drawer || CP.getInstance(drawer)) return;
+  let cleanupTrap = null;
+  let cleanupDismiss = null;
+  const open = () => {
+    drawer.removeAttribute("hidden");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    trigger.setAttribute("aria-expanded", "true");
+    cleanupTrap = createFocusTrap(drawer);
+    cleanupDismiss = createDismissable(drawer, { onDismiss: close, trigger });
+    drawer.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    drawer.setAttribute("hidden", "");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    trigger.setAttribute("aria-expanded", "false");
+    cleanupTrap?.();
+    cleanupTrap = null;
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    drawer.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  trigger.addEventListener("click", open);
+  drawer.querySelectorAll("[data-cp-drawer-close]").forEach(
+    (btn) => btn.addEventListener("click", close)
+  );
+  CP.setInstance(drawer, { open, close });
+  CP.setInstance(trigger, { open, close });
+}
+var drawerPlugin = {
+  name: "drawer",
+  selector: "[data-cp-drawer]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-drawer]").forEach(initDrawer);
+  },
+  destroy(el) {
+    el.removeAttribute("aria-expanded");
+  }
+};
+
+// src/plugins/dropdown.ts
+function initDropdown(trigger) {
+  const targetId = trigger.getAttribute("data-cp-dropdown");
+  if (!targetId) return;
+  const menu = document.querySelector(targetId);
+  if (!menu || CP.getInstance(trigger)) return;
+  let isOpen = false;
+  let cleanupDismiss = null;
+  let cleanupNav = null;
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    menu.removeAttribute("hidden");
+    trigger.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-hidden", "false");
+    cleanupDismiss = createDismissable(menu, { onDismiss: close, trigger });
+    cleanupNav = createKeyboardNav(menu, {
+      itemSelector: '[role="menuitem"]:not([disabled])',
+      orientation: "vertical",
+      onSelect: (item) => {
+        item.click();
+        close();
+      }
+    });
+    menu.querySelector('[role="menuitem"]')?.focus();
+    trigger.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    menu.setAttribute("hidden", "");
+    trigger.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-hidden", "true");
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    cleanupNav?.();
+    cleanupNav = null;
+    trigger.focus();
+    trigger.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  trigger.addEventListener("click", () => isOpen ? close() : open());
+  trigger.addEventListener("keydown", (e) => {
+    if ((e.key === "ArrowDown" || e.key === "Enter") && !isOpen) {
+      e.preventDefault();
+      open();
+    }
+  });
+  CP.setInstance(trigger, { open, close });
+  CP.setInstance(menu, { open, close });
+}
+var dropdownPlugin = {
+  name: "dropdown",
+  selector: "[data-cp-dropdown]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-dropdown]").forEach(initDropdown);
+  },
+  destroy(el) {
+    el.removeAttribute("aria-expanded");
+  }
+};
+
+// src/plugins/tabs.ts
+function initTabs(container) {
+  if (CP.getInstance(container)) return;
+  const tabs = Array.from(container.querySelectorAll("[data-cp-tab]"));
+  if (!tabs.length) return;
+  const getPanel = (tab) => {
+    const id = tab.getAttribute("data-cp-tab");
+    return id ? document.querySelector(id) : null;
+  };
+  const activate = (tab) => {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.setAttribute("tabindex", active ? "0" : "-1");
+      getPanel(t)?.toggleAttribute("hidden", !active);
+    });
+    tab.focus();
+    container.dispatchEvent(new CustomEvent("cp:tab-change", {
+      bubbles: true,
+      detail: { tab }
+    }));
+  };
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    const panel = getPanel(tab);
+    if (panel) {
+      panel.setAttribute("role", "tabpanel");
+      panel.toggleAttribute("hidden", i !== 0);
+    }
+    tab.addEventListener("click", () => activate(tab));
+  });
+  const cleanupNav = createKeyboardNav(container, {
+    itemSelector: "[data-cp-tab]",
+    orientation: "horizontal",
+    onSelect: (item) => activate(item),
+    onMove: (item) => activate(item)
+  });
+  CP.setInstance(container, {
+    activate,
+    cleanup: cleanupNav
+  });
+}
+var tabsPlugin = {
+  name: "tabs",
+  selector: "[data-cp-tabs]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-tabs]").forEach(initTabs);
+  },
+  destroy() {
+  }
+};
+
+// src/plugins/segmented-control.ts
+function initSegmented(container) {
+  if (CP.getInstance(container)) return;
+  const segments = Array.from(container.querySelectorAll("[data-cp-segment]"));
+  if (!segments.length) return;
+  const indicator = container.querySelector(".cp-segment-indicator");
+  const moveIndicator = (target) => {
+    if (!indicator) return;
+    const cRect = container.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    indicator.style.transform = `translateX(${tRect.left - cRect.left}px)`;
+    indicator.style.width = `${tRect.width}px`;
+  };
+  const select = (segment) => {
+    segments.forEach((s) => {
+      const active = s === segment;
+      s.setAttribute("aria-selected", String(active));
+      s.setAttribute("tabindex", active ? "0" : "-1");
+      s.classList.toggle("cp-segment--active", active);
+    });
+    moveIndicator(segment);
+    container.dispatchEvent(new CustomEvent("cp:segment-change", {
+      bubbles: true,
+      detail: { value: segment.dataset["cpSegment"] ?? segment.textContent?.trim() }
+    }));
+  };
+  segments.forEach((seg, i) => {
+    seg.setAttribute("role", "radio");
+    seg.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    seg.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    seg.addEventListener("click", () => select(seg));
+  });
+  const first = segments[0];
+  if (first) {
+    select(first);
+  }
+  const cleanup = createKeyboardNav(container, {
+    itemSelector: "[data-cp-segment]",
+    orientation: "horizontal",
+    onSelect: (item) => select(item),
+    onMove: (item) => select(item)
+  });
+  CP.setInstance(container, { select, cleanup });
+}
+var segmentedControlPlugin = {
+  name: "segmented-control",
+  selector: "[data-cp-segmented]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-segmented]").forEach(initSegmented);
+  },
+  destroy() {
+  }
+};
+
+// src/plugins/accordion.ts
+function initAccordion(container) {
+  if (CP.getInstance(container)) return;
+  const isSingle = container.hasAttribute("data-cp-accordion-single");
+  const triggers = Array.from(
+    container.querySelectorAll("[data-cp-accordion-trigger]")
+  );
+  triggers.forEach((trigger) => {
+    const panelId = trigger.getAttribute("aria-controls");
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    trigger.setAttribute(
+      "aria-expanded",
+      trigger.getAttribute("aria-expanded") ?? "false"
+    );
+    trigger.addEventListener("click", () => {
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+      if (isSingle && !isOpen) {
+        triggers.forEach((t) => {
+          if (t !== trigger) {
+            t.setAttribute("aria-expanded", "false");
+            const p = document.getElementById(t.getAttribute("aria-controls") ?? "");
+            if (p) p.setAttribute("hidden", "");
+          }
+        });
+      }
+      trigger.setAttribute("aria-expanded", String(!isOpen));
+      panel.toggleAttribute("hidden", isOpen);
+    });
+  });
+  CP.setInstance(container, { triggers });
+}
+var accordionPlugin = {
+  name: "accordion",
+  selector: "[data-cp-accordion]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-accordion]").forEach(initAccordion);
+  },
+  destroy() {
+  }
+};
+
+// src/plugins/tooltip.ts
+var uid = 0;
+function initTooltip(trigger) {
+  if (CP.getInstance(trigger)) return;
+  const text = trigger.getAttribute("data-cp-tooltip");
+  if (!text) return;
+  const id = `cp-tooltip-${++uid}`;
+  const tip = document.createElement("div");
+  tip.id = id;
+  tip.setAttribute("role", "tooltip");
+  tip.className = "cp-tooltip";
+  tip.textContent = text;
+  tip.setAttribute("hidden", "");
+  document.body.appendChild(tip);
+  trigger.setAttribute("aria-describedby", id);
+  let timeout = 0;
+  const show = () => {
+    clearTimeout(timeout);
+    timeout = window.setTimeout(() => {
+      tip.removeAttribute("hidden");
+      const tr = trigger.getBoundingClientRect();
+      const tp = tip.getBoundingClientRect();
+      const top = tr.top + window.scrollY - tp.height - 8;
+      const left = tr.left + window.scrollX + tr.width / 2 - tp.width / 2;
+      tip.style.top = `${Math.max(8, top)}px`;
+      tip.style.left = `${Math.max(8, left)}px`;
+    }, 100);
+  };
+  const hide = () => {
+    clearTimeout(timeout);
+    tip.setAttribute("hidden", "");
+  };
+  trigger.addEventListener("mouseenter", show);
+  trigger.addEventListener("mouseleave", hide);
+  trigger.addEventListener("focus", show);
+  trigger.addEventListener("blur", hide);
+  CP.setInstance(trigger, { show, hide, tip });
+}
+var tooltipPlugin = {
+  name: "tooltip",
+  selector: "[data-cp-tooltip]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-tooltip]").forEach(initTooltip);
+  },
+  destroy(el) {
+    const inst = CP.getInstance(el);
+    inst?.tip.remove();
+  }
+};
+
+// src/plugins/popover.ts
+function initPopover(trigger) {
+  const targetId = trigger.getAttribute("data-cp-popover");
+  if (!targetId) return;
+  const panel = document.querySelector(targetId);
+  if (!panel || CP.getInstance(trigger)) return;
+  let isOpen = false;
+  let cleanupDismiss = null;
+  let cleanupTrap = null;
+  const position = () => {
+    const tr = trigger.getBoundingClientRect();
+    panel.style.top = `${tr.bottom + window.scrollY + 8}px`;
+    const left = tr.left + window.scrollX;
+    const right = left + (panel.offsetWidth || 240);
+    panel.style.left = `${right > window.innerWidth - 16 ? window.innerWidth - (panel.offsetWidth || 240) - 16 : left}px`;
+  };
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    panel.removeAttribute("hidden");
+    panel.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+    position();
+    cleanupTrap = createFocusTrap(panel);
+    cleanupDismiss = createDismissable(panel, { onDismiss: close, trigger });
+    trigger.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    panel.setAttribute("hidden", "");
+    panel.setAttribute("aria-hidden", "true");
+    trigger.setAttribute("aria-expanded", "false");
+    cleanupTrap?.();
+    cleanupTrap = null;
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    trigger.focus();
+    trigger.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  trigger.addEventListener("click", () => isOpen ? close() : open());
+  panel.querySelectorAll("[data-cp-popover-close]").forEach(
+    (btn) => btn.addEventListener("click", close)
+  );
+  CP.setInstance(trigger, { open, close });
+  CP.setInstance(panel, { open, close });
+}
+var popoverPlugin = {
+  name: "popover",
+  selector: "[data-cp-popover]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-popover]").forEach(initPopover);
+  },
+  destroy(el) {
+    el.removeAttribute("aria-expanded");
+  }
+};
+
+// src/plugins/toast.ts
+function getOrCreateContainer() {
+  const existing = document.getElementById("cp-toast-container");
+  if (existing) return existing;
+  const container = document.createElement("div");
+  container.id = "cp-toast-container";
+  container.className = "cp-toast-container";
+  container.setAttribute("aria-live", "polite");
+  container.setAttribute("aria-atomic", "false");
+  document.body.appendChild(container);
+  return container;
+}
+function showToast(options) {
+  const { message, type = "info", duration = 4e3, action } = options;
+  const container = getOrCreateContainer();
+  const toast = document.createElement("div");
+  toast.className = `cp-toast cp-toast--${type}`;
+  toast.setAttribute("role", "status");
+  const msgEl = document.createElement("span");
+  msgEl.className = "cp-toast__message";
+  msgEl.textContent = message;
+  toast.appendChild(msgEl);
+  if (action) {
+    const btn = document.createElement("button");
+    btn.className = "cp-toast__action";
+    btn.textContent = action.label;
+    btn.addEventListener("click", () => {
+      action.onClick();
+      dismiss();
+    });
+    toast.appendChild(btn);
+  }
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "cp-toast__close";
+  closeBtn.setAttribute("aria-label", "Cerrar notificaci\xF3n");
+  closeBtn.textContent = "\xD7";
+  closeBtn.addEventListener("click", dismiss);
+  toast.appendChild(closeBtn);
+  container.appendChild(toast);
+  let timer = 0;
+  const startTimer = () => {
+    timer = window.setTimeout(dismiss, duration);
+  };
+  const pauseTimer = () => clearTimeout(timer);
+  toast.addEventListener("mouseenter", pauseTimer);
+  toast.addEventListener("mouseleave", startTimer);
+  function dismiss() {
+    clearTimeout(timer);
+    toast.classList.add("cp-toast--leaving");
+    toast.addEventListener("animationend", () => toast.remove(), { once: true });
+    setTimeout(() => toast.isConnected && toast.remove(), 400);
+  }
+  startTimer();
+  return dismiss;
+}
+var toastPlugin = {
+  name: "toast",
+  selector: "[data-cp-toast-trigger]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-toast-trigger]").forEach((trigger) => {
+      if (trigger.dataset["cpToastInitialized"]) return;
+      trigger.dataset["cpToastInitialized"] = "1";
+      trigger.addEventListener("click", () => {
+        showToast({
+          message: trigger.getAttribute("data-cp-toast-message") ?? "Notificaci\xF3n",
+          type: trigger.getAttribute("data-cp-toast-type") ?? "info"
+        });
+      });
+    });
+    CP["toast"] = showToast;
+  },
+  destroy() {
+  }
+};
+
+// src/plugins/select.ts
+function initSelect(native) {
+  if (CP.getInstance(native)) return;
+  native.style.display = "none";
+  const options = Array.from(native.options);
+  const wrapper = document.createElement("div");
+  wrapper.className = "cp-select";
+  wrapper.setAttribute("role", "combobox");
+  wrapper.setAttribute("aria-haspopup", "listbox");
+  wrapper.setAttribute("aria-expanded", "false");
+  wrapper.setAttribute("tabindex", "0");
+  const btn = document.createElement("div");
+  btn.className = "cp-select__trigger";
+  btn.setAttribute("aria-live", "polite");
+  btn.textContent = options.find((o) => o.selected)?.text ?? options[0]?.text ?? "";
+  const list = document.createElement("ul");
+  list.className = "cp-select__list";
+  list.setAttribute("role", "listbox");
+  list.setAttribute("hidden", "");
+  options.forEach((opt, i) => {
+    const li = document.createElement("li");
+    li.className = "cp-select__option";
+    li.setAttribute("role", "option");
+    li.setAttribute("tabindex", "-1");
+    li.setAttribute("aria-selected", opt.selected ? "true" : "false");
+    li.dataset["value"] = opt.value;
+    li.textContent = opt.text;
+    if (opt.disabled) {
+      li.setAttribute("aria-disabled", "true");
+      li.setAttribute("disabled", "");
+    }
+    li.addEventListener("click", () => selectOption(i));
+    list.appendChild(li);
+  });
+  wrapper.appendChild(btn);
+  wrapper.appendChild(list);
+  native.parentNode?.insertBefore(wrapper, native);
+  let isOpen = false;
+  let cleanupDismiss = null;
+  let cleanupNav = null;
+  const selectOption = (index) => {
+    native.selectedIndex = index;
+    btn.textContent = options[index]?.text ?? "";
+    list.querySelectorAll('[role="option"]').forEach(
+      (el, i) => el.setAttribute("aria-selected", i === index ? "true" : "false")
+    );
+    native.dispatchEvent(new Event("change", { bubbles: true }));
+    close();
+  };
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    list.removeAttribute("hidden");
+    wrapper.setAttribute("aria-expanded", "true");
+    cleanupDismiss = createDismissable(wrapper, { onDismiss: close });
+    cleanupNav = createKeyboardNav(list, {
+      itemSelector: '[role="option"]:not([disabled])',
+      orientation: "vertical",
+      onSelect: (_, i) => selectOption(i)
+    });
+    const selected = list.querySelector('[aria-selected="true"]');
+    (selected ?? list.querySelector('[role="option"]'))?.focus();
+  };
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    list.setAttribute("hidden", "");
+    wrapper.setAttribute("aria-expanded", "false");
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    cleanupNav?.();
+    cleanupNav = null;
+    wrapper.focus();
+  };
+  wrapper.addEventListener("click", () => isOpen ? close() : open());
+  wrapper.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " " || e.key === "ArrowDown") && !isOpen) {
+      e.preventDefault();
+      open();
+    }
+  });
+  CP.setInstance(native, { open, close });
+}
+var selectPlugin = {
+  name: "select",
+  selector: "select[data-cp-select]",
+  init(root = document) {
+    root.querySelectorAll("select[data-cp-select]").forEach(initSelect);
+  },
+  destroy() {
+  }
+};
+
+// src/plugins/command-palette.ts
+function initCommand(container) {
+  if (CP.getInstance(container)) return;
+  const input = container.querySelector("[data-cp-command-input]");
+  const list = container.querySelector("[data-cp-command-list]");
+  const items = () => Array.from(
+    container.querySelectorAll("[data-cp-command-item]")
+  );
+  let cleanupTrap = null;
+  let cleanupDismiss = null;
+  let cleanupNav = null;
+  const open = () => {
+    container.removeAttribute("hidden");
+    container.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    input?.focus();
+    input?.select();
+    cleanupTrap = createFocusTrap(container);
+    cleanupDismiss = createDismissable(container, { onDismiss: close });
+    if (list) {
+      cleanupNav = createKeyboardNav(list, {
+        itemSelector: "[data-cp-command-item]:not([hidden])",
+        orientation: "vertical",
+        onSelect: (item) => {
+          item.click();
+          close();
+        }
+      });
+    }
+    container.dispatchEvent(new CustomEvent("cp:open", { bubbles: true }));
+  };
+  const close = () => {
+    container.setAttribute("hidden", "");
+    container.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (input) input.value = "";
+    items().forEach((item) => item.removeAttribute("hidden"));
+    cleanupTrap?.();
+    cleanupTrap = null;
+    cleanupDismiss?.();
+    cleanupDismiss = null;
+    cleanupNav?.();
+    cleanupNav = null;
+    container.dispatchEvent(new CustomEvent("cp:close", { bubbles: true }));
+  };
+  input?.addEventListener("input", () => {
+    const q = input.value.toLowerCase().trim();
+    items().forEach((item) => {
+      const text = (item.textContent ?? "").toLowerCase();
+      item.toggleAttribute("hidden", !!q && !text.includes(q));
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      e.preventDefault();
+      container.hasAttribute("hidden") ? open() : close();
+    }
+  });
+  document.querySelectorAll("[data-cp-command-trigger]").forEach(
+    (btn) => btn.addEventListener("click", open)
+  );
+  const api = { open, close };
+  CP.setInstance(container, api);
+  CP["command"] = api;
+}
+var commandPalettePlugin = {
+  name: "command-palette",
+  selector: "[data-cp-command]",
+  init(root = document) {
+    root.querySelectorAll("[data-cp-command]").forEach(initCommand);
+  },
+  destroy() {
+  }
+};
+
+// src/index.ts
+var allPlugins = [
+  modalPlugin,
+  bottomSheetPlugin,
+  drawerPlugin,
+  dropdownPlugin,
+  tabsPlugin,
+  segmentedControlPlugin,
+  accordionPlugin,
+  tooltipPlugin,
+  popoverPlugin,
+  toastPlugin,
+  selectPlugin,
+  commandPalettePlugin
+];
+allPlugins.forEach((p) => CP.register(p));
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      CP.autoInit();
+      CP.observeMutations();
+    });
+  } else {
+    CP.autoInit();
+    CP.observeMutations();
+  }
+}
+if (typeof window !== "undefined") {
+  window["CP"] = CP;
+}
+var HSStaticMethods = {
+  autoInit: (category) => {
+    void category;
+    CP.autoInit();
+  },
+  getClassProperty: (el, prop, pseudoEl) => getComputedStyle(el, pseudoEl ?? null).getPropertyValue(prop).trim(),
+  on: (name, el, listener) => el.addEventListener(name, listener),
+  off: (name, el, listener) => el.removeEventListener(name, listener)
+};
+export {
+  CP,
+  HSStaticMethods,
+  accordionPlugin,
+  bottomSheetPlugin,
+  commandPalettePlugin,
+  createDismissable,
+  createFocusTrap,
+  createKeyboardNav,
+  createSwipeDismiss,
+  drawerPlugin,
+  dropdownPlugin,
+  modalPlugin,
+  popoverPlugin,
+  segmentedControlPlugin,
+  selectPlugin,
+  tabsPlugin,
+  toastPlugin,
+  tooltipPlugin
+};
